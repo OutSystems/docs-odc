@@ -6,7 +6,9 @@ figma:
 coverage-type:
   - understand
 topic:
-  - eu-sovereign-cloud
+  - eu-data-residency
+  - shared-responsibility-cloud
+  - use-test-data-in-development
 app_type: reactive web apps,mobile apps
 platform-version: odc
 audience:
