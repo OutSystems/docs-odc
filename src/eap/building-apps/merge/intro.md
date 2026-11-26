@@ -9,7 +9,6 @@ tags:
   - 1-Click Publish
   - Deploy
   - Development lifecycle
-  - Front-End
   - Troubleshooting
   - UI
 audience:
@@ -28,74 +27,95 @@ isautopublish: true
 
 # Merge the work
 
-In an environment where many developers work on the same app, you often need to incorporate other people's changes. OutSystems Developer Cloud (ODC) Studio automatically merges differences if no conflicts exist.
-If ODC detects conflicting changes when you select **1-Click Publish**, you must resolve them before publishing the app.
+When many developers work on the same app, you often need to incorporate other people's changes. If there are no conflicts, ODC Studio automatically integrates the differences. If ODC Studio detects conflicts, it prompts you to resolve them manually. To publish the app, update your local revision, resolve all conflicts, and then publish it.
 
-ODC Studio's merge capabilities are designed with OutSystems visual language, so that you can review changes for both visual and textual elements.
+The merge capabilities are designed with the OutSystems visual language in mind, letting you review changes for both visual and textual elements.
 
-To resolve conflicts, refer to [Compare and merge example](merge-example.md). For an overview of how merge works in a team, refer to [The merge feature and team collaboration](concepts.md).
+![Screenshot showing the conflicts detected during the merge process in ODC Studio](images/conflicts-detected-odcs.png "Conflicts Detected in ODC Studio")
 
-## Conflicting revision detected
+What follows is an overview of the merge feature. For step-by-step instructions on conflict resolution, refer to [Compare and merge example](merge-example.md). For more information about merge operations in OutSystems, refer to [The merge feature and team collaboration](concepts.md).
 
-If ODC Studio detects changes and can't automatically merge and publish your app, ODC Studio displays the **Conflicting revision detected** window. The following list describes the most relevant buttons and their actions.
+## Conflicting revision found
 
-* Override with this revision
-:   Overrides the published revision of the app with your local revision. All changes in the current published revision are lost.
+The **Conflicting revision found** window appears when the published revision of the app has changes that conflict with your local revision. When the revisions have no conflicting changes, the window title is **Override revisions**. The window has the following buttons:
 
-* Compare revisions
-:   Opens the **Compare and Merge** window to preview the changes between revisions. You then edit the local revision and publish it.
+**Override with this revision**
+:   Publishes your local revision and replaces the published revision. ODC Studio asks you to confirm before it discards all changes in the published revision. The button doesn't appear after you undo a merge.
 
-![Screenshot of the 'Conflicting revision detected' window in OutSystems Developer Cloud Studio](images/modified-version-detected-odcs.png "Conflicting Revision Detected in ODC Studio")
+**Compare revisions**
+:   Opens the **Compare and Merge** window. Preview the changes between both revisions and edit the local revision before publishing.
 
-## Compare revisions window
+**Cancel**
+:   Closes the window without publishing or merging.
 
-To open the **Compare revisions** window, select **Compare revisions** in the **Conflicting revision detected** window. The **Compare revisions** window displays the local and published revisions side by side, enabling you to select and incorporate textual and visual elements. Elements with conflicting changes are labeled **Conflict (Modified)** or **Conflict (Deleted)**. Double-click an element to navigate to the details screen.
+![Screenshot of the 'Conflicting revision found' window in ODC Studio](images/modified-version-detected-odcs.png "Conflicting Revision Found in ODC Studio")
+
+## Compare and merge window
+
+Open the **Compare and Merge** window by clicking **Compare revisions** in the **Conflicting revision found** window. The window shows the local and published revisions side by side. You select and incorporate both textual and visual elements. Conflicting elements are labeled **Conflict (Modified)** or **Conflict (Deleted)**. Double-click an element to open its details screen.
 
 ## Edit the textual elements
 
-During the merge, you edit textual elements such as CSS, JavaScript, and property values within elements in a conflict state. The textual elements are read-only if they aren't in a conflict state. When you double-click a textual element, two tabs display the different revisions of the element.<br/>
+During a merge, you edit textual elements such as CSS, JavaScript, and property values inside elements that are in conflict. Examples include SQL expressions, descriptions, and text in widgets. Textual elements that aren't in conflict are read-only. To open a textual element, double-click it.
 
-**Merged revision (# of conflicts)** tab in a conflict state, with the editable text and comparison:
+An element in conflict opens in two tabs that show its different revisions and origins.
 
-* **Your revision** pane – displays the textual element in the local revision of the app during a merge, which you can edit.
-* **The other revision** pane – displays the textual element in the published revision of the app, which you cannot edit.
+The **Merged revision (# of conflicts)** tab shows the editable text and the comparison:
 
-Select **Done and back** to save the resolved conflict and go back to the compare screen.
+* **Merged revision** pane: The textual element saved locally during a merge. It contains **both** the automatically merged text and the conflicting changes you need to resolve. You edit this text.
+* **The other revision** pane: The textual element in the published revision of the app. You can't edit this text.
 
-**Merged revision (# of conflicts)** tab not in a conflict state, with the comparison:
+The **Your revision** tab shows a read-only comparison:
 
-* **Your revision** pane: displays the textual element in the local revision of the app. You can't edit it.
-* **The other revision** pane: displays the textual element in the server revision of the app. You can't edit it.
+* **Your revision** pane: The textual element in the local revision of the app. You can't edit this text.
+* **The other revision** pane: The textual element in the published revision of the app. You can't edit this text.
 
-Select **Back** to go back to the compare screen.
+An element that isn't in conflict opens only the **Your revision** tab, and both panes are read-only.
 
 ### Resolve conflicts in the textual elements
 
-Select the changes you want to publish to the server. From the **Merged revision (# of conflicts)** tab,
+In the **Merged revision (# of conflicts)** tab, do the following to select the changes you keep in the local revision:
 
-* To accept the changes from the published revision, select the red arrow in **The other revision** pane.
+* To accept the changes from the published revision, click the arrow in **The other revision** pane.
 * To accept the changes from the local revision, select the check box in **Merged revision** pane.
 * To change the resulting local revision, edit the text in **Merged revision** pane.
 
+![Screenshot of the 'Compare and Merge' window showing how to resolve textual conflicts in ODC Studio](images/conflicts-text-odcs.png "Resolving Textual Conflicts in ODC Studio")
+
 ### Highlight all differences
 
-By default, the pane for editing the changes highlights only the lines with conflicts. To highlight all the changes, select the **Highlight all differences** check box.
+When an element has conflicts to resolve, the **Merged revision** pane highlights only the lines with conflicts. To highlight all changes, select the **Highlight all differences** check box on the **Merged revision (# of conflicts)** tab. When no conflicts remain to resolve, ODC Studio selects the check box by default.
 
 ### Color reference
 
 The highlights in different colors help identify the differences between the revisions. To see a tooltip description, hover over the highlight.
 
-Following are the color descriptions.
+Here are the color descriptions.
 
 | Color | Name | Meaning |
 | --- | --- | --- |
-| ![Color reference indicating a gray highlight for a deleted line in the merge comparison](images/color-modifed-deleted.png "Color Reference for Deleted Line") | Gray | Deleted line |
-| ![Color reference indicating a green highlight for an inserted line in the merge comparison](images/color-modifed-added.png "Color Reference for Inserted Line") | Green | Inserted line |
-| ![Color reference indicating a light blue highlight for an unchanged line with no conflicts in the merge comparison](images/color-modifed-light.png "Color Reference for Unchanged Line") | Light blue | The modified line with no changes and conflicts, no changes in this revision |
-| ![Color reference indicating a red highlight for a line modified in both versions with conflicts in the merge comparison](images/color-modifed-conflict.png "Color Reference for Conflicted Line") | Red | Modified in both versions with conflicts |
+| ![Color reference indicating a gray highlight for a deleted line in the merge comparison](images/color-modifed-deleted-odcs.png "Color Reference for Deleted Line") | Gray | Deleted line |
+| ![Color reference indicating a green highlight for an inserted line in the merge comparison](images/color-modifed-added-odcs.png "Color Reference for Inserted Line") | Green | Inserted line |
+| ![Color reference indicating a light blue highlight for a modified line without conflicts in the merge comparison](images/color-modifed-light-odcs.png "Color Reference for Modified Line Without Conflicts") | Light blue | Modified line with no conflicts, no changes in this revision |
+| ![Color reference indicating a red highlight for a line with conflicts in the merge comparison](images/color-modifed-conflict-odcs.png "Color Reference for Line With Conflicts") | Red | Modified in both revisions, has conflicts |
+
+### Finalize the merge
+
+After you select which changes to accept, the **Compare and Merge** window offers the following actions. The actions that appear depend on how you started the merge.
+
+* **Merge and publish**: Merges the selected changes into the local revision and publishes the app. This action appears when you start the merge by publishing with **1-Click Publish**.
+* **Merge**: Merges the selected changes into the local revision so you can continue working. To publish later, use **1-Click Publish**.
+* **Cancel**: Opens a confirmation dialog that asks "Do you want to cancel merge?" Click **Cancel merge** to exit, or **Keep comparing** to return to the **Compare and Merge** window.
+
+In a read-only comparison, the window shows **Close** instead of **Cancel** and doesn't show **Merge**.
 
 ## Recover previous merge
 
-ODC saves the merge changes and actions automatically. When the **Recover Previous Merge** window appears, select **Yes** to continue working on changes without losing the previous edits. Selecting **No** deletes the saved merge edits, and you must start the edits from scratch.
+ODC Studio saves merge selections and changes automatically. The **Recover Previous Merge** dialog appears when you start a merge and ODC Studio finds selections from an earlier merge that didn't finish. For example, you cancelled the merge with **Cancel merge**, or ODC Studio closed unexpectedly during the merge.
+
+The dialog asks "Do you want to restore the selections and changes from the previous merge?"
+
+* Click **Yes** to resume from where you left off without losing the previous edits.
+* Click **No** to discard the saved merge edits and start fresh.
 
 ![Screenshot of the 'Recover Previous Merge' dialog in OutSystems Developer Cloud Studio](images/recover-previous-merge-dialog-odcs.png "Recover Previous Merge Dialog in ODC Studio")
