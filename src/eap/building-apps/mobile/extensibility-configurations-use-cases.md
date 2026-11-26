@@ -258,7 +258,7 @@ Declare Android permissions or iOS usage descriptions that the plugin requires. 
           "description": "Your time matters, let me manage it for you!"
         }
       },
-      "android": ["android.permissions.CAMERA"]
+      "android": ["android.permission.CAMERA"]
     }
   }
 }

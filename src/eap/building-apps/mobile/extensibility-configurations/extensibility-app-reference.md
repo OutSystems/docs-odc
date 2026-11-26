@@ -165,7 +165,7 @@ Permissions/usage descriptions values set at the app level take precedence over 
       "ios": {
         "NSCameraUsageDescription": "This app wants to help you take a selfie."
       },
-      "android": ["android.permissions.CAMERA"]
+      "android": ["android.permission.CAMERA"]
     }
   }
 }

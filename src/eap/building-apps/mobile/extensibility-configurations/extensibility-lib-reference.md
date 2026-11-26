@@ -259,7 +259,7 @@ Example
           "description": "This app wants to help you take a selfie."
         }
       },
-      "android": ["android.permissions.CAMERA"]
+      "android": ["android.permission.CAMERA"]
     }
   }
 }
@@ -306,7 +306,7 @@ Example
           "description": "Your time matters, let me manage it for you!"
         }
       },
-      "android": ["android.permissions.CAMERA"]
+      "android": ["android.permission.CAMERA"]
     }
   }
 }
