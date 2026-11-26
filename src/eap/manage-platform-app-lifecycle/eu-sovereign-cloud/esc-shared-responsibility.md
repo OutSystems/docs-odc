@@ -15,8 +15,11 @@ audience:
   - Architect
 tags:
   - Architecture
-  - Compliance
+  - Data
+  - External Authentication
+  - IdP
   - Infrastructure
+  - OIDC
   - Security
 outsystems-tools:
   - odc portal
