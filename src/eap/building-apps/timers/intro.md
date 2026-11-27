@@ -4,7 +4,6 @@ tags:
   - Asynchronous Processes
   - Infrastructure
   - Logic
-  - Mentor Studio
   - Timers
   - Triggers
 locale: en-us
@@ -14,7 +13,6 @@ platform-version: odc
 figma:
 audience:
   - Developer
-  - Front-end developer
 outsystems-tools:
   - odc portal
   - mentor studio
@@ -55,9 +53,13 @@ From ODC Portal, using **Run now**, you can launch on-demand timers asynchronous
 
 By default, a Timer has a timeout of 20 minutes, which you can change using its **Timeout in Minutes** property. The [maximum value](../../getting-started/system-requirements.md#platform-limits) that you can set for timer execution timeout is defined by the ODC platform limits.
 
-If the Timer’s action doesn’t complete within the specified timeout, the action aborts, timer stops, and an error is logged. The timer then automatically retries up to three times. This timer retry count cannot be changed.
+If the Timer's action doesn't complete within the specified timeout, ODC interrupts the logic and raises an exception. An **All Exceptions** handler catches this exception and can log the problem, but it can't make the Timer succeed. After the handler runs, the Timer still ends with an error.
 
-Each timer retry resets the timeout period, so the total timer execution time can exceed the original timeout. In the worst case, the timer could run up to four times the defined timeout  which includes the initial attempt and 3 retries.
+When an exception leaves the Timer's action, ODC rolls back the database changes since the last commit and logs the error with the Timer and action names. Changes that you commit with the **CommitTransaction** action persist. When the Timer's action ends without an exception, ODC commits the changes and records the run as successful. This includes runs where an Exception Handler in your logic handles an exception.
+
+When the Timer's action ends with an error, the timer automatically retries up to three times. This applies to any error that leaves the Timer's action, including a timeout. You can't change the retry count.
+
+Each timer retry resets the timeout period, so the total timer execution time can exceed the original timeout. In the worst case, the timer could run up to four times the defined timeout, which includes the initial attempt and 3 retries.
 
 For queries inside timer logic, the **Server Request Timeout** property has a [maximum value](../../getting-started/system-requirements.md#platform-limits).
 
@@ -67,7 +69,7 @@ The platform guarantees that the model is valid, and you decide whether the Time
 
 * **Action.** The Timer runs the action that contains the logic, and the action has values for its input parameters. The output parameters of the action are available only after the action finishes executing.
 * **Schedule type.** A **scheduled** Timer has a schedule, and an **on-demand** Timer runs when you launch it with **Run now** or the **Wake** action.
-* **Timeout.** The **Timeout in Minutes** property fits the duration of the logic and doesn't exceed the [platform limit](../../getting-started/system-requirements.md#platform-limits). Because the platform retries a Timer that times out up to three times, the logic tolerates running again.
+* **Timeout.** The **Timeout in Minutes** property fits the duration of the logic and doesn't exceed the [platform limit](../../getting-started/system-requirements.md#platform-limits). Because the platform retries a Timer up to three times after any error, including a timeout, the logic tolerates running again.
 * **Single instance.** The logic doesn't require two instances of the same Timer to run at the same time, because the timer manager runs one instance of each Timer at a time.
 * **Query timeouts.** Queries in the Timer logic stay within the **Server Request Timeout** limit.
 
