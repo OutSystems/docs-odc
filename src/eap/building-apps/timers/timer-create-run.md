@@ -1,6 +1,10 @@
 ---
 summary: Learn how to create and manage timers in OutSystems Developer Cloud (ODC) to execute application logic periodically.
 tags:
+  - Asynchronous Processes
+  - Events
+  - Logic
+  - Mentor Studio
   - Timers
 locale: en-us
 guid: 8468A775-BC5C-489C-8A44-D15F7C0B5BF1
@@ -103,9 +107,13 @@ Forcing the execution of a deactivated Timer that has a schedule defined, sets t
 
 When you create a new Timer, a built-in action is available to you to programmatically run the timer. This action is called **Wake(Timer Name)** and can be used in your app logic.
 
-When the **Wake&lt;TimerName&gt;** action executes, the **NextRun** property of that Timer updates to the present time. The timer is then handled by the Scheduler and executes according to its priorities.
+When the **Wake&lt;TimerName&gt;** action executes, it asks the timer manager to run the Timer and waits only until the timer manager accepts the request. The Timer runs asynchronously, so the logic after **Wake&lt;TimerName&gt;** continues without waiting for the Timer to finish.
 
 The **Wake&lt;TimerName&gt;** action doesn't receive any input parameters and doesn't return any output parameters.
+
+ODC sends the request to run the Timer when the **Wake&lt;TimerName&gt;** action executes, not when the transaction commits. As a result, the Timer can start before ODC commits the database changes of the calling logic. If the calling logic fails afterward and ODC rolls back its database changes, the Timer still runs. To make sure the Timer works with the committed changes, call **Wake&lt;TimerName&gt;** after a **CommitTransaction** action.
+
+If the timer manager rejects the request, **Wake&lt;TimerName&gt;** raises an exception with the reason and error code that the timer manager returns. To handle the exception, add an **All Exceptions** handler to the action that calls **Wake&lt;TimerName&gt;**.
 
 To use the **Wake&lt;TimerName&gt;** built-in action in your logic:
 
