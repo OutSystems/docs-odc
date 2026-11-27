@@ -12,6 +12,7 @@ platform-version: odc
 figma:
 audience:
   - Developer
+  - Platform administrator
 outsystems-tools:
   - odc portal
 coverage-type:
@@ -28,7 +29,6 @@ OutSystems logs enable you to display information for a stage, an app, or all ap
 
 Timer logs display the following:
 
-* If a timer is running and when it started
 * The last time a timer executed
 * How long the action took to complete
 
@@ -46,3 +46,21 @@ Logs also provide detail information for each message. To access the detail info
 Toward the bottom of the page there is a list of related logs and activities. You can use this information to continue to research the root cause of the problem.
 
 To better understand how Timers work  in OutSystems, see [Use Timers](intro.md).
+
+## Timer log entries
+
+To confirm that a Timer ran, check how long a run took, or find out why a run failed, filter the logs by the Timer name. Depending on how a run ends, the Timer writes the following entries to the app logs:
+
+| Severity | Message | When the entry appears |
+| -------- | ------- | ---------------------- |
+| **Information** | `Timer TIMER_NAME: finished successfully in DURATION milliseconds` | The Timer action completed without an error. |
+| **Information** | `Timer TIMER_NAME: finished with error in DURATION milliseconds` | The Timer action ended with an unhandled exception, for example because the run reached its timeout. |
+| **Error** | `Timer TIMER_NAME: execution error (inside action 'ACTION_NAME')` | The Timer action ended with an unhandled exception. The Timer writes this entry before the **finished with error** entry. The detail page of the entry shows the error message and the stack. |
+
+The messages use the following placeholders:
+
+* `TIMER_NAME`: The name of the Timer.
+* `DURATION`: The duration of the run, in milliseconds.
+* `ACTION_NAME`: The name of the action that the Timer runs.
+
+To find out why a run failed, filter the logs by the **Error** severity and open the entry for the Timer. To check the duration of each run, filter by the **Information** severity.
