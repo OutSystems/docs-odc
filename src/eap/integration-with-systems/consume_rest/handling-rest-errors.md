@@ -17,13 +17,15 @@ outsystems-tools:
   - odc studio
 coverage-type:
   - apply
+  - unblock
 topic:
   - customize-rest-callbacks
   - handle-rest-status-codes
   - handle-webservice-errors
+isautopublish: true
 ---
 
-# Handling REST Errors
+# Handling REST errors
 
 A web service error, including a REST error, occurs when there is a problem with the communication between a client and a web service. Web services allow different apps to communicate with each other over the internet or a network. When something goes wrong during this communication, an error occurs.
 
@@ -31,7 +33,12 @@ Web service errors typically manifest as HTTP status codes, with codes in the 4x
 
 Handling web service errors is critical to developing robust and reliable apps. When interacting with web services, various issues can arise, such as network failures, server errors, or bad responses. Properly managing these errors ensures that your app can handle unexpected situations and provide meaningful feedback to users. To effectively manage web service errors, you can implement error-handling mechanisms such as try-catch blocks, custom error messages, and logging. Additionally, it's essential to differentiate between recoverable and non-recoverable errors. Recoverable errors, such as temporary network issues, your app can retry, while non-recoverable errors, like wrong API keys, require your intervention.
 
-When consuming a REST API method, if the service returns an HTTP error status code (400 and above), OutSystems throws an exception. This allows you to handle the REST API error response by implementing your own logic.
+When you consume a REST API method, OutSystems throws an exception in the following cases:
+
+* The service returns an HTTP error status code, 400 or above.
+* The service returns a redirect status code, from 300 to 399. OutSystems doesn't follow redirects. The request doesn't reach the address in the **Location** header.
+
+To handle these responses with your own logic, catch the exception in an Exception Handler.
 
 Handling webservice errors is crucial for ensuring a good user experience. When a webservice error occurs, follow these steps to manage the error and provide feedback to the end user:
 
@@ -51,7 +58,7 @@ To handle a REST API error in ODC, you can do the following:
 
 1. Add an Exception Handler to the logic that uses the REST API method, and set the **Exception** property to `All Exceptions` so that the exception handler catches all exceptions.
 
-    ![Exception Handler flow for handling all exceptions](images/ss-flow-allexceptions.png "Exception Handler flow for handling all exceptions")
+    ![Exception Handler flow for handling all exceptions](images/flow-allexceptions-ss.png "Exception Handler flow for handling all exceptions")
 
 1. Implement the logic in the exception handler flow to handle the error, like displaying a message to the end user and logging the error.
 
@@ -65,6 +72,14 @@ For example, you might want to:
 
 * Throw specific User Exceptions based on the received error.
 
-    ![Example of throwing a specific User Exception in an action flow](images/ss-rest-handle-errors.png "Example of throwing a specific User Exception in an action flow")
+    ![Example of throwing a specific User Exception in an action flow](images/rest-handle-errors-ss.png "Example of throwing a specific User Exception in an action flow")
 
 * Change the status code of a REST error response to 200 (success) so that OutSystems doesn't raise an exception in a specific case.
+
+## Fix redirect errors from a consumed REST API
+
+When the service at the configured URL returns a 3xx status code, the consumed REST API method fails with an exception that reports a redirect response. If the response has a **Location** header, the exception message includes the redirect target. Common causes are a base URL that uses `http://` for a service that redirects to `https://`, and an endpoint that moved to another address.
+
+To fix the error, set the base URL of the consumed REST API to the address that the service redirects to. You can change the base URL for each stage in ODC Portal. For more information, refer to [Configure API base URL and basic authentication](consume-a-rest-api.md#configure-api-base-url-and-basic-authentication).
+
+If the service returns redirects as part of its normal responses, handle them in the OnAfterResponse callback. The callback runs before OutSystems checks the status code. To prevent the exception, set **StatusCode** to a value from 200 to 299 in the callback. OutSystems then reads the response body into the method output. If the body doesn't match the output, for example an HTML redirect page, set **ResponseText** to an empty value or to a value that matches the output structure. To get the redirect target, read the **Location** header from **Headers**.

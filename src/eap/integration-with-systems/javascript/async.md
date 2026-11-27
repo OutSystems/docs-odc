@@ -3,8 +3,10 @@ summary: Asynchronous JavaScript in OutSystems Developer Cloud (ODC) uses Promis
 tags:
   - Asynchronous Processes
   - Best Practices
+  - Front-End
   - JavaScript
   - Mobile app
+  - Web
 locale: en-us
 guid: 93DE96B7-D143-43EB-B5FD-163D15524CA0
 app_type: mobile apps, reactive web apps
@@ -21,9 +23,10 @@ coverage-type:
 topic:
   - call-async-client-action
   - define-async-client-action
+isautopublish: true
 ---
 
-# Defining Asynchronous JavaScript Code
+# Defining asynchronous JavaScript code
 
 <div class="info" markdown="1">
 
@@ -84,7 +87,7 @@ If you do not include an Error object as an argument, a default Error object wil
 
 Only the predefined function "$reject()" will **trigger an Exception** in OutSystems, which will be handled by the first Exception handler available.
 
-If you have not defined any custom exception handlers in your app, the exception will be handled by the default Global Exception Handler. Check [Exception Handling Mechanism](../../building-apps/handling-exceptions/handling-mechanism.md) for more information.
+If you have not defined any custom exception handlers in your app, the exception will be handled by the default Global Exception Handler. Check [Exception handling mechanism](../../building-apps/handling-exceptions/handling-mechanism.md) for more information.
 
 </div>
 

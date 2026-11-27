@@ -4,6 +4,7 @@ tags:
   - Logic
   - REST
   - Timers
+  - UI
 locale: en-us
 guid: 7f5c109f-a887-4f50-bd5d-ead38e50ff53
 app_type: mobile apps, reactive web apps
@@ -51,4 +52,4 @@ You should have, at least, one Exception Handler in your application flow to inf
 
 When you are handling exceptions raised by an integration you are consuming (such as an action of an Extension or a method of a REST API) you won't be able to determine the type of exception. In these situations, you should handle the exception with an All Exceptions Handler. Then, you can use the **ExceptionMessage** property of the Exception Handler element to identify the exception.
 
-For more information on handling errors in consumed REST APIs, check [Handling REST Errors](../../integration-with-systems/consume_rest/handling-rest-errors.md).
+For more information on handling errors in consumed REST APIs, check [Handling REST errors](../../integration-with-systems/consume_rest/handling-rest-errors.md).
