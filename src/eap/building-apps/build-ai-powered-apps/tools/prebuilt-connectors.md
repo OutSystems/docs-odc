@@ -13,7 +13,7 @@ coverage-type:
   - apply
 topic:
   - set-up-prebuilt-connector
-  - use-connector-tools-in-agent
+  - use-connector-tools
 audience:
   - Developer
 outsystems-tools:
