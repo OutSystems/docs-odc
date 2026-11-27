@@ -13,7 +13,7 @@ audience:
   - Tech lead
 topic:
   - browser-fallbacks
-  - debug-mobile-issues
+  - choose-mobile-debugging-environment
   - test-mobile-real-devices
 tags:
   - Best Practices
