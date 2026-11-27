@@ -1,8 +1,12 @@
 ---
-summary: Learn how to add a human activity to your workflow
+summary: OutSystems Developer Cloud (ODC) human activity assigns workflow tasks, passes data with service actions, and closes on events or timeouts.
 tags:
+  - End-users
   - Events
   - Roles
+  - Screens
+  - Taskbox
+  - Triggers
   - Workflows
 locale: en-us
 guid: 3252a375-0332-4979-8e52-3205215fd0fa
@@ -17,6 +21,7 @@ outsystems-tools:
 coverage-type:
   - apply
   - remember
+isautopublish: true
 ---
 
 # Add human activity
@@ -59,7 +64,7 @@ To include human activity in a workflow, follow these steps:
     * On the right side, you can select either a literal value or a value from a drop-down list.
     * The condition is considered true when the left side equals the right side.
 
-     If the conditions are not defined, all human activities listening for the **Close on** event will end on the event's occurrence.
+    ODC evaluates the right side of each condition when the human activity starts waiting, after its **Fetch more data** service actions run. The human activity ends only when the event occurs after that moment. An event that occurs earlier doesn't end the human activity. If you don't define conditions, one occurrence of the event ends the human activity in every workflow instance that's waiting on it. When you retry a human activity, ODC runs its service actions and evaluates the conditions again. For more information, refer to [How the Close on event ends a wait](add-wait.md#close-on-event-ends-wait).
 
     If multiple conditions are defined, they are combined using the AND operator and evaluated together as True or False. For example, in a loan approval workflow, only when the event **LoanReview** occurs, and all conditions (DocsVerified=OK AND NumberDocsReviewed=NumberDocsSubmitted AND loanID=CustomerLoanID ) are simultaneously true, will the human activity be closed, and the workflow moves to the next step.
 
@@ -67,7 +72,7 @@ To include human activity in a workflow, follow these steps:
 
     For scenarios where a human activity times out, you must implement error handling or alternative paths.
 
-    Once the **Close on** event occurs and the conditions are met or the **Close after timeout** has reached whichever occurs first, the human activity status changes from **Waiting** or **Running** to **Completed**, and the workflow moves to the next step. For detailed information about different human activity states, refer to [Human activity status definitions](human-activity-states.md).
+    Once the **Close on** event occurs and the conditions are met or the **Close after timeout** has reached, whichever occurs first, the human activity status changes from **Waiting** or **Open** to **Completed**, and the workflow moves to the next step. For detailed information about different human activity states, refer to [Human activity status definitions](human-activity-states.md).
 
     You can use low-code APIs at runtime to open a human activity, assign a human activity to a different user, and release a human activity from a user. For detailed information refer to [Modify human activity at runtime](human-activity-states.md#modify-human-activity-at-runtime).
 

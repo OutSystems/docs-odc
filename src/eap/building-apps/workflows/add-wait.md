@@ -55,6 +55,20 @@ To include wait in a workflow, follow these steps:
 
 Once the event occurs and the conditions are met or the **Close after timeout** is reached, the wait ends, and the workflow moves on to the next step.
 
+## How the Close on event ends a wait {#close-on-event-ends-wait}
+
+A wait starts listening for its **Close on** event when the workflow instance reaches the **Wait** node. At that moment, ODC evaluates the right side of each condition and keeps the result. Later changes to the data that the right side uses don't change the condition.
+
+An event that occurs before the instance reaches the **Wait** node doesn't end the wait, and ODC doesn't keep the event for later. The wait ends only when the event occurs after the wait starts listening, or when the wait reaches its **Close after timeout**. If your app can trigger the event before the workflow reaches the wait, set a **Close after timeout** so that the wait doesn't stay open with no event to end it.
+
+When the event occurs, ODC compares the event's input parameters with the conditions of every wait that's listening for that event, in all instances of the workflow:
+
+* Every wait whose conditions all match ends, and its workflow instance moves to the next step.
+* A wait whose conditions don't match keeps waiting for the next occurrence of the event or for its **Close after timeout**.
+* A wait without conditions matches any occurrence of the event. One event ends that wait in every instance that's waiting on it.
+
+Human activities follow the same rules for their **Close on** event.
+
 ## Next steps
 
 * [Add human activity](add-human-activity.md)

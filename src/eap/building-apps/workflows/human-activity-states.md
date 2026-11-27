@@ -73,7 +73,7 @@ This diagram indicates the following:
 
 * You can terminate the workflow at any time using **ProcessTerminate** API or from the portal. On execution of the API, any ongoing activities (except automatic activities) are interrupted and their status changes to **Terminated**. For detailed information, refer to [Terminate a workflow](terminate-workflow.md).
 
-* You can trigger the close on event at any time and the status of the human activity node changes to **Completed**.
+* You can trigger the **Close on** event when the human activity node is in either **Waiting** or **Open** state. When the event matches the node's conditions, the status of the human activity node changes to **Completed**. An event triggered before the workflow reaches the node, or while the node is **Running**, doesn't complete the node. For more information, refer to [How the Close on event ends a wait](add-wait.md#close-on-event-ends-wait).
 
 ## Related resources
 
