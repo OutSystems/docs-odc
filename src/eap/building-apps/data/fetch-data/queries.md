@@ -21,6 +21,8 @@ outsystems-tools:
 coverage-type:
   - apply
   - evaluate
+topic:
+  - mashup-query-guidance
 isautopublish: true
 ---
 
