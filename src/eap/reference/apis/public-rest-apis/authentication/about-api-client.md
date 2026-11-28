@@ -16,6 +16,7 @@ content-type:
 audience:
   - Platform administrator
 coverage-type:
+  - remember
   - understand
 topic:
   - api-client-statuses
