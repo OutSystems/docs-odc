@@ -1,5 +1,5 @@
 ---
-summary: This article describes the Dependency Management REST API endpoint details.
+summary: OutSystems Developer Cloud (ODC) Dependency Management REST API reference lists endpoints, authentication, and request schemas.
 locale: en-us
 guid: 8a687cef-649f-4387-85e3-027954ac92cf
 app_type: mobile apps, reactive web apps
