@@ -12,9 +12,8 @@ content-type:
   - procedure
 figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id=6246-64
 audience:
-  - Front-end developer
   - Developer
-  - Platform administrator
+  - Front-end developer
 coverage-type:
   - apply
 topic:
