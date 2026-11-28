@@ -1,5 +1,5 @@
 ---
-summary: The input data is incorrect. We have found the following error(s) <errors>
+summary: OutSystems Developer Cloud (ODC) Forge input data error explains invalid URL formats and request validation failures.
 tags:
   - Forge
   - Troubleshooting

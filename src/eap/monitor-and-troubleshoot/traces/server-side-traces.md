@@ -1,5 +1,5 @@
 ---
-summary: OutSystems Developer Cloud(ODC) features server-side traces to monitor server-side elements
+summary: OutSystems Developer Cloud (ODC) server-side traces help you analyze request spans, API calls, events, and aggregates to troubleshoot performance.
 tags:
   - Monitoring
   - Performance

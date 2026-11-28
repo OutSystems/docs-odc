@@ -1,5 +1,5 @@
 ---
-summary: This article describes the Asset Repository REST API endpoint details.
+summary: OutSystems Developer Cloud (ODC) Asset Repository REST API reference lists endpoints, request parameters, responses, and asset operations.
 locale: en-us
 guid: 9598cb1d-a50e-48d7-a43a-6582e43fd48b
 app_type: mobile apps, reactive web apps

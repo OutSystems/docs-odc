@@ -1,5 +1,5 @@
 ---
-summary: This article describes the Asset Configurations REST API endpoint details.
+summary: OutSystems Developer Cloud (ODC) Asset Configurations API reference documents REST endpoint paths and operations.
 locale: en-us
 guid: cb142916-250b-42b9-a983-7ccdaa028480
 topic:

@@ -1,5 +1,5 @@
 ---
-summary: This article describes the Build Operations REST API endpoint details.
+summary: OutSystems Developer Cloud (ODC) Build Operations API lists REST endpoints, parameters, and schemas for managing application builds.
 locale: en-us
 guid: a359bc7f-74a0-4723-9f13-ca851718dc89
 app_type: mobile apps, reactive web apps
