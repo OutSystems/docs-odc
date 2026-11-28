@@ -2,9 +2,6 @@
 tags:
   - Aggregates
   - Data
-  - Forge
-  - Pagination
-  - Sorting
   - UI Patterns
   - Widgets
 summary: Learn to fetch and display data in the OutSystems Data Grid (ODC) for reactive web apps, including configuration and customization properties.

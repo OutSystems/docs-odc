@@ -17,6 +17,8 @@ figma:
 api-render: true
 tags:
   - REST
+  - Settings
+  - Web services
 outsystems-tools:
   - odc studio
   - odc portal

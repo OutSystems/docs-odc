@@ -10,6 +10,7 @@ tags:
   - Mobile app
   - REST
   - Web
+  - Web services
 audience:
   - Developer
   - Front-end developer

@@ -2,6 +2,8 @@
 summary: 'OutSystems Developer Cloud (ODC) aggregate data mashup errors: identify record limit causes and fix sort and join query failures.'
 tags:
   - Aggregates
+  - Entities
+  - External Databases
   - Optimization
   - Performance
   - Sorting

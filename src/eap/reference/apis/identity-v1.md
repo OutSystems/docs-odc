@@ -19,6 +19,7 @@ tags:
   - Authorization
   - IT Users
   - REST
+  - Web services
 outsystems-tools:
   - odc studio
   - odc portal
