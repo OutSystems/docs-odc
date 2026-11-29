@@ -7,7 +7,6 @@ platform-version: odc
 api-render: true
 tags:
   - CI/CD
-  - Mobile app
   - Quality Assurance
   - REST
 audience:

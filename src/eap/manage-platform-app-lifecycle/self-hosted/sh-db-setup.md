@@ -16,6 +16,7 @@ audience:
 tags:
   - External Databases
   - Infrastructure
+  - SQL
 outsystems-tools:
   - self hosted console
 helpids:

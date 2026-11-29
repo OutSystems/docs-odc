@@ -2,6 +2,7 @@
 tags:
   - Aggregates
   - OutSystems UI
+  - UI
   - UI Patterns
   - Widgets
 summary: Icon Badge UI Pattern in ODC lets you display numerical notifications like unread messages or user counts by binding an aggregate to the Number property.

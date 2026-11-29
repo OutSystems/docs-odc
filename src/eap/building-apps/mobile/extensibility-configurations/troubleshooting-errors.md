@@ -15,7 +15,9 @@ audience:
 tags:
   - Capacitor
   - Cordova
+  - Forge
   - Mobile app
+  - Plugins
   - Troubleshooting
 outsystems-tools:
   - odc studio

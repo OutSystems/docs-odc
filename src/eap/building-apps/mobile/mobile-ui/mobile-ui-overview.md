@@ -1,12 +1,12 @@
 ---
 summary: Mobile UI framework in OutSystems Developer Cloud (ODC) is a purpose-built toolkit with widgets, native behaviors, and CSS-based styling for mobile apps.
 tags:
-  - Capacitor
   - CSS
+  - Capacitor
+  - Cordova
   - Mobile app
-  - OutSystems UI
+  - Native App
   - UI
-  - UI Patterns
   - Widgets
 guid: 05b31c6f-7d01-4c9f-9b3a-60e8e9df4655
 locale: en-us

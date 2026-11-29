@@ -1,9 +1,9 @@
 ---
 summary: ODC screen best practices cover widgets, CSS separation, image optimization, and role-based access in OutSystems Developer Cloud (ODC).
 tags:
-  - Accessibility
   - Best Practices
   - CSS
+  - Optimization
   - Roles
   - Screens
   - UI Patterns

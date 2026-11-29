@@ -2,8 +2,8 @@
 helpids: 30548
 summary: ODC function calling lets your AI agent invoke external APIs and ODC app data to answer natural language queries via AI Agent Builder.
 tags:
-  - Agentic
   - AI
+  - Agentic
 guid: 7039dfeb-303e-42e9-8ae2-cf0763f47678
 locale: en-us
 app_type: mobile apps, reactive web apps
