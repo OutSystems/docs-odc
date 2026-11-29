@@ -7,6 +7,9 @@ tags:
 outsystems-tools:
   - odc portal
 guid: dae4f96f-cc24-45ef-bec7-26d483c779d2
+topic:
+  - get-access-token
+  - protect-access-tokens
 locale: en-us
 app_type: reactive web apps, mobile apps
 content-type:

@@ -18,6 +18,8 @@ coverage-type:
   - remember
   - apply
   - evaluate
+topic:
+  - client-variables
 isautopublish: true
 ---
 

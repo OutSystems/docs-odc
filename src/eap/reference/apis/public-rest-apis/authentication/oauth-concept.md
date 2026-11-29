@@ -18,6 +18,8 @@ audience:
   - Platform administrator
 coverage-type:
   - understand
+topic:
+  - oauth-2-grants
 platform-version: odc
 figma:
 ---

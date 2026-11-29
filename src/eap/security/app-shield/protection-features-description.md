@@ -9,6 +9,8 @@ tags:
   - Security
 locale: en-us
 guid: 09e87858-f0f8-48c8-bbc1-2d2dcb4a0980
+topic:
+  - appshield-protection-features
 app_type: mobile apps
 platform-version: odc
 figma:

@@ -8,6 +8,10 @@ tags:
 outsystems-tools:
   - odc portal
 guid: 4dcce5be-a518-4401-8261-3588e95415ba
+topic:
+  - copy-api-client-credentials
+  - create-api-client
+  - get-access-token
 locale: en-us
 app_type: reactive web apps, mobile apps
 content-type:

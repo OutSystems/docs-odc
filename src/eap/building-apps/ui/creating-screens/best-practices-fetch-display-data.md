@@ -20,6 +20,10 @@ audience:
   - Front-end developer
 coverage-type:
   - evaluate
+topic:
+  - fetch-screen-data
+  - limit-record-fetches
+  - optimize-data-fetching
 ---
 
 # Best practices for fetching and displaying data

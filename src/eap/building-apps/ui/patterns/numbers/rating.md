@@ -19,6 +19,9 @@ outsystems-tools:
 coverage-type:
   - remember
   - apply
+topic:
+  - rating-pattern-reference
+  - use-rating-pattern
 ---
 
 # Rating

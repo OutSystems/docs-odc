@@ -16,6 +16,8 @@ outsystems-tools:
   - none
 coverage-type:
   - remember
+topic:
+  - odc-cookie-behavior
 ---
 
 # Cookies in ODC

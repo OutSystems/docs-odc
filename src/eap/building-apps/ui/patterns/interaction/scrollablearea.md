@@ -21,6 +21,8 @@ outsystems-tools:
 coverage-type:
   - remember
   - apply
+topic:
+  - use-scrollable-area-pattern
 ---
 
 # Scrollable Area

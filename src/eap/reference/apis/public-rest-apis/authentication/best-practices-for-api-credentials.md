@@ -9,6 +9,8 @@ tags:
 outsystems-tools:
   - none
 guid: 7b0b7f02-8329-4f68-863c-041ba0e7a294
+topic:
+  - secure-api-credentials
 locale: en-us
 app_type: mobile apps, reactive web apps
 content-type:
