@@ -5,9 +5,8 @@ tags:
   - Data Synchronization
   - Mobile app
   - Performance
-  - Technical Debt
+  - Triggers
   - Troubleshooting
-  - UI
 guid: 48e2ddb8-31e5-4d4c-963e-00ad9aed2056
 locale: en-us
 app_type: mobile apps

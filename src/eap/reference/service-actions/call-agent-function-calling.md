@@ -1,8 +1,9 @@
 ---
 summary: CallAgentV2 service action in OutSystems Developer Cloud (ODC) integrates AI models with function calling to process prompts and generate responses.
 tags:
-  - Agentic
   - AI
+  - Agentic
+  - Logic
 locale: en-us
 guid: ba01fdf7-e6d1-42eb-b21a-e9a0f25ef405
 app_type: mobile apps, reactive web apps

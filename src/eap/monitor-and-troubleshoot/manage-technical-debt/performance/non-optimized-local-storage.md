@@ -1,6 +1,9 @@
 ---
 summary: ODC Local Storage over-complexity forces multiple joins in client aggregates, degrading mobile app performance; simplify local entities to fix it.
 tags:
+  - Aggregates
+  - Data Model
+  - Entities
   - Mobile app
   - Optimization
   - Performance

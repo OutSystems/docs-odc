@@ -1,10 +1,12 @@
 ---
 summary: "OutSystems Developer Cloud (ODC) large resources slow down app publishing and downloading; reduce them below 150KB (mobile) or 500KB (web) or serve them externally."
 tags:
+  - Mobile app
   - Optimization
   - Performance
   - Technical Debt
   - Troubleshooting
+  - Web
 guid: e93b4d71-951f-414f-affc-61c1d39c7f48
 locale: en-us
 app_type: mobile apps, reactive web apps

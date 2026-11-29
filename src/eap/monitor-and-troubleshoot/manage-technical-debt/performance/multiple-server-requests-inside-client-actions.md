@@ -3,6 +3,7 @@ summary: ODC multiple server requests inside Client Actions increase latency —
 tags:
   - Aggregates
   - Best Practices
+  - Logic
   - Optimization
   - Performance
   - Troubleshooting

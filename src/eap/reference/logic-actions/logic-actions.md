@@ -7,6 +7,7 @@ platform-version: odc
 figma:
 tags:
   - Logic
+  - Programming Model
 audience:
   - Developer
   - Front-end developer

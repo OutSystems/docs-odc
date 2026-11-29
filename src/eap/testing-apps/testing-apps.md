@@ -1,8 +1,11 @@
 ---
 summary: Explore automated testing strategies and tools in ODC to enhance application delivery and reliability.
 tags:
+  - Best Practices
   - Quality Assurance
   - Testing
+  - UI
+  - Web
 locale: en-us
 guid: B1B1C48B-A7E2-4E13-83F7-104B97075CB2
 app_type: mobile apps, reactive web apps
