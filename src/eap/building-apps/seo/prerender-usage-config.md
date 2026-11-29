@@ -1,5 +1,5 @@
 ---
-summary: Prerender usage and configuration best practices.
+summary: ODC Prerender configuration reduces cache costs with bot filtering, sitemap synchronization, recaching, and HTTP status tags.
 tags:
   - Best Practices
   - Caching

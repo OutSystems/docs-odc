@@ -6,7 +6,7 @@ tags:
   - Table
   - UI
   - Widgets
-summary: Explore advanced grid functionalities in OutSystems Developer Cloud (ODC) for building dynamic, data-driven web apps.
+summary: OutSystems Developer Cloud (ODC) Data Grid components reference covers columns, client actions, filters, and selection structures.
 locale: en-us
 guid: c2487d47-2803-4309-9a02-ca8accab26ed
 app_type: reactive web apps

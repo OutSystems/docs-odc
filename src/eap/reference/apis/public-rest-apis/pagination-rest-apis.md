@@ -1,5 +1,5 @@
 ---
-summary: This article explains how to page through a list of resources retrieved in the API result.
+summary: OutSystems Developer Cloud (ODC) REST API pagination uses offset-limit parameters to retrieve resource pages and navigate response metadata.
 tags:
   - Best Practices
   - Pagination
