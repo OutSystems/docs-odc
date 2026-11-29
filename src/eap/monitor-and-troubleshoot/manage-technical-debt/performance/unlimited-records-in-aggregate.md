@@ -1,5 +1,5 @@
 ---
-summary: The number of records fetched from the database is not set in Aggregate.
+summary: OutSystems Developer Cloud (ODC) Aggregate Max. Records setting limits database fetches and reduces unnecessary I/O and memory use.
 tags:
   - Aggregates
   - Performance

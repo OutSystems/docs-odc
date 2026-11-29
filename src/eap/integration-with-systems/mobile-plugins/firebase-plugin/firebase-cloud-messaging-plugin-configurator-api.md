@@ -1,5 +1,5 @@
 ---
-summary: "Firebase Cloud Messaging plugin Configurator REST APIs (ODC): deprecated v1/v2 endpoints for push notifications in apps using plugin version 0.1.2 or older."
+summary: Firebase Cloud Messaging Configurator REST APIs for OutSystems Developer Cloud (ODC), covering deprecated v1/v2 endpoints and push notifications.
 tags:
   - Android
   - iOS

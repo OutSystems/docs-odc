@@ -1,5 +1,5 @@
 ---
-summary: Avoid ebabling Expand Inline property of SQL Query Parameter.
+summary: OutSystems Developer Cloud (ODC) SQL parameters prevent injection by disabling Expand Inline and encoding string literals with EncodeSql.
 tags:
   - Security
   - SQL
