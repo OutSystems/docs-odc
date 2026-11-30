@@ -32,12 +32,14 @@ Mentor is the OutSystems AI that builds and changes apps from natural-language i
 The agent and Mentor have distinct roles in a single workflow:
 
 * The agent interprets your request and calls OutSystems tools.
-* For edits, the agent hands the work to Mentor, which loads and changes the app model on the server.
+* To create an app or change one, the agent hands the work to Mentor, which creates or changes the app model on the server.
 * The app model stays on the server. The agent inspects an app's structure through context lookups, and the MCP host never downloads the model.
 
 ## A session-backed conversation
 
-Mentor runs as a multi-turn conversation backed by a server-side session that holds the loaded app model. Follow-up turns reuse the same session, so the model and the conversation history stay loaded between turns.
+Mentor runs as a multi-turn conversation backed by a server-side session. The session holds the model of each app that Mentor works on in it. Follow-up turns reuse the same session, so the app models and the conversation history stay loaded between turns.
+
+One session can hold several apps. Each prompt that the agent sends to Mentor names the apps it acts on by their asset keys. Mentor loads an existing app the first time a turn acts on it. To create an app, the agent asks Mentor in a turn of its own, with the app's kind, name, and portfolio. The run reports the key of the app that Mentor created, and later turns refer to the app by that key.
 
 A session persists across turns. A turn that fails, or that you cancel, leaves the session and its conversation in place, so you continue in the same session rather than starting another. The session runs one turn at a time, so wait for a turn to finish before you start the next.
 
@@ -45,13 +47,13 @@ Editing inside a session stays scoped to the session. To make changes part of th
 
 ## Session expiry
 
-A session closes after a period of inactivity, and the edits you didn't publish are discarded. Publish before a long pause. To continue, start a new session and load the app again. The new session loads the app's most recent revision, so it includes changes that others published from ODC Studio.
+A session closes after a period of inactivity, and the edits you didn't publish are discarded. Publish before a long pause. To continue, start a new session. The new session starts from each app's most recent published revision, so it includes changes that others published from ODC Studio.
 
-Work on one app in one session at a time.
+If Mentor reports that a session can't hold another app, the agent starts a new session for that app.
 
 Close a session once its work is published, or once you no longer need it. An open session keeps server resources allocated until it times out. Publish before you close a session, so your changes become part of the app.
 
-If a session returns wrong or empty results, or references something that doesn't exist, cancel the turn, close the session, and then start a new session. A new session loads the current app model.
+If a session returns wrong or empty results, or references something that doesn't exist, cancel the turn, close the session, and then start a new session. A new session starts from the most recent published revision of each app.
 
 ## Concurrent changes to an app
 
@@ -78,4 +80,4 @@ When a turn reports success, confirm that the change was applied before you move
 
 A Mentor turn runs for a couple of minutes, and complex UI work can take several turns, so expect a multi-step change to take time.
 
-Before a publish, deploy, or rollback, the agent is instructed to restate the operation and wait for your confirmation. Reads, searches, and edits inside a session run immediately. For more information about how confirmation works, refer to [Governance in OutSystems MCP](governance.md#confirming-state-changing-operations).
+Before it creates an app, publishes, deploys, or rolls back, the agent is instructed to restate the operation and wait for your confirmation. Reads, searches, and edits inside a session run immediately. For more information about how confirmation works, refer to [Governance in OutSystems MCP](governance.md#confirming-state-changing-operations).

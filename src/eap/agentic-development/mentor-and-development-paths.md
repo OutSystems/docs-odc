@@ -63,7 +63,7 @@ The paths differ in where you work, who sends prompts to Mentor, and what Mentor
 | ---- | -------------- | --------------------------- | -------------------- |
 | Mentor Studio | The Mentor panel in ODC Studio | You | The asset you have open, such as a web app, a library, or an agentic app |
 | Mentor Web | ODC Portal | You | A new app, from a prompt or a requirements document |
-| OutSystems MCP | Your MCP host, such as Claude Code or Cursor | The agent in your MCP host | An app that a Mentor session loads, such as an existing app or one that the agent creates from a template |
+| OutSystems MCP | Your MCP host, such as Claude Code or Cursor | The agent in your MCP host | The apps that a Mentor session holds, such as existing apps or one that Mentor creates at the agent's request |
 
 ### Request flow in Mentor Studio
 
@@ -85,7 +85,7 @@ For more information, refer to [AI app generation in Mentor Web](mentor-web/how-
 
 With OutSystems MCP, you describe the outcome you want to the agent in your MCP host. The agent reads your tenant's context, delegates app changes to Mentor, and runs the publish and deploy steps.
 
-Mentor runs in a server-side Mentor session that holds one loaded app model. Mentor edits the model in the session and returns the result to the agent. The model stays on the server, and the agent inspects the app through context lookups. The edits become part of the app when the agent publishes them.
+Mentor runs in a server-side Mentor session that holds the model of each app it works on. Mentor edits the model in the session and returns the result to the agent. The model stays on the server, and the agent inspects the app through context lookups. The edits become part of the app when the agent publishes them.
 
 The OutSystems tool descriptions instruct the agent to restate publish, deploy, and rollback operations and wait for your confirmation. The agent in your MCP host is separate from Mentor's own agents. For each meaning of the word agent, refer to [Context-dependent terms](agentic-development-terminology.md#context-dependent-terms).
 
@@ -98,7 +98,7 @@ Every path works on the same OutSystems Model, so you can continue an app in a d
 The following examples show how you continue an app across paths:
 
 * An app that Mentor Web generates opens in ODC Studio, where you continue with Mentor Studio or manual development.
-* A new Mentor session in OutSystems MCP loads the app's most recent revision, so it includes changes that others published from ODC Studio.
+* A new Mentor session in OutSystems MCP starts from the app's most recent published revision, so it includes changes that others published from ODC Studio.
 
 If someone publishes a newer revision after your session loads the app, Mentor reconciles the two revisions on the next publish. Mentor merges changes that don't overlap. When changes overlap, the agent reports the newer revision and asks you how to proceed. For more information, refer to [Concurrent changes to an app](outsystems-mcp/mentor-delegation.md#concurrent-changes-to-an-app).
 

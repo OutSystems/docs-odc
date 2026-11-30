@@ -32,7 +32,7 @@ Caller tenant does not match request tenant.
 
 ## Cause
 
-The tenant in the authentication token doesn't match the tenant scope of the request. Your MCP host is the AI application you work in, such as Claude Code, Cursor, or AWS Kiro. This error happens when your MCP host is signed in to one tenant but the request targets resources owned by a different tenant.
+The tenant in the authentication token doesn't match the tenant scope of the request. Your MCP host is the AI application you work in, such as Claude Code, Cursor, or Kiro. This error happens when your MCP host is signed in to one tenant but the request targets resources owned by a different tenant.
 
 ## Impact
 

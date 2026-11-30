@@ -23,7 +23,7 @@ topic:
 
 # Context Service errors
 
-The Context Service powers tenant-wide discovery and semantic search across the Enterprise Context Graph. It backs the context tools that the OutSystems MCP server exposes to the agent in your MCP host. Your MCP host is the AI application you work in, such as Claude Code, Cursor, or AWS Kiro. The agent uses these tools to find apps, entities, and integrations across an ODC tenant, and the OutSystems MCP server sends the matching requests to the Context Service. Errors in the `OS-CTXS` family surface in your MCP host when one of those requests fails.
+The Context Service powers tenant-wide discovery and semantic search across the Enterprise Context Graph. It backs the context tools that the OutSystems MCP server exposes to the agent in your MCP host. Your MCP host is the AI application you work in, such as Claude Code, Cursor, or Kiro. The agent uses these tools to find apps, entities, and integrations across an ODC tenant, and the OutSystems MCP server sends the matching requests to the Context Service. Errors in the `OS-CTXS` family surface in your MCP host when one of those requests fails.
 
 Several codes in this family signal failures inside the Context Service or its upstream dependencies that you can't resolve directly. The reference exists so you can match the code to a cause, take the corrective action when one is available, and include the exact code when you contact OutSystems Support.
 

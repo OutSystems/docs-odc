@@ -100,7 +100,7 @@ Behind the OutSystems MCP server, the work splits into three service sets:
 
 * Context Services query your application estate: apps, entities, integrations, screens, and dependencies.
 * Platform Services run lifecycle operations such as deploy, roll back, and impact analysis, and build external C# libraries.
-* Mentor Services delegate app building and editing to Mentor.
+* Mentor Services delegate building and editing of apps and other assets to Mentor.
 
 ## Mentor in the request path
 

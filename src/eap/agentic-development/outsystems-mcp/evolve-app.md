@@ -49,7 +49,6 @@ You need the following before you start:
 
 * An MCP host connected to your tenant. Refer to [Get started with OutSystems MCP](get-started.md).
 * An app you can change, and the role permissions for deploying to `TARGET_STAGE`. Deploy runs under the same access controls as ODC Portal. For more information, refer to [Governance in OutSystems MCP](governance.md).
-* Work on one app in one session at a time.
 
 ## Inspect the app
 

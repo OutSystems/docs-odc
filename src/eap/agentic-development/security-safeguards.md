@@ -85,6 +85,16 @@ Human approval is a safeguard against unintended changes. Mentor proposes comple
 
 Agentic development inherits your existing ODC governance. Access follows your ODC roles and permissions, and apps created or modified through agentic development follow the same governance, deployment, and review processes as any other ODC app. For how administrators govern who can use Mentor and how agentic development fits the software development lifecycle (SDLC), refer to [Agentic development in the SDLC](sdlc.md).
 
+## Work from an MCP host {#mcp-host}
+
+When you work from an MCP host through OutSystems MCP, two AI systems take part: the agent in your MCP host and Mentor. The safeguards on this page apply to Mentor. The agent, and the large language model (LLM) it runs on, are part of the MCP host that you choose and configure.
+
+* **Data boundary.** The OutSystems MCP server receives the tool calls that the agent sends, including the prompts the agent writes for Mentor. The LLM behind the agent receives your requests and the context that the agent sends it, such as tool results that describe your apps. In a security review, treat the context the agent sends to its LLM as the data that leaves OutSystems.
+* **Identity.** Each tool call runs under the identity that signs in to OutSystems MCP, which is your ODC user, or an ODC API client for an unattended agent. OutSystems authorizes each call against the roles of that identity, as it does in ODC Portal.
+* **Confirmation.** OutSystems enforces your roles on every operation. Confirmation before an operation that changes your tenant is an instruction that the agent follows, and your MCP host can also ask you to approve a tool call.
+
+For more information about identity, confirmation, and data residency, refer to [Governance in OutSystems MCP](outsystems-mcp/governance.md).
+
 ## Compliance {#compliance}
 
 OutSystems operates Mentor under its enterprise security and compliance framework. For certifications, attestations, AI providers, and data residency, visit the [OutSystems Trust Center](https://security.outsystems.com/).

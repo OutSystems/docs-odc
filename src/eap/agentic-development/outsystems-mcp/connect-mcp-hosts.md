@@ -1,5 +1,5 @@
 ---
-summary: OutSystems MCP setup connects Claude Code, AWS Kiro, Cursor, and GitHub Copilot to OutSystems Developer Cloud (ODC) with OAuth.
+summary: OutSystems MCP setup connects Claude Code, Kiro, Cursor, and GitHub Copilot to OutSystems Developer Cloud (ODC) with OAuth.
 tags:
   - Agentic
   - AI
@@ -28,11 +28,11 @@ isautopublish: true
 
 # Connect MCP hosts to OutSystems MCP
 
-This page shows you how to connect your MCP host, the AI application you work in, to the OutSystems MCP server. It covers Claude Code, Cursor, AWS Kiro, and GitHub Copilot, and the settings any other MCP host needs. Each MCP host also loads the OutSystems skill, the instructions that tell the agent how to use the OutSystems tools. The install steps differ per MCP host, and each MCP host has its own section on this page. After you connect, refer to [Get started with OutSystems MCP](get-started.md) to authenticate and run a first request. For the terms this page uses, such as MCP host, OutSystems skill, OutSystems plugin, and OutSystems Power, refer to [Agentic development terminology](../agentic-development-terminology.md).
+This page shows you how to connect your MCP host, the AI application you work in, to the OutSystems MCP server. It covers Claude Code, Cursor, Kiro, and GitHub Copilot, and the settings any other MCP host needs. Each MCP host also loads the OutSystems skill, the instructions that tell the agent how to use the OutSystems tools. The install steps differ per MCP host, and each MCP host has its own section on this page. After you connect, refer to [Get started with OutSystems MCP](get-started.md) to authenticate and run a first request. For the terms this page uses, such as MCP host, OutSystems skill, OutSystems plugin, and OutSystems Power, refer to [Agentic development terminology](../agentic-development-terminology.md).
 
 <div class="info" markdown="1">
 
-The steps on this page assume that you're comfortable with command-line tools and configuration files. To have an AI tool such as Claude Code or AWS Kiro set up OutSystems MCP with you instead, refer to [Use the guided setup file](get-started.md#guided-setup).
+The steps on this page assume that you're comfortable with command-line tools and configuration files. To have an AI tool such as Claude Code or Kiro set up OutSystems MCP with you instead, refer to [Use the guided setup file](get-started.md#guided-setup).
 
 </div>
 
@@ -58,9 +58,9 @@ Claude Code is a validated MCP host. You connect it with the OutSystems plugin, 
 
 The **Code** tab of Claude Desktop runs Claude Code, so the same steps apply there. The **Code** tab requires a paid Claude plan.
 
-## Connect AWS Kiro
+## Connect Kiro
 
-AWS Kiro is a validated MCP host. Install the OutSystems Power, set your tenant URL, and sign in on the first request. A Power is a package you install in Kiro from the Powers panel. The OutSystems Power delivers the OutSystems skill.
+Kiro is a validated MCP host. Install the OutSystems Power, set your tenant URL, and sign in on the first request. A Power is a package you install in Kiro from the Powers panel. The OutSystems Power delivers the OutSystems skill.
 
 1. Open the Powers panel, select **Add Custom Power**, then **Import power from GitHub**. Paste the following URL and select **Install**:
 
@@ -206,7 +206,7 @@ OutSystems updates the OutSystems MCP server on the tenant side. You update the 
 
     The first command refreshes Claude Code's copy of the OutSystems marketplace. The second command compares your installed plugin with that copy and installs the newer version. Run on its own, the second command compares with the old copy and reports that you already have the latest version.
 
-* **AWS Kiro:** Update the OutSystems Power from the Powers panel. To reinstall the latest version, uninstall the Power and import it again from the same URL.
+* **Kiro:** Update the OutSystems Power from the Powers panel. To reinstall the latest version, uninstall the Power and import it again from the same URL.
 * **Cursor CLI and GitHub Copilot:** The saved skill file keeps the version you installed. Download the current [Cursor skill file](https://raw.githubusercontent.com/OutSystems/outsystems-mcp/refs/heads/main/cursor/skills/outsystems/SKILL.md) or [Copilot skill file](https://raw.githubusercontent.com/OutSystems/outsystems-mcp/refs/heads/main/copilot/skill.md) again, and replace the text you saved. If you added the skill to the end of an existing file, replace only the text you added.
 * **Cursor app:** A team administrator refreshes the `OutSystems/outsystems-mcp` import under **Plugins** > **Team Marketplaces** in the Cursor dashboard.
 

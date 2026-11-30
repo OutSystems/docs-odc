@@ -114,7 +114,7 @@ This section routes you to the configuration steps for the user's AI tool. Ask w
 | ------- | ------- |
 | Claude Code, in a terminal or in the **Code** tab of Claude Desktop | Claude Code |
 | Cursor | Cursor |
-| AWS Kiro | AWS Kiro |
+| Kiro | Kiro |
 | GitHub Copilot, in VS Code or the Copilot CLI | GitHub Copilot |
 | Claude Desktop, **Chat** tab | Claude Desktop Chat tab |
 | Any other tool that supports remote MCP over HTTP | Another AI tool |
@@ -193,9 +193,9 @@ On a Cursor Team or Enterprise plan, an administrator can install the plugin fro
 
 Continue with the Sign in section.
 
-### AWS Kiro
+### Kiro
 
-Use these steps when the user works in AWS Kiro. The OutSystems Power delivers the OutSystems skill. Kiro blocks the agent from writing to the `~/.kiro/settings/` folder, so the user makes the configuration edit in step 2 themselves.
+Use these steps when the user works in Kiro. The OutSystems Power delivers the OutSystems skill. Kiro blocks the agent from writing to the `~/.kiro/settings/` folder, so the user makes the configuration edit in step 2 themselves.
 
 1. Ask the user to open the Powers panel by selecting the ghost icon with a lightning bolt. In the panel, select **Add Custom Power**, then **Import power from GitHub**. Enter the following URL, and select **Install**:
 
@@ -268,7 +268,7 @@ Use this section when the user works in the **Chat** tab of Claude Desktop. The 
 Tell the user to continue in one of the following tools, and then follow the section for that tool:
 
 * The **Code** tab of Claude Desktop, or Claude Code in a terminal. Both require a paid Claude plan. Follow the Claude Code section.
-* Cursor, AWS Kiro, or GitHub Copilot. Follow the section for the tool, and check that the user's plan includes it.
+* Cursor, Kiro, or GitHub Copilot. Follow the section for the tool, and check that the user's plan includes it.
 
 In the new tool, the user opens the folder that holds this guide, starts a session, and runs the guide again. If the user has none of these tools, stop and tell the user that OutSystems MCP setup needs one of them.
 

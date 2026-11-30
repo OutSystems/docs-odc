@@ -1,12 +1,11 @@
 ---
-summary: OutSystems Developer Cloud (ODC) Mentor Web and Mentor Studio limitations, covering session persistence, blueprint phases, and editor restrictions.
+summary: OutSystems Developer Cloud (ODC) limitations for Mentor Web, Mentor Studio, and OutSystems MCP, covering sessions, blueprint phases, editor restrictions, and work from an MCP host.
 tags:
-  - Agentic
   - AI
+  - Agentic
   - Mentor
   - Mentor Studio
   - Mentor Web
-  - Themes
 guid: 53247733-479b-4853-90a8-dd366ce0fba3
 locale: en-us
 app_type: reactive web apps
@@ -32,7 +31,7 @@ isautopublish: true
 
 Agentic development uses generative AI, so its output is non-deterministic and varies with task complexity. Some limitations come from how generative AI works; others come from how OutSystems has built AI assistance in ODC. Review results and refine as you go.
 
-This page documents constraints for Mentor Web and Mentor Studio, which cover app generation and development in ODC Studio. Review these limitations alongside the capabilities for [Mentor Web](mentor-web/capabilities.md) and [Mentor Studio](mentor-studio/capabilities.md) when planning projects that use these paths. For more information about the limits that apply when you work from an MCP host, refer to [Platform limits](../getting-started/system-requirements.md#platform-limits).
+This page documents constraints for the three agentic development paths: Mentor Web for app generation, Mentor Studio for development in ODC Studio, and OutSystems MCP for work from an MCP host. Review these limitations alongside the capabilities for [Mentor Web](mentor-web/capabilities.md) and [Mentor Studio](mentor-studio/capabilities.md) when planning projects that use these paths. For the platform limits that apply to every path, refer to [Platform limits](../getting-started/system-requirements.md#platform-limits).
 
 ## App generation (Mentor Web) {#app-generation}
 
@@ -87,6 +86,18 @@ Mentor Studio can attempt any change within a web app, but success varies by tas
 * **Response latency.** Response times vary, even for straightforward tasks. Wait for Mentor Studio to finish before retrying the same request.
 * **Apply errors.** "Failed to apply changes" errors occur in some cases and trigger repeated retries. If this happens, start a new conversation and rephrase the request.
 * **Screen generation.** Screen generation and editing produces more errors than working with logic or data. Review screen changes carefully after each request.
+
+## Development from an MCP host (OutSystems MCP) {#mcp-development}
+
+The following limitations apply when the agent in your MCP host builds and changes apps through OutSystems MCP. Each item links to the page that describes the behavior.
+
+* **Mobile apps.** Through OutSystems MCP, Mentor doesn't create, load, or edit mobile apps or mobile libraries. Build mobile apps in ODC Studio.
+* **Session expiry.** A Mentor session closes after a period of inactivity and discards the edits you didn't publish. Publish before a long pause. For more information, refer to [Session expiry](outsystems-mcp/mentor-delegation.md#session-expiry).
+* **Success reporting.** A Mentor turn can finish without applying the edit. Read the result of each turn, or inspect the app, before you continue. For more information, refer to [Task sequence for delegated edits](outsystems-mcp/mentor-delegation.md#why-this-matters-for-your-prompts).
+* **Repeated publishes.** Publishing an app again while its previous publish is still running can leave the app unable to publish. Wait for each publish to finish. For more information, refer to [Publish a revision](outsystems-mcp/evolve-app.md#publish-a-revision).
+* **External library references.** Mentor can fail to add an external library reference to an app. Add the dependency in ODC Studio, then continue from your MCP host. For more information, refer to [Extend an app with custom C# code](outsystems-mcp/extend-with-csharp.md).
+
+For the limits of your tenant and of Mentor that also apply to work from an MCP host, refer to [Limits](outsystems-mcp/outsystems-mcp-overview.md#limits).
 
 ## Related resources {#related-resources}
 

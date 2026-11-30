@@ -5,8 +5,8 @@ tags:
   - AI
   - Architecture
   - Deploy
+  - Mentor
   - Monitoring
-  - Troubleshooting
   - Workflows
 guid: a76b6c8f-15b1-4080-a049-4c297ef8c92c
 locale: en-us
@@ -20,7 +20,9 @@ coverage-type:
 content-type:
   - reference
 audience:
+  - Architect
   - Developer
+  - Platform administrator
 topic:
   - creating-apps
 isautopublish: true
@@ -52,13 +54,13 @@ For more information about how the graph is built and its freshness limits, refe
 
 ## Mentor Services
 
-Use these tools to create an app or delegate a change to Mentor, which edits the app model on the server inside a session.
+Use these tools to delegate work to Mentor, which creates and edits app models on the server inside a session.
 
-* Start a session on an app, or create a new app from a template or from an existing app within a session.
-* Send a prompt to run an edit turn, poll the run until it finishes, and cancel a turn.
+* Start a session.
+* Send a prompt to run a turn that creates an app or changes the apps the prompt names, poll the run until it finishes, and cancel a turn.
 * Publish the session's edits, and close the session when the work is done.
 
-Mentor runs as a session that holds the loaded app model. A session holds one app and runs one turn at a time. For more information about delegation and sessions, refer to [Delegation to Mentor](mentor-delegation.md).
+A session holds the model of each app that Mentor works on in it, and runs one turn at a time. For more information about delegation and sessions, refer to [Delegation to Mentor](mentor-delegation.md).
 
 ## Platform Services
 

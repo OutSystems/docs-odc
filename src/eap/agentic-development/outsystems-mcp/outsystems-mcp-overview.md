@@ -32,7 +32,7 @@ isautopublish: true
 
 # OutSystems MCP
 
-OutSystems MCP connects the AI application you work in, such as Claude Code, Cursor, AWS Kiro, or GitHub Copilot, to OutSystems Developer Cloud (ODC). You ask the AI agent in that application to build, change, and deploy OutSystems apps. ODC compiles and runs those apps with the same standards and governance as any other OutSystems app.
+OutSystems MCP connects the AI application you work in, such as Claude Code, Cursor, Kiro, or GitHub Copilot, to OutSystems Developer Cloud (ODC). You ask the AI agent in that application to build, change, and deploy OutSystems assets, such as apps. ODC compiles and runs those assets with the same standards and governance as any other OutSystems asset.
 
 OutSystems MCP is also known as OutSystems Agent Experience. For more information about the names, refer to [Agentic development terminology](../agentic-development-terminology.md).
 
@@ -71,7 +71,7 @@ Developers build with OutSystems from the MCP host they prefer, in a range of ro
 From a connected MCP host, you ask the agent to delegate work to OutSystems through tool calls, across the following workflows:
 
 * Find apps across your tenant, inspect an app's screens, data model, logic, and roles, and map its dependencies and dependents.
-* Create an app from a standard template, then build it with Mentor. For the asset types Mentor builds, refer to the scope in [Capabilities and patterns for Mentor Studio](../mentor-studio/capabilities.md#scope). For agentic apps, refer to [Agentic apps in ODC](../../building-apps/build-ai-powered-apps/agentic-apps.md).
+* Have Mentor create an asset, such as an app, and build it from your description. The asset types that Mentor creates depend on your tenant, so ask the agent which types it can create. If Mentor can't create the type you ask for, the agent reports the types it can create. For the asset types Mentor builds, refer to the scope in [Capabilities and patterns for Mentor Studio](../mentor-studio/capabilities.md#scope). For agentic apps, refer to [Agentic apps in ODC](../../building-apps/build-ai-powered-apps/agentic-apps.md).
 * Evolve an existing app by delegating changes to Mentor, then publish and deploy.
 * Extend an app with a custom C# external library.
 
@@ -132,7 +132,7 @@ The following behaviors apply when you work from an MCP host:
 
 OutSystems validates the following MCP hosts:
 
-* AWS Kiro
+* Kiro
 * Claude Code, including the **Code** tab of Claude Desktop
 * Cursor, in the Cursor IDE and the Cursor CLI
 * GitHub Copilot, in VS Code, the Copilot CLI, and Visual Studio on Windows
