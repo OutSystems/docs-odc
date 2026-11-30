@@ -1,5 +1,5 @@
 ---
-summary: The default value specified for <ParameterName> is unsupported.
+summary: OutSystems Developer Cloud (ODC) external libraries require supported C# parameter defaults before you upload a new ZIP file.
 tags:
   - C#
   - Libraries

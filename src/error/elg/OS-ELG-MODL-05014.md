@@ -1,5 +1,5 @@
 ---
-summary: More than one structure, '<StructureName>', was found with the name '<Name>'.
+summary: OutSystems Developer Cloud (ODC) external library errors, fix duplicate OSStructure names in C# structures before uploading a new ZIP.
 tags:
   - C#
   - Libraries

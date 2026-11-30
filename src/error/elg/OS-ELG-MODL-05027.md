@@ -1,5 +1,5 @@
 ---
-summary: The assembly <AssemblyName>, which contains the interface decorated with the OSInterface attribute, is not located in the root directory of the zip file.
+summary: OutSystems Developer Cloud (ODC) external library ZIP structure fixes OSInterface assembly errors by placing interface files in the ZIP root.
 tags:
   - .NET
   - C#
