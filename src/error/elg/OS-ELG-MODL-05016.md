@@ -1,7 +1,9 @@
 ---
 summary: The parameter '<ParamaterName>' in action '<ActionName>' is passed by reference. Passing parameters by reference is not supported.
 tags:
+  - .NET
   - C#
+  - Extensions
   - Libraries
   - Troubleshooting
 guid: c8853561-096d-4400-b070-1159b4463503

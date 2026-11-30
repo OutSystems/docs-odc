@@ -1,6 +1,7 @@
 ---
 summary: OS-FRGE-AST-50001 is an OutSystems Developer Cloud (ODC) internal error with no specific cause, blocking your request until the issue is resolved.
 tags:
+  - Forge
   - Troubleshooting
 guid: 4f7706c9-3888-4590-b06b-d5824cfc6c83
 locale: en-us
