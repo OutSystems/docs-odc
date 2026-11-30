@@ -81,7 +81,7 @@ Before you start, complete the steps in [Authenticate with Microsoft Entra ID](#
     * `TOKEN`: Token value used by Cloud Connector.
     * `SECURE_GATEWAY_ADDRESS`: Address of the Private Gateway endpoint.
     * `LOCAL_PORT`: Port that apps use to reach the server through the Private Gateway.
-    * `AZURE_SQL_SERVER`: Fully qualified name of your Azure SQL server, for example `example12345.database.windows.net`.
+    * `AZURE_SQL_SERVER`: Fully qualified name of your Azure SQL server, for example `sqlserver.example.com`.
 
 1. In the Azure portal, add the public IP address of the system that runs Cloud Connector to the firewall rules of your Azure SQL server. Cloud Connector opens the connection to Azure SQL from that system.
 1. In ODC Portal, on the configuration screen of your Azure SQL connection, toggle on **Connect via private gateway**.
@@ -93,4 +93,4 @@ Before you start, complete the steps in [Authenticate with Microsoft Entra ID](#
     authentication=ActiveDirectoryServicePrincipal;serverName=SERVER_NAME
     ```
 
-    Replace `SERVER_NAME` with the fully qualified name of your Azure SQL server, for example `example12345.database.windows.net`. The domain suffix depends on the Azure cloud that hosts your server.
+    Replace `SERVER_NAME` with the fully qualified name of your Azure SQL server, for example `sqlserver.example.com`. The domain suffix depends on the Azure cloud that hosts your server.
