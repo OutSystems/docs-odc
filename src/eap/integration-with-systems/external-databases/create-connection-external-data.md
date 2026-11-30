@@ -7,7 +7,6 @@ tags:
   - External Databases
   - Private Gateway
   - SQL
-  - Testing
 guid: 32004a44-1a95-46b2-abcb-88ad76f51961
 locale: en-us
 app_type: mobile apps, reactive web apps
@@ -64,7 +63,7 @@ External data connections can be created with read-only permissions or other per
 To access private data that is not available over the internet, connect to your external data source through a [private gateway](../../manage-platform-app-lifecycle/private-gateway.md). The connection process varies depending on the type of data source:
 
 * All data sources:
-    1. In the ODC Portal, open the connection configuration screen. First, toggle on the `Private gateway` and then enter the port number in the `Private gateway port` field.
+    1. In the ODC Portal, open the connection configuration screen. Toggle on **Connect via private gateway**, and then enter the port number in the **Private gateway port** field.
 * SAP BAPI database:
     1. Run the Cloud Connector with the following command:
 
@@ -82,6 +81,7 @@ To access private data that is not available over the internet, connect to your 
     1. To route requests through the Cloud Connector and still use a valid Application Server value, a [SAP Router](https://support.sap.com/en/tools/connectivity-tools/saprouter.html) is needed.
 * Azure SQL Server (all instances):
     1. Proxy mode is required, as it ensures a stable connection by routing all traffic through the Azure SQL Gateway.
+    1. If you authenticate with a Microsoft Entra ID Service Principal, in the **Additional parameters** field, add `authentication=ActiveDirectoryServicePrincipal;serverName=SERVER_NAME`. Replace `SERVER_NAME` with the fully qualified name of your Azure SQL server. For more information, refer to [Authenticate with Microsoft Entra ID through a Private Gateway](considerations-azure-sql.md#authenticate-with-microsoft-entra-id-through-a-private-gateway).
 * Oracle Real Application Clusters (RAC):
     1. Oracle Real Application Clusters (RAC) is supported through the Private Gateway when using Oracle Connection Manager (CMAN) in Traffic Director Mode as an intermediary proxy between ODC and Oracle Single Client Access Name (SCAN).
     1. Run the Cloud Connector with the following command:
@@ -179,6 +179,7 @@ You can use advanced parameters to add additional parameters for a database conn
 
 * For **SQL Server** and **Azure SQL**, to select the desired schema on the database, enter `currentSchema=SCHEMA_NAME`. For **Oracle** to select the desired schema on the database, enter `current_schema=SCHEMA_NAME`. Replace `SCHEMA_NAME` with the schema name.
 * For **Oracle**, use `NLS_SORT=VALUE` to set the linguistic sort sequence for character comparisons in operations such as `ORDER BY` and `WHERE` clauses, and use `NLS_COMP=VALUE` to control whether those comparisons use binary or linguistic collation. Replace `VALUE` with a supported setting. Refer to [NLS_SORT](https://docs.oracle.com/en/database/oracle/oracle-database/23/refrn/NLS_SORT.html) and [NLS_COMP](https://docs.oracle.com/en/database/oracle/oracle-database/23/refrn/NLS_COMP.html) in the Oracle documentation for supported values.
+* For **Azure SQL** connections through a Private Gateway that use Microsoft Entra ID authentication, enter `authentication=ActiveDirectoryServicePrincipal;serverName=SERVER_NAME`. Replace `SERVER_NAME` with the fully qualified name of your Azure SQL server. For more information, refer to [Authenticate with Microsoft Entra ID through a Private Gateway](considerations-azure-sql.md#authenticate-with-microsoft-entra-id-through-a-private-gateway).
 * To establish a connection with the **SQL Server** and allow the client to bypass certificate validation, add the `trustServerCertificate=true` parameter to the additional parameters.
     * If your **SQL Server** uses a certificate from a private certificate authority or a self-signed certificate, upload the certificate in ODC Portal instead of adding `trustServerCertificate=true`. For more information, refer to [Use custom certificates in external database connections](custom-certificates.md).
 * You can configure connection pool settings for all available relational database connectors. Changing the connection pool settings can significantly impact performance.
