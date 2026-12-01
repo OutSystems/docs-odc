@@ -1,5 +1,5 @@
 ---
-summary: Error fetching the entity list
+summary: ODC entity list errors prevent integration with external systems; refresh the list and test connection settings to restore entity selection.
 tags:
   - Entities
   - Troubleshooting
