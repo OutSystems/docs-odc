@@ -685,13 +685,37 @@ The target location for the resource in the form of a file path
 
 <div class="info" markdown="1">
 
-Applies only to Cordova apps. For more information about setting the app icon for Capacitor and Cordova apps, refer to [Modify the app icon](../modify-the-app-icon.md).
+The `imageCatalog` properties apply only to **Cordova apps**. The `adaptiveIcon` and `layeredIcon` properties apply only to **Capacitor apps built with MABS 13 or later**. For more information about setting the app icon for Capacitor and Cordova apps, refer to [Modify the app icon](../modify-the-app-icon.md).
 
 </div>
 
-Sets image catalogs with your own image for each app icon size, in place of the app icon images ODC creates from the **Icon** in the app properties. For more information about the sizes and densities that each catalog must include, refer to [App icon and splash screen image catalogs](image-catalogs.md).
+Customizes the app icon beyond the single **Icon** image in the app properties. The available properties depend on the app type:
 
-#### Example {#icons-example}
+* **Cordova apps**: Image catalogs with your own image for each app icon size, in place of the app icon images ODC creates from the **Icon** in the app properties. For more information about the sizes and densities that each catalog must include, refer to [App icon and splash screen image catalogs](image-catalogs.md).
+* **Capacitor apps**: An Android adaptive icon built from separate layers, and an iOS layered icon created in Apple's Icon Composer.
+
+#### Example for Capacitor apps {#icons-example-capacitor}
+
+```json
+{
+  "buildConfigurations": {
+    "icons": {
+      "android": {
+        "adaptiveIcon": {
+          "foregroundImage": "$images.AdaptiveIconForeground",
+          "backgroundColor": "#F2F4F7",
+          "monochromeImage": "$images.AdaptiveIconMonochrome"
+        }
+      },
+      "ios": {
+        "layeredIcon": "$resources.AppIcon.zip"
+      }
+    }
+  }
+}
+```
+
+#### Example for Cordova apps {#icons-example}
 
 ```json
 {
@@ -737,11 +761,12 @@ Android-specific configurations for the app icon.
 * Optional
 * Type: `object`
 
-The `android` object has the following property:
+The `android` object has the following properties:
 
 | Property | Type | Required |
 | :---- | :---- | :---- |
 | [imageCatalog](#icons-image-catalog) | `array` of `object` | Optional |
+| [adaptiveIcon](#icons-adaptive-icon) | `object` | Optional |
 
 #### `ios` {#icons-ios}
 
@@ -752,11 +777,12 @@ iOS-specific configurations for the app icon.
 * Optional
 * Type: `object`
 
-The `ios` object has the following property:
+The `ios` object has the following properties:
 
 | Property | Type | Required |
 | :---- | :---- | :---- |
 | [imageCatalog](#icons-image-catalog) | `array` of `object` | Optional |
+| [layeredIcon](#icons-layered-icon) | `string` | Optional |
 
 #### `imageCatalog` {#icons-image-catalog}
 
@@ -804,6 +830,103 @@ The app icon size in pixels that the image is for, such as `"180"`. Applies only
 * Required
 * Type: `string`
 * Placeholders: _none_
+
+#### `adaptiveIcon` {#icons-adaptive-icon}
+
+<div class="info" markdown="1">
+
+Applies only to Capacitor apps built with MABS 13 or later.
+
+</div>
+
+Sets the layers of the Android adaptive icon, which all Android versions that MABS 13 supports display. The launcher applies its own mask to the layers, such as a circle or a rounded square. ODC still requires the **Icon** in the app properties to build the app.
+
+When you set at least one of `foregroundImage`, `backgroundImage`, or `backgroundColor`, the adaptive icon contains only the layers you set. ODC doesn't fill a missing layer from the **Icon** in the app properties. When you set none of those three properties, ODC uses the **Icon** in the app properties as the foreground.
+
+Each layer image can be a PNG, an SVG, or another common image format, and ODC converts it to PNG during the build. Each layer image must be square. A raster image, such as a PNG, must also be at least 432 x 432 px. An SVG image can have any size. Design each layer on the full 108 x 108 dp adaptive icon canvas and keep the important content inside the central 66 x 66 dp safe zone. ODC doesn't pad the layer images or fit them into the safe zone. For more information about designing the layers, refer to [Adaptive icons](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive) in the Android documentation.
+
+`adaptiveIcon`
+
+* Optional
+* Type: `object`
+
+The `adaptiveIcon` object has the following properties:
+
+| Property | Type | Required |
+| :---- | :---- | :---- |
+| foregroundImage | `string` | Optional |
+| backgroundImage | `string` | Optional |
+| backgroundColor | `string` | Optional |
+| monochromeImage | `string` | Optional |
+
+`foregroundImage`
+
+The image for the foreground layer, typically your logo on a transparent background. The value can be one of the following:
+
+* A file path relative to the `resources` folder of the generated project
+* A reference to an OutSystems app image via `$images`
+* A reference to an OutSystems app resource via `$resources`
+
+Use one of the above.
+
+* Optional
+* Type: `string`
+* Placeholders: `images`, `resources`
+
+`backgroundImage`
+
+The image for the background layer. Accepts the same values as `foregroundImage`. If you set both `backgroundImage` and `backgroundColor`, ODC uses `backgroundImage`.
+
+* Optional
+* Type: `string`
+* Placeholders: `images`, `resources`
+
+`backgroundColor`
+
+A solid color for the background layer.
+
+* Optional
+* Type: `string`
+* Placeholders: _none_
+
+**pattern**: the string must match the following regular expression:
+
+```
+^#[0-9a-fA-F]{6}$
+```
+
+`monochromeImage`
+
+The image for the monochrome layer. On Android 13 (API level 33) or later, the launcher tints this layer to match the device wallpaper and theme when the user turns on themed icons. Accepts the same values as `foregroundImage`. If you don't set `monochromeImage`, the app doesn't have a themed icon.
+
+* Optional
+* Type: `string`
+* Placeholders: `images`, `resources`
+
+#### `layeredIcon` {#icons-layered-icon}
+
+<div class="info" markdown="1">
+
+Applies only to Capacitor apps built with MABS 13 or later.
+
+</div>
+
+Sets an iOS app icon that you create in Apple's Icon Composer. Devices running iOS 26 or later render the icon layers with the Liquid Glass material and in the **Default**, **Dark**, and **Mono** appearances. Xcode generates the icons that earlier iOS versions require from the same file. When you set `layeredIcon`, ODC doesn't use the **Icon** in the app properties for iOS. For more information about creating the icon, refer to [Icon Composer](https://developer.apple.com/icon-composer/) in the Apple documentation.
+
+Icon Composer saves the icon as an `.icon` folder. To add the icon to your app, compress the folder into a `.zip`, `.tar`, or `.tgz` file. ODC uses the file extension to decide how to extract the file. The compressed file must contain exactly one `.icon` folder, or the contents of one `.icon` folder.
+
+The value can be one of the following:
+
+* A file path relative to the `resources` folder of the generated project
+* A reference to an OutSystems app resource via `$resources`. Set the resource **Deploy Action** to **Deploy to Target Directory**.
+
+Use one of the above.
+
+`layeredIcon`
+
+* Optional
+* Type: `string`
+* Placeholders: `resources`
 
 ### `splashscreens` {#splash-screen}
 
