@@ -2,7 +2,7 @@
 guid: f87890c8-0e38-443b-85be-38be20882571
 locale: en-us
 summary: Cordova extensibility configurations for OutSystems Developer Cloud (ODC) show JSON use cases for plugins, secrets, images, and deep links.
-figma: 
+figma:
 coverage-type:
   - apply
   - understand
@@ -15,11 +15,15 @@ audience:
   - Tech lead
 tags:
   - Cordova
+  - Extensions
+  - JavaScript
   - Mobile app
   - Plugins
+  - Settings
 outsystems-tools:
   - odc studio
-helpids: 
+helpids:
+isautopublish: true
 ---
 
 # Cordova-based extensibility configurations use cases
@@ -58,6 +62,12 @@ The value is hard-coded and locks the screen to portrait.
         }
     (...)
     }
+
+### Allow navigation to other hosts
+
+In apps built with MABS 13 or later, the main WebView only loads pages from the app's own host. A **RedirectToURL** destination or a link that points to another host opens in the device's default browser. On iOS, an iframe that points to another host stays blank.
+
+To allow other hosts, use `network.allowNavigation` in the universal extensibility configurations schema. If your app still uses the Cordova-based schema, [migrate it to the universal schema](migrate-cordova-schema.md) first. For more information, refer to [allowNavigation](extensibility-configurations/extensibility-app-reference.md#allow-navigation).
 
 ### Define a custom variable
 

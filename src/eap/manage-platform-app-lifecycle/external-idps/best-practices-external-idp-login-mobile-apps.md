@@ -12,11 +12,12 @@ app_type: mobile apps
 platform-version: odc
 audience:
   - Developer
+  - Front-end developer
 tags:
-  - Authentication
-  - Best Practices
+  - Android
   - External Authentication
   - IdP
+  - iOS
   - Mobile app
   - OAuth
   - Security
@@ -76,6 +77,12 @@ To prevent duplicate processing and ensure correct session initialization, imple
 1. **Dynamically Fetch Endpoints**: Always obtain the target redirection URLs by calling the platform's built-in `GetExternalLoginURL` or `GetExternalLogoutURL` actions.  
 
 1. **Execute a Native Handover**: Pass that dynamically generated URL directly into a standard _RedirectToURL_ node. This ensures the application runtime correctly transfers control over to the secure system frame.  
+
+<div class="info" markdown="1">
+
+The login URL opens in the system authentication session (Custom Tabs on Android, ASWebAuthenticationSession on iOS), not in the app's main WebView. The restriction that limits the main WebView to the app's own host doesn't affect this flow.
+
+</div>
 
 ### Benefits
 

@@ -9,12 +9,15 @@ tags:
   - Android
   - Capacitor
   - Cordova
+  - Events
   - iOS
   - Mobile app
   - Plugins
 audience:
+  - Architect
   - Developer
   - Front-end developer
+  - Tech lead
 outsystems-tools:
   - odc studio
 coverage-type:
@@ -24,6 +27,7 @@ topic:
   - close-inappbrowser-sessions
   - handle-inappbrowser-events
   - open-inappbrowser-urls
+isautopublish: true
 ---
 
 # InAppBrowser plugin
@@ -38,7 +42,9 @@ This documentation page applies to version 2.0.0 of the plugin and onwards.
 
 Use the InAppBrowser plugin to open external URLs directly in your application, either within a web view, or a system in-app browser (Custom Tabs for Android and SafariViewController for iOS). You can also use the plugin to open URLs in the device's default browser.
 
-All three browser targets of the plugin behave like standard web browsers, and can't access Cordova or Capacitor APIs. For this reason, the plugin is recommended if you need to load third-party (untrusted) content, instead of loading it into the main Cordova or Capacitor WebView (for example, using the RedirectToURL destination). The plugin's browser targets are not subject to the allowlist.
+All three browser targets of the plugin behave like standard web browsers, and can't access Cordova or Capacitor APIs. For this reason, use the plugin to show third-party (untrusted) content, instead of loading it into the main Cordova or Capacitor WebView. The plugin's browser targets aren't subject to the navigation allowlist of the main WebView. The network settings of the app still apply, for example cleartext HTTP is only available when the app allows it.
+
+The main WebView only loads pages from the app's own host. For Cordova apps, this applies to apps built with MABS 13 or later. A **RedirectToURL** destination or a link that points to another host opens in the device's default browser instead of the WebView. To show external content inside your app, use one of the plugin's browser targets. To embed content from another host in the main WebView, for example in an iframe, add that host to `network.allowNavigation` in the extensibility configurations. For more information, refer to [allowNavigation](../../../building-apps/mobile/extensibility-configurations/extensibility-app-reference.md#allow-navigation).
 
 The InAppBrowser plugin is dual-stack, as it uses a Cordova plugin for Cordova apps, and a Capacitor plugin for Capacitor apps. For more information check [cordova-outsystems-inappbrowser](https://github.com/OutSystems/cordova-outsystems-inappbrowser) and [capacitor-os-inappbrowser](https://github.com/ionic-team/capacitor-os-inappbrowser).
 
@@ -68,7 +74,7 @@ To create the logic to open a URL in a web view, follow these steps in ODC Studi
 
 Here's the result of opening a URL in the web view, on Android:
 
-![Screenshot of a URL opened in a web view on an Android device](images/web-view-android.png "Web View on Android")
+![Screenshot of a URL opened in a web view on an Android device](images/web-view-ib.png "Web View on Android")
 
 ## Open a URL in a system browser inside the app
 
@@ -86,7 +92,7 @@ To create the logic to open a URL in a system browser (SafariViewController for 
 
 Here's the result of opening a URL in the system browser, on iOS:
 
-![Screenshot of a URL opened in a system browser on an iOS device](images/system-browser-ios.png "System Browser on iOS")
+![Screenshot of a URL opened in a system browser on an iOS device](images/system-browser-ib.png "System Browser on iOS")
 
 ## Open a URL in an external browser outside the app
 
@@ -102,7 +108,7 @@ To create the logic to open a URL in an external browser, outside the your app, 
 
 Here's the result of opening a URL in the external browser, on Android (Google Chrome):
 
-![Screenshot of a URL opened in an external browser on an Android device](images/external-browser-android.png "External Browser on Android")
+![Screenshot of a URL opened in an external browser on an Android device](images/external-browser-eb.png "External Browser on Android")
 
 ## Handle browser events
 

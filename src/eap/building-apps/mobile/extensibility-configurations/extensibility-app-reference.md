@@ -11,6 +11,7 @@ app_type: mobile apps
 platform-version: odc
 audience:
   - Developer
+  - Front-end developer
 tags:
   - Android
   - Capacitor
@@ -304,6 +305,7 @@ Defines the supported network protocol for the app: HTTPS or both HTTPS and HTTP
 | :---- | :---- | :---- |
 | [connections](#connections) | `string` | Optional |
 | [trustedCA](#trustedca) | `string` | Optional |
+| [allowNavigation](#allow-navigation) | `array` | Optional |
 
 ### `connections`
 
@@ -349,6 +351,47 @@ Sets the type of trusted certificate authorities for the app: `system`, `custom`
 | `"system"` |
 | `"user"` |
 | `"both"` |
+
+### `allowNavigation` {#allow-navigation}
+
+<div class="info" markdown="1">
+
+Applies to Capacitor apps and to Cordova apps built with MABS 13 or later.
+
+</div>
+
+Lists the hosts, other than the app's own, that the main WebView loads. When a user navigates to a host that isn't listed, for example through a **RedirectToURL** destination or a link, the device's default browser opens the page instead. In Cordova apps built with MABS 13 or later, the main WebView loads only pages from the app's own host, so add every other host that the app must display in the WebView.
+
+In Cordova apps on iOS, an iframe that points to a host that isn't listed stays blank. To display embedded content, such as a video player, add the host of that content to the list. Capacitor apps don't filter iframes, so embedded content loads without an entry.
+
+Each entry is a URL that uses `http` or `https` and names a host, for example `https://player.vimeo.com/*`. Use a wildcard to match subdomains, as in `https://*.example.com/*`. Entries that don't follow this format, such as the wildcard host `https://*/*`, fail the validation of the extensibility configurations. Capacitor apps match by host only, so they ignore the scheme and path of each entry.
+
+Like other app configurations, a list under `android` or `ios` replaces the global list for that platform.
+
+#### Example
+
+```json
+{
+  "appConfigurations": {
+    "network": {
+      "allowNavigation": ["https://player.vimeo.com/*", "https://player.example.com/*"]
+    },
+    "android": {
+      "network": {
+        "allowNavigation": ["https://maps.example.com/*"]
+      }
+    }
+  }
+}
+```
+
+Here, iOS can load the Vimeo player and player.example.com, and Android can load the maps host only. Pages loaded in the main WebView have access to the plugins of the app, so only add hosts whose content you control. To show other content, use the [InAppBrowser plugin](../../../integration-with-systems/mobile-plugins/inapp-browser/inapp-browser.md).
+
+`allowNavigation`
+
+* Optional
+* Type: `array` of `string`
+* Placeholders: _none_
 
 ### `systemBars`
 

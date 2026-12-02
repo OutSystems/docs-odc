@@ -140,6 +140,27 @@ The `spmPreview` setting is a preview feature available in MABS 12.1 and later. 
 }
 ```
 
+### Allow navigation to other hosts
+
+If your app links to pages on another host, those pages open in the device's default browser instead of inside the app. The main WebView loads only pages from the app's own host, and this applies to Cordova apps built with MABS 13 or later. A **RedirectToURL** destination or a link that points to another host triggers this behavior. To keep navigation to a host inside the app, or to embed its content in an iframe in a Cordova app, list the host in `network.allowNavigation`. A list under `android` or `ios` replaces the global list for that platform.
+
+```json
+{
+  "appConfigurations": {
+    "network": {
+      "allowNavigation": ["https://player.vimeo.com/*", "https://player.example.com/*"]
+    },
+    "android": {
+      "network": {
+        "allowNavigation": ["https://maps.example.com/*"]
+      }
+    }
+  }
+}
+```
+
+Here, iOS can load the Vimeo player and player.example.com, and Android can load the maps host only. Pages loaded in the main WebView have access to the plugins of the app, so only add hosts whose content you control. For more information, refer to [allowNavigation](extensibility-configurations/extensibility-app-reference.md#allow-navigation).
+
 ### Customize deeplink behavior
 
 In Capacitor, the default behavior for deeplinks is to navigate to the specified URL. To customize this behavior, you must define the `window.handleOpenURL` function. When this function is defined, the function is executed with the deeplink URL as its argument, instead of performing the default navigation.
