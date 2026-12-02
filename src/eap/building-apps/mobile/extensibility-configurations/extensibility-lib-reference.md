@@ -362,6 +362,7 @@ The `buildConfigurations` object defines build-time settings such as plugin sour
 | [capacitor](#capacitor-capacitor-1) | `object` | Required if `cordova` is missing | |
 | [resources](#resources) | `array of object` | Optional | |
 | [buildAction](#buildaction) | `object` | Optional | false |
+| [optimizations](#optimizations) | `object` | Optional | |
 
 Example
 
@@ -688,6 +689,34 @@ The parameters to pass values to the variables defined on the JSON.
 * Optional  
 * Type: `object`
 * Placeholders: `extensibility settings`
+
+### `optimizations` {#optimizations}
+
+Provides keep rules that R8 applies to Android release builds of every app that uses the library. Only the app can turn code optimization on or off. A library can only set `proguardRules` in the `android` object, applied only if the app turns code optimization on. If a library sets `minifyEnabled`, the build fails with the error `OS-MCO-40004`. For more information, refer to [Add keep rules to a library](../optimize-android-code-r8.md#library-keep-rules).
+
+#### Example
+
+```json
+{
+  "buildConfigurations": {
+    "optimizations": {
+      "android": {
+        "proguardRules": "IyBQbHVnaW4gY2xhc3NlcyBsb29rZWQgdXAgYnkgbmFtZSBhdCBydW50aW1lOiBrZWVwIHRoZSB3aG9sZSBwYWNrYWdlCi1rZWVwIGNsYXNzIGNvbS5leGFtcGxlLm15cGx1Z2luLioqIHsgKjsgfQo="
+      }
+    }
+  }
+}
+```
+
+#### `proguardRules`
+
+Keep rules that tell R8 to leave classes, methods, or fields, unchanged, with their original names. The value is the content of a ProGuard rules file, encoded in Base64 as a single line, using the standard alphabet with `=` padding and no line breaks.
+
+`proguardRules`
+
+* Optional
+* Type: `string`
+* Placeholders: _none_
 
 <div class="info" markdown="1">
 

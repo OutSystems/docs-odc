@@ -637,6 +637,7 @@ Build configurations are a set of configurations used at build time such as addi
 | [resources](#resources) | `object` | Optional | false |
 | [splashscreens](#splash-screen) | `object` | Optional | false |
 | [buildAction](#buildaction) | `object` | Optional | false |
+| [optimizations](#optimizations) | `object` | Optional | false |
 | [iosPackageManager](#ios-package-manager) | `string` | Optional | false |
 | [spmPreview](#spm-preview) | `boolean` | Optional | false |
 
@@ -1284,6 +1285,63 @@ Test your app thoroughly before distributing production builds with `spmPreview`
 
 * Optional
 * Type: `boolean`
+* Placeholders: _none_
+
+### `optimizations` {#optimizations}
+
+Controls the code optimization that MABS applies to Android release builds with R8. R8 removes unused code, optimizes the remaining code, and obfuscates it by renaming classes, methods, and fields. This reduces the app's DEX code size and makes the code harder to reverse engineer. For more information, refer to [Optimize Android code with R8](../optimize-android-code-r8.md).
+
+| Property | Type | Required |
+| :---- | :---- | :---- |
+| [android](#optimizations-android) | `object` | Optional |
+
+#### Example
+
+```json
+{
+  "buildConfigurations": {
+    "optimizations": {
+      "android": {
+        "minifyEnabled": true,
+        "proguardRules": "IyBQbHVnaW4gY2xhc3NlcyBsb29rZWQgdXAgYnkgbmFtZSBhdCBydW50aW1lOiBrZWVwIHRoZSB3aG9sZSBwYWNrYWdlCi1rZWVwIGNsYXNzIGNvbS5leGFtcGxlLm15cGx1Z2luLioqIHsgKjsgfQo="
+      }
+    }
+  }
+}
+```
+
+#### `android` {#optimizations-android}
+
+Code optimization settings for Android builds. Debug builds ignore these settings.
+
+| Property | Type | Required |
+| :---- | :---- | :---- |
+| [minifyEnabled](#minifyenabled) | `boolean` | Optional |
+| [proguardRules](#proguardrules) | `string` | Optional |
+
+`android`
+
+* Optional
+* Type: `object`
+
+##### `minifyEnabled` {#minifyenabled}
+
+Turns code optimization on or off for Android release builds. In MABS 13, the default is `true`. In MABS 12.1, the default is `false`, so builds aren't optimized unless you set this property to `true`. The value must be a JSON boolean, not a string. Only the app can set this property. If a library sets it, the build fails with the error `OS-MCO-40004`.
+
+`minifyEnabled`
+
+* Optional
+* Type: `boolean`
+* Placeholders: _none_
+
+##### `proguardRules` {#proguardrules}
+
+Keep rules that tell R8 to leave classes, methods, or fields unchanged, with their original names. The value is the content of a ProGuard rules file, encoded in Base64 as a single line, using the standard alphabet with `=` padding and no line breaks. MABS combines these rules with the rules that plugins and libraries provide. The rules apply only when code optimization is on. For more information, refer to [Add keep rules to your app](../optimize-android-code-r8.md#app-keep-rules).
+
+`proguardRules`
+
+* Optional
+* Type: `string`
 * Placeholders: _none_
 
 <div class="info" markdown="1">

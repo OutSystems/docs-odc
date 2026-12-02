@@ -22,6 +22,7 @@ outsystems-tools:
 coverage-type:
   - apply
   - remember
+  - understand
 topic:
   - customize-mobile-apps
 helpids: 30664
@@ -52,23 +53,21 @@ The [Cordova-based extensibility configuration schema](legacy-extensibility-conf
 
 <div class="warning" markdown="1">
 
-The support for the Cordova-based schema will be deprecated soon. OutSystems recommends [migrating to the universal schema](migrate-cordova-schema.md).
+The Cordova-based schema is supported but deprecated. OutSystems recommends [migrating to the universal schema](migrate-cordova-schema.md).
 
 </div>
 
 ## Schema requirements by MABS version {#schema-mabs-versions}
 
-The extensibility configuration schema you must use depends on your MABS version:
+OutSystems recommends the universal schema for both Cordova and Capacitor apps. The schema that you can use depends on your MABS version and on the mobile framework of your app:
 
-* **MABS 12 or later**: For configuring Capacitor or Cordova apps, you must use the universal schema. The Cordova-based schema is not supported.
+* **MABS 12 or later:** For Capacitor apps, you must use the universal schema. For Cordova apps, you can use either the universal schema or the Cordova-based schema. If the Cordova app includes both schemas, the universal schema takes precedence and the Cordova-based schema is ignored.
 
-* **MABS 11.2 to 12.x**: For Cordova apps, you can use either the universal schema or the Cordova-based schema, but you can only use one of them in your app. If the app includes both the schemas, the universal schema takes precedence and the Cordova-based schema is ignored.
+* **MABS 11.2 to 11.x:** For Cordova apps, you can use either the universal schema or the Cordova-based schema, but you can only use one of them in your app. If the app includes both schemas, the universal schema takes precedence and the Cordova-based schema is ignored.
 
-* **MABS 11.1 or earlier**: You must use only Cordova-based schema. The universal schema is not supported in these versions.
+* **MABS 11.1 or earlier:** You must use only the Cordova-based schema. The universal schema isn't supported in these versions.
 
-If you're building apps with Apache Cordova framework using MABS versions older than 12, you can continue to use the [Cordova-based extensibility configurations JSON schema](legacy-extensibility-configuration.md).
-
-If you attempt to use the Cordova-based schema with the Capacitor apps an error is thrown. For detailed information, refer to [Troubleshooting errors](extensibility-configurations/troubleshooting-errors.md).
+If a Capacitor app or any of its libraries uses only the Cordova-based schema, the build fails with an error. For detailed information, refer to [Troubleshooting errors](extensibility-configurations/troubleshooting-errors.md).
 
 ## App extensibility configurations JSON schema
 

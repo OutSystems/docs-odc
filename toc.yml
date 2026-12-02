@@ -492,7 +492,9 @@
             # Configure splash screen
             - href: eap/building-apps/mobile/configure-splash-screen.md
             # Modify the app icon 
-            - href: eap/building-apps/mobile/modify-the-app-icon.md             
+            - href: eap/building-apps/mobile/modify-the-app-icon.md
+            # Optimize Android code with R8
+            - href: eap/building-apps/mobile/optimize-android-code-r8.md
             # Intro to extensibility configurations
             - href: eap/building-apps/mobile/extensibility-configurations-json-schema.md
              # Universal extensibility configurations
