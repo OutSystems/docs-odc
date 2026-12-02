@@ -1,7 +1,6 @@
 ---
 summary: Learn how to address theme compatibility issues in Screen Templates within OutSystems Developer Cloud (ODC) to ensure your app displays correctly.
 tags:
-  - OutSystems UI
   - Screens
   - Templates
   - Themes

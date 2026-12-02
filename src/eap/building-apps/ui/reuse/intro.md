@@ -5,6 +5,8 @@ tags:
   - Events
   - Front-End
   - Mobile app
+  - Modular Programming
+  - Refactoring
   - Screens
   - UI
   - Widgets

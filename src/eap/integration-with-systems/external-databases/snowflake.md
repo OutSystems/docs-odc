@@ -21,6 +21,8 @@ tags:
   - External Databases
   - Private Gateway
   - Security
+  - SQL
+  - Testing
   - Troubleshooting
 outsystems-tools:
   - odc portal

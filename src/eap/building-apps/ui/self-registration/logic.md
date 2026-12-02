@@ -3,7 +3,9 @@ summary: Learn how to set up user registration logic in OutSystems Developer Clo
 tags:
   - Authentication
   - End-user Authentication
+  - Forms
   - Logic
+  - UI
 locale: en-us
 guid: bf31e755-d3d7-49b2-9591-fd0d197db633
 app_type: mobile apps, reactive web apps
