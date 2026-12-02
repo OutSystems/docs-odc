@@ -1,6 +1,9 @@
 ---
 summary: ODC Analytics dashboard monitors app performance, health scores, errors, response times, AI model usage, and agent metrics across stages.
 tags:
+  - Agentic
+  - AI
+  - Debugging
   - Monitoring
   - Performance
   - Troubleshooting
@@ -16,11 +19,13 @@ platform-version: odc
 audience:
   - Developer
   - Front-end developer
+  - Platform administrator
 outsystems-tools:
   - odc portal
 coverage-type:
-  - understand
   - remember
+  - understand
+  - unblock
 isautopublish: true
 ---
 
@@ -34,7 +39,7 @@ This functionality uses the Data platform, which may process data outside your O
 
 OutSystems Developer Cloud (ODC) provides an analytics dashboard that monitors apps based on performance, usage, and errors.
 
-![Screenshot of the Analytics dashboard.](images/analytics-dashboard-pl.png "Analytics dashboard")
+![Screenshot of the Analytics dashboard.](images/analytics-dashboard-pl.png "Analytics Dashboard")
 
 The dashboard shows the following key metrics:
 
@@ -56,7 +61,7 @@ The analytics dashboard provides an overview of the apps of a selected stage for
 
 You can drill down into specific apps to get more information about how the app behaves.
 
-![Screenshot of selecting a specific app in ODC analytics.](images/select-app-pl.png "Selecting a Specific App in ODC analytics")
+![Screenshot of selecting a specific app in ODC analytics.](images/select-app-pl.png "Selecting a Specific App in ODC Analytics")
 
 For each app, the analytics dashboard provides insights such as:
 
@@ -116,19 +121,29 @@ Analytics helps you understand how your apps are performing. It summarizes the f
 
 ### Health score
 
-An app's health score is a numerical score from 1 to 100 and is based on the app's response time and errors over the selected period of time (minimum 5 minutes, maximum 30 days). There are three health score categories:
+An app's health score is a numerical score from 0 to 100. The score is based on the app's response time and errors over the selected period, from 5 minutes to 30 days. There are three health score categories:
 
 * Critical (0-70)
 * Moderate (70-85)
 * Good (85-100)
 
-An app's health score calculation follows the Application Performance Index (APDEX) industry standard. The score is calculated by dividing the number of successful requests to the app's elements by the total number of requests over the selected period. A request is successful if it completes without errors and the response time is below a defined threshold.
+An app's health score is based on the Application Performance Index (APDEX) industry standard.
 
-The APDEX calculation used is **APDEX = (a + b) / c**. Here's a breakdown of the APDEX calculation. You can use this calculation as is or adapt it to suit your specific needs.
+Requests to screens, exposed REST APIs, service actions, and event handlers count toward the health score. Timer executions don't count toward the score, but they still count toward the requests, errors, and response time metrics.
 
-* **a** = Number of successful requests with latency **below 300ms**
-* **b** = (Number of successful requests **between 300ms and 1199ms**) / 2
-* **c** = Total number of requests
+Each request that counts toward the health score over the selected period falls into one of three groups:
+
+* **Satisfied**: The request completes without errors in 2 seconds or less.
+* **Tolerating**: The request completes without errors in more than 2 seconds and up to 8 seconds.
+* **Frustrated**: The request takes more than 8 seconds or ends with an error.
+
+The health score is calculated as **APDEX = (a + b) / c × 100**, where:
+
+* **a** = Number of satisfied requests
+* **b** = Number of tolerating requests / 2
+* **c** = Total number of requests, excluding timer executions
+
+Frustrated requests count only toward the total, so they lower the score. For example, with 80 satisfied, 10 tolerating, and 10 frustrated requests, the health score is (80 + 5) / 100 × 100 = 85.
 
 ### Users
 
@@ -174,7 +189,7 @@ Response time is the time it takes to complete a request. The nth percentile res
 
 ### Requests
 
-Requests are the number of app interactions done using screens, APIs, or timers. There are two request metrics:
+Requests are the number of app interactions done using screens, APIs, or timers. Timer executions count toward requests but not toward the health score. There are two request metrics:
 
 * Total requests: The total number of requests made to an app.
 * Request rate: The rate at which the requests are sent to an app.
