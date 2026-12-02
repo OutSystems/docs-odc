@@ -52,7 +52,33 @@ The default for code optimization depends on the MABS version that builds your a
 
 To meet the Google Play requirement with MABS 13, create a **Release** or **Google Play** build as usual. R8 runs automatically on these builds, and you don't change the extensibility configuration of your app. In MABS 12.1, turn on code optimization first. For more information, refer to [Turn code optimization on or off](#toggle-optimization).
 
+Before the build, update the plugins that your app uses. For more information, refer to [Plugin versions that include R8 keep rules](#plugin-versions).
+
 After the build, test the app on a device. R8 can rename or remove code that your app reaches by name at runtime, so test the flows that use plugins, such as camera, barcode, push notifications, payments, health, and local storage, and the flows that use your own plugins. If a flow fails in the optimized build, refer to [Keep rules for code that R8 can't trace](#keep-rules).
+
+## Plugin versions that include R8 keep rules {#plugin-versions}
+
+Supported OutSystems plugins include their own keep rules from the versions in the following table. Update the plugins that your app uses to these versions or later before you create an optimized build. Plugins that aren't in the table don't need an update for R8.
+
+The versions apply to MABS 12.1 or later. If the MABS version that builds your app requires a higher plugin version, use the higher version.
+
+The following table lists the minimum plugin versions for ODC apps.
+
+| Plugin | Minimum version |
+| :---- | :---- |
+| Barcode | 2.2.3 |
+| Camera | 2.0.5 |
+| Ciphered Local Storage | 1.2.1 |
+| Firebase Analytics | 1.7.3 |
+| Firebase Cloud Messaging | 3.3.3 |
+| Firebase Crashlytics | 1.5.4 |
+| Firebase Performance | 1.4.2 |
+| HealthFitness | 2.0.3 |
+| KeyStore | 1.4.1 |
+| Location | 2.3.4 |
+| OneSignal | 1.2.3 |
+| Payments | 1.2.1 |
+| Touch ID | 1.4.1 |
 
 ## Turn code optimization on or off {#toggle-optimization}
 
@@ -144,7 +170,7 @@ When R8 renames or removes this code, the lookup by name fails at runtime. A kee
 
 Most apps don't need custom keep rules. The OutSystems shell and core plugins include default keep rules, and supported OutSystems plugins bring their own. You need keep rules in the following cases:
 
-* **You use an older version of a supported plugin that doesn't include keep rules:** Upgrade the plugin, or add the plugin rules to your app.
+* **You use an older version of a supported plugin that doesn't include keep rules:** Upgrade the plugin to the version in [Plugin versions that include R8 keep rules](#plugin-versions), or add the plugin rules to your app.
 * **You maintain your own plugin or library, and its native code is reached by name:** Put the rules in the plugin, not in each app that uses it. Capacitor plugins use `consumerProguardFiles`. Cordova plugins use a Gradle script that the `plugin.xml` file references with `<framework ... type="gradleReference"/>`.
 
 For a Cordova plugin, follow these requirements:
