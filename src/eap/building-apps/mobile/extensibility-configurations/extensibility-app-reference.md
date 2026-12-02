@@ -395,7 +395,9 @@ Here, iOS can load the Vimeo player and player.example.com, and Android can load
 
 ### `systemBars`
 
-System bars configurations.
+System bars configurations. The system bars are the status bar and the navigation bar. Set `systemBars` in `appConfigurations` for both platforms, and in `appConfigurations.android` or `appConfigurations.ios` to override the value for one platform.
+
+For more information, refer to [Customize system bars with edge-to-edge display](customize-system-bars-edge-to-edge.md).
 
 #### Example
 
@@ -426,7 +428,9 @@ System bars configurations.
 
 ### `style`
 
-Sets the overall system bars style. The style is based on the device appearance. If the device is using Dark mode, the system bars text will be light. If the device is using Light mode, the system bars text will be dark
+Sets the color of the icons and text in the system bars of Capacitor apps. Each value is named after the app background behind the system bars, not after the icon color. On Android, the style applies to the status bar and the navigation bar. On iOS, the style applies to the status bar.
+
+`style` has no effect in Cordova apps built with MABS 12 or later. To set the icon color in those apps, use the `EdgeToEdgeGlyphTheme` preference. For more information, refer to the [Cordova configuration reference](customize-system-bars-edge-to-edge.md#cordova-reference).
 
 `style`
 
@@ -438,15 +442,22 @@ Sets the overall system bars style. The style is based on the device appearance.
 
 **enum**: the value of this property must be equal to one of the following values:
 
-| Value |
-| :---- |
-| `"default"` |
-| `"dark"` |
-| `"light"` |
+| Value | Description |
+| :---- | :---- |
+| `"default"` | Follows the device appearance. Dark icons in light mode, and light icons in dark mode. |
+| `"dark"` | Light icons, for a dark app background behind the system bars. |
+| `"light"` | Dark icons, for a light app background behind the system bars. |
 
 ### `statusBarBackgroundColor`
 
-Sets the status bar background color. This property allows you to customize the color of the status bar to match your app's design.
+Sets the status bar color in Cordova apps. If you don't set it, the app uses [`backgroundColor`](#backgroundcolor), which defaults to the app's primary color.
+
+On Android, the effect depends on the `AndroidEdgeToEdge` preference:
+
+* When `AndroidEdgeToEdge` is `false`, the status bar background uses this color.
+* When `AndroidEdgeToEdge` is `true`, the status bar is transparent. The color only sets the icon color, unless the `EdgeToEdgeGlyphTheme` preference is set. For more information, refer to the [Cordova configuration reference](customize-system-bars-edge-to-edge.md#cordova-reference).
+
+`statusBarBackgroundColor` has no effect in Capacitor apps built with MABS 13 or later.
 
 `statusBarBackgroundColor`
 

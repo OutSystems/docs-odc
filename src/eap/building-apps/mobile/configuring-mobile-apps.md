@@ -15,13 +15,14 @@ platform-version: odc
 audience:
   - Developer
   - Front-end developer
+  - Platform administrator
 tags:
+  - Android
   - Capacitor
   - Cordova
   - Data Synchronization
   - iOS
   - Mobile app
-  - Plugins
   - Settings
 outsystems-tools:
   - mobile plugins
@@ -91,13 +92,20 @@ This property affects the iOS App Store listing and how the app adapts its layou
 
 #### Status bar content color
 
-Controls the color of icons and text in the device status bar (the bar on the screen that shows the time, battery, and signal). The following options are available:
+Controls the color of the icons and text in the system bars of Capacitor apps on Android. The system bars are the status bar (the bar that shows the time, battery, and signal) and the navigation bar.
 
-* **System** - Automatically adapts to the device's light or dark mode. The status bar uses dark icons on light backgrounds and light icons on dark backgrounds.
-* **Light** - Forces light-colored icons and text. Use this option when your app has a dark header or background.
-* **Dark** - Forces dark-colored icons and text. Use this option when your app has a light header or background.
+Each option is named after the app background behind the system bars, not after the icon color. The following options are available:
 
-This setting maps to `appConfigurations.systemBars.style` in the [app extensibility JSON](extensibility-configurations/extensibility-app-reference.md#systembars), where **System** corresponds to `"default"`, **Light** to `"light"`, and **Dark** to `"dark"`.
+* **System** - Follows the device's light or dark mode. The icons are dark in light mode and light in dark mode.
+* **Light** - Dark icons and text. Use this option when your app has a light header or background.
+* **Dark** - Light icons and text. Use this option when your app has a dark header or background.
+
+This setting maps to `appConfigurations.android.systemBars.style` in the [app extensibility JSON](extensibility-configurations/extensibility-app-reference.md#systembars), where **System** corresponds to `"default"`, **Light** to `"light"`, and **Dark** to `"dark"`.
+
+The setting has no effect in these cases:
+
+* **iOS apps:** To set the status bar icon color on iOS, set `appConfigurations.ios.systemBars.style` in the app extensibility JSON. For the values, refer to the [Capacitor configuration reference](extensibility-configurations/customize-system-bars-edge-to-edge.md#capacitor-reference).
+* **Cordova apps built with MABS 12 or later:** To set the system bar icon color on Android, use the `EdgeToEdgeGlyphTheme` preference. For more information, refer to the [Cordova configuration reference](extensibility-configurations/customize-system-bars-edge-to-edge.md#cordova-reference).
 
 For more information about customizing system bars, refer to [Customize system bars with edge-to-edge display](extensibility-configurations/customize-system-bars-edge-to-edge.md).
 
@@ -132,7 +140,7 @@ Reference extensibility settings in the JSON editor using `$extensibilitySetting
 
 In this screenshot, `$extensibilitySettings.AppDisplayName` references a setting named `AppDisplayName`.
 
-![ODC Studio Extensibility settings editor showing JSON appConfigurations and the AppDisplayName extensibility setting selected in the context pane with its details on the right.](images/extensibility-configurations-editor-odcs.png "Extensibility settings editor in ODC Studio")
+![ODC Studio Extensibility settings editor showing JSON appConfigurations and the AppDisplayName extensibility setting selected in the context pane with its details on the right.](images/extensibility-configurations-editor-odcs.png "ODC Studio Extensibility Settings Editor")
 
 #### Using extensibility settings with universal schema
 
@@ -190,7 +198,7 @@ To define the value for an extensibility setting, follow these steps:
 1. Go to ODC Portal.
 1. Click the app and select **Mobile distribution** > **Extensibility settings**.
 
-    ![ODC Portal Mobile distribution page displaying the Extensibility settings section with an AppDisplayName setting and its current value for the mobile package.](images/extensibility-setting-pl.png "Extensibility settings in ODC Portal mobile distribution")
+    ![ODC Portal Mobile distribution page displaying the Extensibility settings section with an AppDisplayName setting and its current value for the mobile package.](images/extensibility-setting-pl.png "ODC Portal Extensibility Settings")
 
 1. Edit the extensibility setting.
 
@@ -217,7 +225,7 @@ The **Extensibility** includes:
 * A context pane that lists items you can reference in the JSON, such as extensibility settings, scripts, and resources. Drag or double-click an item to insert a reference.
 * A details pane that shows properties of the selected item without closing the editor.
 
-![ODC Studio Extensibility settings page for a mobile library, showing the Mobile plugin compatibility section with Capacitor and Cordova checkboxes, and three numbered callouts highlighting the JSON editor (1), the context pane with Extensibility Settings and Images (2), and the empty details pane (3).](images/extensibility-tab-odcs.png "Extensibility tab in mobile library properties")
+![ODC Studio Extensibility settings page for a mobile library, showing the Mobile plugin compatibility section with Capacitor and Cordova checkboxes, and three numbered callouts highlighting the JSON editor (1), the context pane with Extensibility Settings and Images (2), and the empty details pane (3).](images/extensibility-tab-odcs.png "Mobile Library Extensibility Tab")
 
 #### Specify framework compatibility
 

@@ -1,5 +1,5 @@
 ---
-summary: Customize system bars in mobile apps with edge-to-edge display for Android 16+ devices, covering both Cordova and Capacitor in ODC.
+summary: Customize the system bars of Capacitor and Cordova mobile apps in ODC, including Android edge-to-edge display in MABS 13, system bar icon colors, and safe area insets.
 tags:
   - Android
   - Capacitor
@@ -16,7 +16,9 @@ audience:
   - Developer
   - Front-end developer
 coverage-type:
+  - understand
   - apply
+  - unblock
 topic:
   - capacitor-system-bars
   - cordova-system-bars
@@ -33,109 +35,74 @@ Applies to mobile apps only.
 
 </div>
 
-Android 16 introduces mandatory edge-to-edge enforcement for all apps targeting SDK 36 and above. Edge-to-edge display extends your app content to the full screen, including areas behind the status bar and navigation bar. You can also opt in to edge-to-edge on older Android versions using the `AndroidEdgeToEdge` Cordova preference. This document explains how to configure your ODC mobile apps to handle system bars correctly on modern Android devices.
+On Android, edge-to-edge display draws your app's screens behind the status bar and the navigation bar. In MABS 13 and later, Android apps use edge-to-edge display by default, for both Capacitor and Cordova apps. Your screens must keep their content clear of the system bars, and the system bar icons must stay readable over your app's content. This document explains how edge-to-edge display works in each mobile framework, how to set the system bar icon colors, and how to use the safe area insets in your CSS.
 
-## Understanding edge-to-edge display
+## Edge-to-edge display in Capacitor and Cordova apps
 
-Edge-to-edge display removes the traditional system bar backgrounds, making them transparent and allowing your app content to extend behind them. While this creates a modern, immersive experience, it requires careful handling to prevent content from being hidden behind system UI elements such as:
+Capacitor and Cordova apps handle the system bars differently. The following table compares the two frameworks in apps built with MABS 13:
 
-* Status bar (top of screen)
-* Navigation bar or gesture area (bottom of screen)
-* Camera notches and cutouts
-
-By default, ODC mobile apps opt out of edge-to-edge to maintain backward compatibility with existing UI designs. However, you can opt in to create modern, full-screen experiences.
-
-## What changed
-
-To support edge-to-edge display, several CSS variables have been added.
-
-### CSS variable changes
-
-| Variable | Status | Description |
+| Behavior | Capacitor apps | Cordova apps |
 | --- | --- | --- |
-| --safe-area-inset-top | Added | Top inset (status bar area). |
-| --safe-area-inset-bottom | Added | Bottom inset (navigation bar area). |
-| --safe-area-inset-left | Added | Left inset (safe area). |
-| --safe-area-inset-right | Added | Right inset (safe area). |
-| --status-bar-height | Deprecated | Use `--safe-area-inset-top` instead. |
+| Edge-to-edge display on Android | On, with no opt-out. Requires Android System WebView 140 or later. With an earlier version, the content stays between the system bars. | On by default. You can opt out with the `AndroidEdgeToEdge` preference. |
+| System bar background on Android | Transparent | Transparent in edge-to-edge display. A solid color when you opt out. |
+| System bar icon color | Set with `systemBars.style` | Set with the `EdgeToEdgeGlyphTheme` preference, or follows the status bar color |
+| `--safe-area-inset-*` CSS variables on Android | Size of the system bars and display cutouts. `0` with Android System WebView earlier than 140. | Size of the system bars and display cutouts in edge-to-edge display. `0` when you opt out. |
+| `--safe-area-inset-*` CSS variables on iOS | Not set | Not set |
+
+To keep content clear of the system bars on Android and iOS, use the safe area insets in your CSS. For more information, refer to [Safe area inset support](#safe-area-insets).
 
 ## Capacitor apps
 
-This section covers system bar customization for Capacitor-based mobile apps.
+This section covers the system bars of Capacitor apps.
 
-### Capacitor configuration changes
+### Changes in MABS 13 for Capacitor apps
 
-| Property | Status | Description |
-| --- | --- | --- |
-| systemBars.style | Added | Controls the style (icon color) of system bars. |
-| StatusBarBackgroundColor | Modified | Now part of SystemBars; controls status bar background color. |
-| StatusBarDefaultScrollToTop | Removed | No longer supported. |
-| StatusBarStyle | Replaced | Now configured using `systemBars.style` in app configurations. |
+Capacitor apps built with MABS 13 have the following changes:
 
-<div class="info" markdown="1">
+* On Android, apps always use edge-to-edge display. No setting opts out of edge-to-edge display.
+* The system bars have no background color on Android and iOS. The `systemBars.statusBarBackgroundColor` app configuration and the `StatusBarBackgroundColor` preference have no effect.
 
-Capacitor apps handle edge-to-edge display automatically based on Android system requirements. The safe area insets are provided through CSS variables for both Android and iOS.
+The `StatusBarStyle`, `StatusBarDefaultScrollToTop`, and `StatusBarOverlaysWebView` preferences have no effect in Capacitor apps. To set the icon color of the system bars, use `systemBars.style`.
 
-</div>
+### Edge-to-edge display on Android in Capacitor apps
 
-### Customizing system bars in Capacitor
+Capacitor apps draw their content behind the system bars when the device runs Android System WebView version 140 or later. With an earlier WebView version, the app keeps the content between the system bars, and the `--safe-area-inset-*` CSS variables return `0`.
 
-To configure how your Capacitor mobile app handles system bars, follow these steps:
+### Set the system bar icon color in Capacitor apps
 
-1. In ODC Studio, open the **home module** of your mobile app.
+To set the color of the icons and text in the system bars of your Capacitor app, follow these steps:
 
-1. In the module tree, select the module, then in the properties panel, open the **Extensibility Configurations** editor.
+1. In ODC Studio, open your mobile app.
 
-1. Add the JSON configuration according to the [Capacitor configuration reference](#capacitor-reference) below. If you already have extensibility configurations, merge the new properties.
+1. Select **App** > **Edit app properties**.
 
-1. Publish your app and generate a new build using mobile distribution.
+1. Select **Extensibility**.
+
+1. Add `systemBars.style` to `appConfigurations`, according to the [Capacitor configuration reference](#capacitor-reference). If the module already has extensibility configurations, merge the new properties with the existing ones.
+
+1. Publish your app and generate a new build of the mobile package.
 
 ### Capacitor configuration reference {#capacitor-reference}
 
-**SystemBars style**
-**Type:** String  
-**Default:** `default`  
-**Values:** `default`, `light`, `dark`  
-**Platforms:** Android and iOS  
-**Configuration:** Capacitor app configuration
+The `systemBars.style` app configuration sets the color of the icons and text in the system bars. On Android, the style applies to the status bar and the navigation bar. On iOS, the style applies to the status bar.
 
-Sets the style of the system bars (status bar and navigation bar). The style determines the color of text and icons.
+The following table describes the values of `systemBars.style`:
 
-* **`default`:** System automatically determines icon colors based on the background color for optimal contrast.
-* **`light`:** Light-colored icons (use with dark backgrounds).
-* **`dark`:** Dark-colored icons (use with light backgrounds).
+| Value | Icon color |
+| --- | --- |
+| `dark` | Light icons, for dark app content behind the system bars. Apps use this value when `systemBars.style` isn't set. |
+| `light` | Dark icons, for light app content behind the system bars. |
+| `default` | Follows the device appearance. Dark icons in light mode, and light icons in dark mode. |
 
-You can set a global style and override it per platform using `android` or `ios` configurations.
+You can set a global style in `appConfigurations.systemBars` and override it for one platform in `appConfigurations.android.systemBars` or `appConfigurations.ios.systemBars`.
 
-**StatusBarBackgroundColor**
-**Type:** String (hex color)  
-**Default:** App primary color  
-**Format:** `#RRGGBB`  
-**Platforms:** Android  
-**Configuration:** Extensibility configuration
-
-Sets the background color of the status bar. The text and icon color (light or dark) is automatically determined for optimal contrast when using `style: "default"`.
+While the launch screen or the loading screen is visible, the icon color follows the brightness of the screen's background color. After the loading screen closes, the app applies `systemBars.style`.
 
 ### Capacitor configuration examples
 
-#### Custom status bar background color
+The following examples set the system bar icon color in Capacitor apps.
 
-To set a custom background color for the status bar use the following configuration:
-
-```json
-{
-    "preferences": {
-        "global": [{
-            "name": "StatusBarBackgroundColor",
-            "value": "#AF9200"
-        }]
-    }
-}
-```
-
-#### Default system bar style
-
-Set a global style that applies to all platforms:
+To show dark icons on all platforms, use the following configuration. Use it when your app's content behind the system bars is light, for example a white header:
 
 ```json
 {
@@ -147,9 +114,7 @@ Set a global style that applies to all platforms:
 }
 ```
 
-#### Platform-specific system bar style
-
-Set a global style and override it for specific platforms:
+To show dark icons on iOS, and icons that follow the device appearance on Android, use the following configuration:
 
 ```json
 {
@@ -166,154 +131,75 @@ Set a global style and override it for specific platforms:
 }
 ```
 
-#### Combined configuration
-
-Combine background color (extensibility configuration) with system bar style (app configuration):
-
-```json
-{
-    "preferences": {
-        "global": [{
-            "name": "StatusBarBackgroundColor",
-            "value": "#AF9200"
-        }]
-    },
-    "appConfigurations": {
-        "systemBars": {
-            "style": "default"
-        }
-    }
-}
-```
-
 ## Cordova apps
 
-This section covers system bar customization for Cordova-based mobile apps.
+This section covers the system bars of Cordova apps. The Cordova settings for the system bars apply only to Android.
 
-### Cordova configuration changes
+### Changes in MABS 13 for Cordova apps
 
-| Preference | Status | Description |
-| --- | --- | --- |
-| AndroidEdgeToEdge | Added | Cordova preference that controls whether the app uses edge-to-edge display on Android. |
-| EdgeToEdgeGlyphTheme | Added | Controls the color of system bar glyphs (icons and text) when edge-to-edge is enabled. Accepts `dark` or `light`. Falls back to luminance-based detection if not set or invalid. |
-| NavigationBarBackgroundColor | Added | Controls the background color of the navigation bar. |
-| StatusBarBackgroundColor | Modified | Now part of SystemBars; controls status bar color when edge-to-edge is disabled. |
-| StatusBarDefaultScrollToTop | Removed | No longer supported. |
-| StatusBarOverlaysWebView | Removed | Behavior now controlled by AndroidEdgeToEdge. |
-| StatusBarStyle | Removed | Automatically determined based on background color. |
+Cordova apps built with MABS 13 have the following changes on Android:
 
-### Customizing system bars in Cordova
+* The app uses edge-to-edge display by default. The `AndroidEdgeToEdge` preference defaults to `true`. In MABS 12, it defaults to `false`. To keep the MABS 12 layout, set `AndroidEdgeToEdge` to `false`.
+* With edge-to-edge display, the following settings have no visible effect. Because edge-to-edge display is the default, they have no effect unless you opt out:
+    * The `NavigationBarBackgroundColor` preference
+    * The `window.OSNavigationBar.setNavigationBarColor` function
+    * The `window.statusbar.setBackgroundColor` function
+    * The `window.statusbar.visible` property
+* With edge-to-edge display and no `EdgeToEdgeGlyphTheme` preference, the navigation bar icons use the same color as the status bar icons. In MABS 12, the navigation bar icons in edge-to-edge display are always light.
 
-To configure how your Cordova mobile app handles system bars, follow these steps:
+On Android 15 and later, Android always draws the app window edge-to-edge. The `AndroidEdgeToEdge` preference decides whether the app adds space for the system bars around the WebView.
 
-1. In ODC Studio, open the **home module** of your mobile app.
+### Customize the system bars in Cordova apps
 
-1. In the module tree, select the module, then in the properties panel, open the **Extensibility Configurations** editor.
+To configure how your Cordova app displays the system bars, follow these steps:
 
-1. Add the JSON configuration for `StatusBarBackgroundColor` according to the [Cordova configuration reference](#cordova-reference) below. If you already have extensibility configurations, merge the new properties.
+1. In ODC Studio, open your mobile app.
 
-    <div class="info" markdown="1">
+1. Select **App** > **Edit app properties**.
 
-    The `AndroidEdgeToEdge` preference is a Cordova build configuration setting, not an extensibility configuration. It must be configured under `appConfigurations.cordova.preferences.android` as shown in the [edge-to-edge example](#edge-to-edge-display-modern-full-screen).
+1. Select **Extensibility**.
 
-    </div>
+1. Add the settings from the [Cordova configuration reference](#cordova-reference) to `appConfigurations`. If the module already has extensibility configurations, merge the new properties with the existing ones.
 
-1. Publish your app and generate a new [build](../creating-mobile-package.md) using MABS.
+1. Publish your app and generate a new build of the mobile package.
 
 ### Cordova configuration reference {#cordova-reference}
 
-#### AndroidEdgeToEdge
+You set the Cordova system bar settings in two places of the extensibility configuration:
 
-**Type:** Boolean  
-**Default:** `false`  
-**Platforms:** Android  
-**Configuration:** Cordova build preference
+* `appConfigurations.cordova.preferences.android`: the `AndroidEdgeToEdge`, `EdgeToEdgeGlyphTheme`, and `NavigationBarBackgroundColor` Cordova preferences.
+* `appConfigurations.systemBars.statusBarBackgroundColor`: the status bar color.
 
-Controls whether your app uses edge-to-edge display on Android devices.
+The `systemBars.style` app configuration has no effect in Cordova apps built with MABS 12 or later.
 
-* **`false` (default):** App content displays between system bars (traditional layout). The status bar has a solid background color.
-* **`true`:** App content extends behind transparent system bars (modern, immersive layout). You must handle safe area insets to prevent content occlusion.
+The following table describes the settings:
 
-When set to `true`, use the `--safe-area-inset-*` CSS variables to prevent content from being hidden behind system UI.
+| Setting | Values | Description |
+| --- | --- | --- |
+| `AndroidEdgeToEdge` | `true` or `false` | Whether the WebView extends behind the system bars.<br/>- `true`: The WebView extends behind the transparent system bars. The `--safe-area-inset-*` CSS variables report the size of the system bars and display cutouts.<br/>- `false`: The WebView sits between the system bars. The `--safe-area-inset-*` CSS variables return `0`.<br/>- If not set, defaults to `true` in MABS 13 and later, and to `false` in MABS 12. |
+| `EdgeToEdgeGlyphTheme` | `dark` or `light` | The color of the icons and text in the status bar and the navigation bar, when `AndroidEdgeToEdge` is `true`.<br/>- `dark`: Dark icons, for light app content behind the system bars.<br/>- `light`: Light icons, for dark app content behind the system bars.<br/>- If not set, or set to another value, the icon color follows the status bar color. For more information, refer to [System bar icon color in Cordova apps](#cordova-icon-color).<br/>- Has no effect when `AndroidEdgeToEdge` is `false`. |
+| `NavigationBarBackgroundColor` | `#RRGGBB` or `#00000000` | The background color of the navigation bar.<br/>- If set to `#00000000`, the navigation bar follows the device theme.<br/>- If set to any other color, the navigation bar uses that color and doesn't change when the device theme changes.<br/>- If not set, the navigation bar uses your app's primary color.<br/>- Has no effect when `AndroidEdgeToEdge` is `true`. |
+| `systemBars.statusBarBackgroundColor` | `#RRGGBB` | The status bar color.<br/>- When `AndroidEdgeToEdge` is `false`, the status bar background uses this color.<br/>- When `AndroidEdgeToEdge` is `true`, the status bar is transparent. The color only sets the icon color, unless `EdgeToEdgeGlyphTheme` is set.<br/>- If not set, the status bar color is your app's primary color. |
 
-**EdgeToEdgeGlyphTheme**
-**Type:** String
-**Default:** Automatic (luminance-based detection)
-**Values:** `dark`, `light`
-**Platforms:** Android
-**Configuration:** Cordova build preference
+### System bar icon color in Cordova apps {#cordova-icon-color}
 
-Controls the color of system bar glyphs (icons and text) when `AndroidEdgeToEdge` is set to `True`. In edge-to-edge mode the system bar background is transparent, so the automatic luminance-based detection may not produce the desired result. This preference lets you explicitly choose glyph colors to match your app's background.
+Android shows dark or light icons in the system bars. When `EdgeToEdgeGlyphTheme` isn't set, the app picks the icon color from the brightness of the status bar color. The status bar color is the first of the following values that's set:
 
-* **`dark`:** Dark-colored glyphs, suitable for light backgrounds.
-* **`light`:** Light-colored glyphs, suitable for dark backgrounds.
-* If not set or set to an unrecognized value, falls back to automatic luminance-based detection.
-* Has no effect when `AndroidEdgeToEdge` is set to `False`.
+1. `systemBars.statusBarBackgroundColor`
+1. `appConfigurations.backgroundColor`
+1. The app's primary color, which you set in the app properties in ODC Studio
 
-**NavigationBarBackgroundColor**
-**Type:** String (hex color)
-**Default:** Value of `BackgroundColor` preference
-**Format:** `#RRGGBB` or `#00000000`
-**Platforms:** Android
-**Configuration:** Extensibility configuration
+If the status bar color is light, the icons are dark. If the status bar color is dark, the icons are light. The navigation bar icons use the same color as the status bar icons.
 
-The background color of the navigation bar.
-
-* If set to `#00000000`, the navigation bar follows the device theme.
-* If set to any other hex color, the navigation bar uses that color and it does not change when the device theme changes.
-* If not set, it matches the color defined in the `BackgroundColor` preference, which by default is your application's primary color.
-
-Has no effect when `AndroidEdgeToEdge` is set to `True`.
-
-**StatusBarBackgroundColor**
-**Type:** String (hex color)  
-**Default:** Value of `BackgroundColor` preference, which is your app primary color  
-**Format:** `#RRGGBB` or `#00000000`
-**Platforms:** Android  
-**Configuration:** Extensibility configuration
-The background color of the status bar.
-
-Operates the same way as `NavigationBarBackgroundColor`,with the addition that the status bar style (light or dark text and icons) is automatically determined based on the color for optimal contrast.
+When `AndroidEdgeToEdge` is `false`, the status bar background uses the status bar color, so the icons contrast with the background. When `AndroidEdgeToEdge` is `true`, the system bars are transparent and the icons appear over your app's content. If your app has a dark primary color and a light header, the icons are light over a light background. To make the icons readable, set `EdgeToEdgeGlyphTheme` to match the content behind the system bars.
 
 ### Cordova configuration examples
 
-#### Default behavior (opt out of edge-to-edge)
+The following examples cover common system bar configurations in Cordova apps.
 
-No configuration needed. By default, apps display with traditional system bar backgrounds. The `AndroidEdgeToEdge` Cordova preference defaults to `false`.
+In MABS 13 and later, Cordova apps use edge-to-edge display without any extensibility configuration. The system bar icons follow your app's primary color. Your screens must handle the safe area insets. For more information, refer to [Safe area inset support](#safe-area-insets).
 
-#### Custom status bar color
-
-To set a custom background color for the status bar use the following configuration:
-
-```json
-{
-    "preferences": {
-        "global": [{
-            "name": "StatusBarBackgroundColor",
-            "value": "#AF9200"
-        }]
-    }
-}
-```
-
-#### Custom navigation bar color
-
-To set a custom background color for the navigation bar, use the following configuration:
-
-```json
-{
-    "preferences": {
-        "global": [{
-            "name": "NavigationBarBackgroundColor",
-            "value": "#AF9200"
-        }]
-    }
-}
-```
-
-#### Edge-to-edge display (modern, full-screen)
-
-To enable edge-to-edge display, configure the `AndroidEdgeToEdge` Cordova preference:
+To keep edge-to-edge display and show dark icons in both system bars, use the following configuration. Use it when your app's content behind the system bars is light, for example a white header:
 
 ```json
 {
@@ -321,7 +207,7 @@ To enable edge-to-edge display, configure the `AndroidEdgeToEdge` Cordova prefer
         "cordova": {
             "preferences": {
                 "android": {
-                    "AndroidEdgeToEdge": true
+                    "EdgeToEdgeGlyphTheme": "dark"
                 }
             }
         }
@@ -329,15 +215,7 @@ To enable edge-to-edge display, configure the `AndroidEdgeToEdge` Cordova prefer
 }
 ```
 
-<div class="warning" markdown="1">
-
-When using edge-to-edge display, you must handle safe area insets in your CSS to prevent content from being hidden behind system UI. Refer to [Safe area inset support](#safe-area-insets).
-
-</div>
-
-#### Edge-to-edge with explicit glyph color
-
-To set a specific glyph color for system bar icons and text in edge-to-edge mode, add the `EdgeToEdgeGlyphTheme` preference:
+To opt out of edge-to-edge display, use the following configuration. The WebView stays between the system bars, and the status bar and the navigation bar use your app's primary color:
 
 ```json
 {
@@ -345,8 +223,27 @@ To set a specific glyph color for system bar icons and text in edge-to-edge mode
         "cordova": {
             "preferences": {
                 "android": {
-                    "AndroidEdgeToEdge": true,
-                    "EdgeToEdgeGlyphTheme": "dark"
+                    "AndroidEdgeToEdge": false
+                }
+            }
+        }
+    }
+}
+```
+
+To opt out of edge-to-edge display and paint the status bar and the navigation bar with custom colors, use the following configuration:
+
+```json
+{
+    "appConfigurations": {
+        "systemBars": {
+            "statusBarBackgroundColor": "#AF9200"
+        },
+        "cordova": {
+            "preferences": {
+                "android": {
+                    "AndroidEdgeToEdge": false,
+                    "NavigationBarBackgroundColor": "#AF9200"
                 }
             }
         }
@@ -356,10 +253,13 @@ To set a specific glyph color for system bar icons and text in edge-to-edge mode
 
 ### Cordova JavaScript API
 
-| API | Supported Platforms | Notes |
+Your Cordova app can change the system bars at runtime with the following JavaScript APIs:
+
+| API | Supported platforms | Behavior |
 | --- | --- | --- |
-| window.OSNavigationBar.setNavigationBarColor | Android | Sets the background color behind the navigation bar when an Android app isn't in EdgeToEdge mode |
-| window.statusbar.setBackgroundColor | Android | Sets the background color behind the status bar when an Android app isn't in EdgeToEdge mode |
+| `window.OSNavigationBar.setNavigationBarColor` | Android | Sets the navigation bar background color. Has no effect when `AndroidEdgeToEdge` is `true`. |
+| `window.statusbar.setBackgroundColor` | Android | Sets the status bar background color. Has no visible effect when `AndroidEdgeToEdge` is `true`. |
+| `window.statusbar.visible` | Android | Shows or hides the status bar. Has no visible effect when `AndroidEdgeToEdge` is `true`. |
 
 ## Safe area inset support {#safe-area-insets}
 
@@ -369,9 +269,7 @@ Applies to both Cordova and Capacitor apps.
 
 </div>
 
-To prevent your app content from being hidden behind system UI elements (status bar, navigation bar, camera notches), use the safe area inset CSS variables.
-
-### Available CSS variables
+To keep your app's content clear of the status bar, the navigation bar, and display cutouts such as camera notches, use the following CSS variables:
 
 ```css
 --safe-area-inset-top
@@ -380,28 +278,12 @@ To prevent your app content from being hidden behind system UI elements (status 
 --safe-area-inset-right
 ```
 
-These variables provide the size (in pixels) of the unsafe areas on each edge of the screen.
+On Android, the app sets these variables to the size, in CSS pixels, of the system bars and display cutouts on each edge. The variables return `0` in the following cases:
 
-### When are insets available?
+* In Cordova apps, when `AndroidEdgeToEdge` is `false`, because the WebView already sits between the system bars.
+* In Capacitor apps, when the device runs an Android System WebView version earlier than 140, because the app keeps the content between the system bars.
 
-The inset variables behave differently depending on your configuration:
-
-**For Cordova apps:**
-
-| Scenario | Inset Values |
-| --- | --- |
-| `AndroidEdgeToEdge` = `false` | All insets return `0` (webview is already positioned between system bars) |
-| `AndroidEdgeToEdge` = `true` | Insets reflect actual system UI dimensions |
-
-**For Capacitor apps:**
-
-| Scenario | Inset Values |
-| --- | --- |
-| Default behavior | Insets reflect actual system UI dimensions |
-
-### Best practices for using insets
-
-For maximum compatibility across Android versions and WebView implementations, use the safe area inset variables with the standard environment variables as fallback:
+On iOS, the app doesn't set these variables. The standard `env(safe-area-inset-*)` values report the insets instead. Some Android WebView versions report wrong values for `env(safe-area-inset-*)`. To get correct insets on every platform, use the variables with `env()` as a fallback:
 
 ```css
 var(--safe-area-inset-top, env(safe-area-inset-top))
@@ -410,9 +292,7 @@ var(--safe-area-inset-left, env(safe-area-inset-left))
 var(--safe-area-inset-right, env(safe-area-inset-right))
 ```
 
-### Example implementation
-
-Apply safe area insets to your layout containers:
+The following example applies the safe area insets to the header, content, and footer of a layout:
 
 ```css
 .app-header {
@@ -431,42 +311,46 @@ Apply safe area insets to your layout containers:
 
 <div class="info" markdown="1">
 
-For best results with safe area insets, ensure your app uses the latest version of OutSystemsUI. Older versions may not fully support the new CSS variables.
+OutSystems UI and Mobile UI apply the safe area insets to their layouts. If your app uses OutSystems UI and its layouts don't respect the insets, update OutSystems UI from Forge.
 
 </div>
 
 ## Troubleshooting
 
-### Content hidden behind system bars
+The following sections describe common system bar problems and how to solve them.
 
-**Problem:** App content is partially hidden behind the status bar or navigation bar.
+### Content hidden behind the system bars
 
-**Solution:** Apply safe area insets to your layout. Refer to [Safe area inset support](#safe-area-insets).
+Part of your app's content appears behind the status bar or the navigation bar. To solve this problem, apply the safe area insets to your layout. For more information, refer to [Safe area inset support](#safe-area-insets).
 
-### Status bar color not changing
+### System bar icons hard to read
 
-**Problem:** `StatusBarBackgroundColor` preference has no effect.
+The system bar icons have the same brightness as the app content behind them. To solve this problem, set the icon color to contrast with your content:
 
-**Solutions:**
+* In Capacitor apps, set `systemBars.style`. Use `light` for dark icons, or `dark` for light icons.
+* In Cordova apps, set the `EdgeToEdgeGlyphTheme` preference to `dark` or `light`.
 
-* Verify that `AndroidEdgeToEdge` is set to `false`. Status bar color only applies when edge-to-edge is disabled.
-* Ensure you've generated a new build after changing the configuration.
-* Check that the color format is correct: `#RRGGBB`.
+### Status bar color doesn't change
 
-### Insets are always zero
+The status bar keeps its color after you set a status bar color. To solve this problem, check the following:
 
-**Problem:** Safe area inset CSS variables always return `0`.
+* In Capacitor apps, the system bars have no background color. Your app's content shows behind the system bars.
+* In Cordova apps, the status bar color applies only when `AndroidEdgeToEdge` is `false`.
+* The color uses the `#RRGGBB` format.
+* You generated and installed a new build after you changed the extensibility configuration.
 
-**Possible causes:**
+### Safe area inset variables always return zero
 
-* `AndroidEdgeToEdge` is set to `false` (expected behavior)
+The `--safe-area-inset-*` CSS variables return `0` or aren't set. The following are the causes:
+
+* In Cordova apps, `AndroidEdgeToEdge` is `false`. This is the expected behavior.
+* In Capacitor apps, the device runs an Android System WebView version earlier than 140. Update Android System WebView on the device.
+* On iOS, the app doesn't set the variables. Use `env(safe-area-inset-*)` as a fallback.
 
 ## Related resources
 
-For more information about mobile app configurations and CSS techniques, refer to the following resources:
+For more information about mobile app configurations and CSS, refer to the following resources:
 
 * [Extensibility configurations reference](extensibility-app-reference.md)
-  
-* [MDN: CSS env() function](https://developer.mozilla.org/en-US/docs/Web/CSS/env)
-
 * [Best practices for app lifecycle, navigation, and deep linking](../best-practices/best-practices-app-lifecycle-navigation.md)
+* [MDN: CSS env() function](https://developer.mozilla.org/en-US/docs/Web/CSS/env)
