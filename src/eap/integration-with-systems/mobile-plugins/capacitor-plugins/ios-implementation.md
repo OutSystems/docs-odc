@@ -73,13 +73,7 @@ If your plugin has functionality on iOS that requires permissions from the end u
 
 ## Add SPM support
 
-Swift Package Manager (SPM) is replacing CocoaPods as the dependency management toolchain for iOS Capacitor builds. All plugins must include a `Package.swift` file to be compatible with the SPM build toolchain.
-
-<div class="warning" markdown="1">
-
-CocoaPods-only plugins are not compatible with SPM-based builds. Plugins that lack a `Package.swift` file cause build failures when the app uses the SPM toolchain.
-
-</div>
+iOS Capacitor builds use Swift Package Manager (SPM) or CocoaPods to manage dependencies. In MABS 13 and later, the app's [`iosPackageManager`](../../../building-apps/mobile/extensibility-configurations/extensibility-app-reference.md#iosPackageManager) build configuration selects the package manager. Its default, `auto`, uses SPM unless a plugin in the app supports only CocoaPods.
 
 ### Create the `Package.swift` file
 
@@ -97,7 +91,7 @@ For detailed information about the Swift package format, refer to [PackageDescri
 
 ### Migrate existing plugins
 
-If your plugin currently relies on a `.podspec` file only, add a `Package.swift` file alongside it. Maintain both files during the transition period so that your plugin remains compatible with both CocoaPods and SPM toolchains.
+If your plugin relies on a `.podspec` file only, add a `Package.swift` file alongside it. Keep both files so that your plugin stays compatible with SPM and CocoaPods.
 
 ## Configure Apple privacy manifests
 

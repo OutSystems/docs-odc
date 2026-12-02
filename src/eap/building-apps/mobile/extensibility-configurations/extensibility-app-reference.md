@@ -635,10 +635,10 @@ Build configurations are a set of configurations used at build time such as addi
 | Property | Type | Required | Per platform override |
 | :---- | :---- | :---- | :---- |
 | [resources](#resources) | `object` | Optional | false |
-| [icons](#icons) | `object` | Optional | false |
 | [splashscreens](#splash-screen) | `object` | Optional | false |
 | [buildAction](#buildaction) | `object` | Optional | false |
-| [spmPreview](#spmpreview-spmpreview) | 'object' | Optional | false |
+| [iosPackageManager](#ios-package-manager) | `string` | Optional | false |
+| [spmPreview](#spm-preview) | `boolean` | Optional | false |
 
 ### `resources`
 
@@ -1211,13 +1211,56 @@ The parameters to pass values to the variables defined on the json.
 * Type: `object`
 * Placeholders: `extensibility settings`
 
-### `spmPreview` {#spmPreview}
+### `iosPackageManager` {#ios-package-manager}
+
+<div class="info" markdown="1">
+
+Applies only to iOS builds of Capacitor apps in MABS 13 and later.
+
+</div>
+
+Selects the dependency manager for the iOS build: Swift Package Manager (SPM) or CocoaPods. If you omit this setting, MABS uses `auto`.
+
+#### Example
+
+```json
+{
+  "buildConfigurations": {
+    "iosPackageManager": "spm"
+  }
+}
+```
+
+`iosPackageManager`
+
+* Optional
+* Type: `string`
+* Placeholders: _none_
+* Default value: `auto`
+
+#### Allowed values
+
+**enum**: the value of this property must be equal to one of the following values:
+
+| Value | Description |
+| :---- | :---- |
+| `"auto"` | MABS checks the Capacitor plugins in the app and selects SPM or CocoaPods. |
+| `"spm"` | MABS builds with SPM. The build fails if any Capacitor plugin supports only CocoaPods. |
+| `"cocoapods"` | MABS builds with CocoaPods. The build fails if any Capacitor plugin supports only SPM. |
+
+### `spmPreview`  {#spm-preview}
+
+<div class="info" markdown="1">
+
+Applies only to iOS builds in MABS 12.1. MABS 13 and later ignore `spmPreview`. To select the iOS package manager in MABS 13 and later, use [`iosPackageManager`](#ios-package-manager).
+
+</div>
 
 Enables the Swift Package Manager (SPM) build toolchain for iOS Capacitor builds. When set to `true`, the iOS build uses SPM instead of CocoaPods for dependency management.
 
 <div class="info" markdown="1">
 
-The `spmPreview` setting is a preview feature available in MABS 12.1 and later. It applies to iOS builds only. The default build behavior is unchanged when this setting is omitted or set to `false`.
+The `spmPreview` setting is a preview feature. When you omit this setting or set it to `false`, the iOS build uses CocoaPods.
 
 </div>
 

@@ -122,20 +122,17 @@ Enables advanced customization of the native mobile project using JSON files. Th
 }
 ```
 
-### Enable SPM preview for iOS builds
+### Choose the iOS package manager
 
-Opt into the Swift Package Manager (SPM) build toolchain for iOS Capacitor builds. Enable this setting to test your app against the SPM-based toolchain before it becomes the default, or if your app depends on an SPM-exclusive plugin.
+In MABS 13 and later, the `iosPackageManager` build configuration selects the package manager for the iOS build of a Capacitor app: Swift Package Manager (SPM) or CocoaPods. Its default value, `auto`, uses SPM unless a Capacitor plugin in the app supports only CocoaPods. Set a different value in the following cases:
 
-<div class="info" markdown="1">
-
-The `spmPreview` setting is a preview feature available in MABS 12.1 and later. When this flag is set to `true`, CocoaPods dependencies are not compatible. Test your app thoroughly before distributing production builds with this setting enabled.
-
-</div>
+* Your app includes a Cordova plugin that supports only CocoaPods. `auto` doesn't check Cordova plugins, so set `cocoapods`.
+* You want every build to use SPM. Set `spm`, so that a plugin that supports only CocoaPods fails the build instead of switching it to CocoaPods.
 
 ```json
 {
   "buildConfigurations": {
-    "spmPreview": true
+    "iosPackageManager": "cocoapods"
   }
 }
 ```
