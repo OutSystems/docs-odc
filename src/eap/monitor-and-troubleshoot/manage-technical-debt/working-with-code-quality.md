@@ -1,6 +1,7 @@
 ---
 summary: Learn how to use Code Quality in ODC for developers and technical leads to manage technical debt effectively in the software development lifecycle.
 tags:
+  - IT Roles
   - Monitoring
   - Quality Assurance
   - Technical Debt

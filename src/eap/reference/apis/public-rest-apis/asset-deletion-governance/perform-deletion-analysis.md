@@ -15,7 +15,10 @@ audience:
   - Platform administrator
   - Developer
 tags:
+  - Authentication
+  - Authorization
   - REST
+  - Web services
 outsystems-tools:
   - odc portal
 helpids:
