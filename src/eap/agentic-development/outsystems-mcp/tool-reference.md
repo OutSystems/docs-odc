@@ -43,7 +43,7 @@ The OutSystems MCP server publishes the authoritative tool catalog, and your MCP
 
 The OutSystems tool descriptions instruct the agent to restate the operation and wait for your confirmation before it publishes, deploys, or rolls back. Reads, searches, and edits within a Mentor session run immediately. For more information about how confirmation works and why you confirm against a canonical identifier, refer to [Governance in OutSystems MCP](governance.md#confirming-state-changing-operations).
 
-## Context Services
+## Context services
 
 Use these read-only tools to query your application estate before you change anything.
 
@@ -52,7 +52,7 @@ Use these read-only tools to query your application estate before you change any
 
 For more information about how the graph is built and its freshness limits, refer to [Enterprise Context Graph](../context-graph.md). For the app introspection workflow, refer to [Inspect apps and their dependencies](introspect-app.md).
 
-## Mentor Services
+## Mentor services
 
 Use these tools to delegate work to Mentor, which creates and edits app models on the server inside a session.
 
@@ -62,7 +62,7 @@ Use these tools to delegate work to Mentor, which creates and edits app models o
 
 A session holds the model of each app that Mentor works on in it, and runs one turn at a time. For more information about delegation and sessions, refer to [Delegation to Mentor](mentor-delegation.md).
 
-## Platform Services
+## Platform services
 
 Use these tools to publish, deploy, manage, and monitor assets. These operations run under the same role permissions as ODC Portal.
 
@@ -73,3 +73,12 @@ Use these tools to publish, deploy, manage, and monitor assets. These operations
 * **Observability:** Read an app's runtime logs and traces, read health metrics for one or more apps, and read one stage's health rollup. Health reads require the stage key, which the tools call `env_key`.
 
 For the full publish and deploy workflow, refer to [Evolve an existing app](evolve-app.md). For external libraries, refer to [Extend an app with custom C# code](extend-with-csharp.md). For monitoring in ODC Portal, refer to [Monitoring and troubleshooting apps](../../monitor-and-troubleshoot/monitor-apps.md).
+
+## Legacy modernization tools
+
+To modernize a legacy app into an ODC app, the legacy modernization plugin calls legacy modernization tools on the OutSystems MCP server.
+
+* The tools are available only on tenants enabled for legacy modernization. On other tenants, the tools don't appear in the tool list of your MCP host.
+* The agent calls the tools after you install the legacy modernization plugin.
+
+For more information, refer to [Legacy modernization with OutSystems MCP](../legacy-modernization/legacy-modernization-overview.md). To install the plugin, refer to [Get started with legacy modernization](../legacy-modernization/get-started-legacy-modernization.md).

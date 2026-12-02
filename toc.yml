@@ -54,6 +54,17 @@
         # Reference
         - href: eap/agentic-development/outsystems-mcp/skills.md
         - href: eap/agentic-development/outsystems-mcp/tool-reference.md
+    # Legacy modernization
+    - href: eap/agentic-development/legacy-modernization/legacy-modernization-overview.md
+    - topics:
+        - href: eap/agentic-development/legacy-modernization/get-started-legacy-modernization.md
+        - href: eap/agentic-development/legacy-modernization/modernizing-legacy-apps.md
+        - href: eap/agentic-development/legacy-modernization/legacy-modernization-output.md
+        - href: eap/agentic-development/legacy-modernization/skills-overview.md
+        - topics:
+            - href: eap/agentic-development/legacy-modernization/extraction-skill.md
+            - href: eap/agentic-development/legacy-modernization/prove-app-skills.md
+        
     # Create apps (Mentor Web)
     - href: eap/agentic-development/mentor-web/how-it-works.md
     - topics:

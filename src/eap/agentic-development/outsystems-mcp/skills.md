@@ -1,5 +1,5 @@
 ---
-summary: The OutSystems skills that your MCP host loads for the agent, which skills are Beta Features, and where to send feedback about them.
+summary: OutSystems Developer Cloud (ODC) skills for MCP hosts, including beta features, tool workflows, and feedback.
 tags:
   - Agentic
   - AI

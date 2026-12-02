@@ -74,6 +74,7 @@ From a connected MCP host, you ask the agent to delegate work to OutSystems thro
 * Have Mentor create an asset, such as an app, and build it from your description. The asset types that Mentor creates depend on your tenant, so ask the agent which types it can create. If Mentor can't create the type you ask for, the agent reports the types it can create. For the asset types Mentor builds, refer to the scope in [Capabilities and patterns for Mentor Studio](../mentor-studio/capabilities.md#scope). For agentic apps, refer to [Agentic apps in ODC](../../building-apps/build-ai-powered-apps/agentic-apps.md).
 * Evolve an existing app by delegating changes to Mentor, then publish and deploy.
 * Extend an app with a custom C# external library.
+* Modernize a legacy app into an ODC app. After you install the legacy modernization plugin in your agent, the OutSystems MCP server runs the legacy modernization tools. These tools are available only on tenants enabled for legacy modernization. For more information, refer to [Legacy modernization with OutSystems MCP](../legacy-modernization/legacy-modernization-overview.md).
 
 The following diagram shows which service set runs each capability. A workflow can span more than one service set. For example, Evolve uses Mentor Services for the edit and Platform Services for publish and deploy.
 
@@ -150,6 +151,7 @@ Read the concepts before you run a workflow, because the delegation model determ
 * To understand how the agent and Mentor divide the work, refer to [Delegation to Mentor](mentor-delegation.md).
 * To understand identity, confirmation, and data residency, refer to [Governance in OutSystems MCP](governance.md).
 * To connect an MCP host and run a first request, refer to [Get started with OutSystems MCP](get-started.md).
+* To install the legacy modernization plugin and modernize a legacy app, refer to [Get started with legacy modernization](../legacy-modernization/get-started-legacy-modernization.md).
 
 ## Related resources
 
