@@ -145,7 +145,7 @@ If your IdP can't be exposed to the public internet, allowlist the ODC Identity 
 ### System considerations for SAML 2.0
 
 * Only SAML 2.0 SP-initiated flows are supported.
-*
+
 * OutSystems recommends that SAML responses are signed.
 
 <div class="info" markdown="1">
