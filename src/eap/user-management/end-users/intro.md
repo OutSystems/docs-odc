@@ -1,7 +1,7 @@
 ---
 guid: 79821373-e9b9-4096-8f3a-61bf7657975c
 locale: en-us
-summary: Manage end-user authorization and authentication in OutSystems Developer Cloud (ODC).
+summary: OutSystems Developer Cloud (ODC) end-user management covers built-in and external IdPs, role assignment, groups, and app access.
 figma: https://www.figma.com/design/KpEoUxciqaFLGLlZxo7Hiu/User-management?node-id=3726-233
 coverage-type:
   - apply

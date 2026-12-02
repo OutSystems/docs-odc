@@ -1,5 +1,5 @@
 ---
-summary: Learn about the process for streaming observability data to different APM tools
+summary: OutSystems Developer Cloud (ODC) Analytics Stream sends observability data to APM tools through OpenTelemetry and configurable endpoints.
 tags:
   - Monitoring
   - Performance
