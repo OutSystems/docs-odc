@@ -18,6 +18,8 @@ outsystems-tools:
   - odc studio
 coverage-type:
   - unblock
+topic:
+  - fix-strict-mode-violation
 ---
 
 # OS-FEW-POST-40001

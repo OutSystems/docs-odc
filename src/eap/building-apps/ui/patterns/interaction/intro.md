@@ -13,6 +13,8 @@ platform-version: odc
 figma:
 coverage-type:
   - understand
+topic:
+  - ui-patterns-overview
 outsystems-tools:
   - none
 audience:

@@ -10,6 +10,9 @@ tags:
   - Plugins
 locale: en-us
 guid: 875e24dc-0128-413d-99fe-28347f52d210
+topic:
+  - calendar-permissions
+  - calendar-plugin-odc
 app_type: mobile apps
 figma:
 audience:

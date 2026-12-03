@@ -20,6 +20,9 @@ outsystems-tools:
 coverage-type:
   - apply
   - remember
+topic:
+  - margin-container-reference
+  - use-margin-container
 ---
 
 # Margin Container

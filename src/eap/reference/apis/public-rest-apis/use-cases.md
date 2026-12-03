@@ -4,6 +4,8 @@ tags:
   - CI/CD
   - REST
 guid: d3b941b4-bb78-4c6d-b8ce-1e21f5b2db8f
+topic:
+  - odc-rest-api-use-cases
 locale: en-us
 app_type: mobile apps, reactive web apps
 platform-version: odc

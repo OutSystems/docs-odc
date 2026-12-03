@@ -15,6 +15,8 @@ outsystems-tools:
   - odc studio
 coverage-type:
   - unblock
+topic:
+  - fix-missing-osinterface
 ---
 
 # OS-ELG-MODL-05002

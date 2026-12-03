@@ -14,6 +14,8 @@ platform-version: odc
 figma:
 coverage-type:
   - understand
+topic:
+  - number-patterns-overview
 audience:
   - Developer
   - Front-end developer
