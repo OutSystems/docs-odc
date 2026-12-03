@@ -701,7 +701,7 @@ Provides keep rules that R8 applies to Android release builds of every app that 
   "buildConfigurations": {
     "optimizations": {
       "android": {
-        "proguardRules": "IyBQbHVnaW4gY2xhc3NlcyBsb29rZWQgdXAgYnkgbmFtZSBhdCBydW50aW1lOiBrZWVwIHRoZSB3aG9sZSBwYWNrYWdlCi1rZWVwIGNsYXNzIGNvbS5leGFtcGxlLm15cGx1Z2luLioqIHsgKjsgfQo="
+        "proguardRules": "LWtlZXAgY2xhc3MgY29tLmV4YW1wbGUubXlwbHVnaW4uKiogeyAqOyB9Cg=="
       }
     }
   }

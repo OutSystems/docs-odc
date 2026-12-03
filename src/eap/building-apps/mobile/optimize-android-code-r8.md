@@ -238,14 +238,14 @@ To add keep rules to your app, do the following:
 The following `rules.pro` file keeps a plugin package whose classes are looked up by name at runtime. Change the package name to the package of your plugin.
 
 ```
-# Plugin classes looked up by name at runtime: keep the whole package
+# Keep plugin
 -keep class com.example.myplugin.** { *; }
 ```
 
 Running `base64 -i rules.pro | tr -d '\n'` on this file returns the following single line:
 
 ```
-IyBQbHVnaW4gY2xhc3NlcyBsb29rZWQgdXAgYnkgbmFtZSBhdCBydW50aW1lOiBrZWVwIHRoZSB3aG9sZSBwYWNrYWdlCi1rZWVwIGNsYXNzIGNvbS5leGFtcGxlLm15cGx1Z2luLioqIHsgKjsgfQo=
+IyBLZWVwIHBsdWdpbgota2VlcCBjbGFzcyBjb20uZXhhbXBsZS5teXBsdWdpbi4qKiB7ICo7IH0K
 ```
 
 To check a value, decode it and compare the result with your file. Replace `ENCODED_VALUE` with the Base64 string:
@@ -262,7 +262,7 @@ The following app configuration for the universal schema turns on code optimizat
         "optimizations": {
             "android": {
                 "minifyEnabled": true,
-                "proguardRules": "IyBQbHVnaW4gY2xhc3NlcyBsb29rZWQgdXAgYnkgbmFtZSBhdCBydW50aW1lOiBrZWVwIHRoZSB3aG9sZSBwYWNrYWdlCi1rZWVwIGNsYXNzIGNvbS5leGFtcGxlLm15cGx1Z2luLioqIHsgKjsgfQo="
+                "proguardRules": "IyBLZWVwIHBsdWdpbgota2VlcCBjbGFzcyBjb20uZXhhbXBsZS5teXBsdWdpbi4qKiB7ICo7IH0K"
             }
         }
     }
@@ -281,7 +281,7 @@ The following app configuration for the Cordova-based schema does the same:
             },
             {
                 "name": "OSAndroidProguardRules",
-                "value": "IyBQbHVnaW4gY2xhc3NlcyBsb29rZWQgdXAgYnkgbmFtZSBhdCBydW50aW1lOiBrZWVwIHRoZSB3aG9sZSBwYWNrYWdlCi1rZWVwIGNsYXNzIGNvbS5leGFtcGxlLm15cGx1Z2luLioqIHsgKjsgfQo="
+                "value": "IyBLZWVwIHBsdWdpbgota2VlcCBjbGFzcyBjb20uZXhhbXBsZS5teXBsdWdpbi4qKiB7ICo7IH0K"
             }
         ]
     }
@@ -331,7 +331,7 @@ The build combines all keep rules into one file, `proguard/os-proguard-rules.pro
 
 ```
 # --- app ---
-# Plugin classes looked up by name at runtime: keep the whole package
+# Keep plugin
 -keep class com.example.myplugin.** { *; }
 
 # --- library MyPluginWrapper ---
