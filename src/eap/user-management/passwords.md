@@ -23,7 +23,7 @@ coverage-type:
   - unblock
 topic:
   - password-recovery-flow
-  - passwords
+  - password-policy-overview
 helpids:
 isautopublish: true
 ---
