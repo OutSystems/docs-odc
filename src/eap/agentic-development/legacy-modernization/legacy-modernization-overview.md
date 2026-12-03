@@ -104,13 +104,9 @@ The following table describes the challenges that legacy modernization with OutS
 OutSystems modernizes legacy apps that run on a supported stack. Extraction detects the stack from the files that you provide, so an unsupported stack stops the process before any specification exists. OutSystems supports modernizing the following legacy stacks:
 
 * Lotus Notes / Domino (.dxl)
-* Unisys AB Suite (.pmodel exports)
-* MS Access
-* IBM AS/400 (DDS, RPG and CL source), including CA 2E / Synon model exports
 * COBOL
 * Java
 * .NET
-* Node.js
 
 ## Related resources {#related-resources}
 
