@@ -97,8 +97,6 @@ For more information, refer to [Harden the protection of mobile apps with AppShi
 
 Under the OutSystems Cloud shared responsibility model, you own the security of the apps you build. For this category, verify the code and data that your apps get from external sources.
 
-The model doesn't assign duties to individual OWASP categories. This section is an interpretation of the model.
-
 For more information, refer to [OutSystems Cloud shared responsibility model](https://www.outsystems.com/tk/redirect?g=b04339ce-7b9f-4c93-94b7-e4cf397eab47).
 
 ## Related resources {#related-resources}
@@ -107,9 +105,6 @@ For more information about how OutSystems secures ODC, refer to the following ar
 
 * [Security of OutSystems Developer Cloud](security.md)
 * [OWASP Top 10:2025 coverage in ODC](owasp-top-10-coverage.md)
-* [OWASP A04 cryptographic failures in ODC](owasp-a04-cryptographic-failures.md)
-* [OWASP A05 injection in ODC](owasp-a05-injection.md)
-* [OWASP A06 insecure design in ODC](owasp-a06-insecure-design.md)
-* [OWASP A07 authentication failures in ODC](owasp-a07-authentication-failures.md)
+* [OWASP A02 security misconfiguration in ODC](owasp-a02-security-misconfiguration.md)
+* [OWASP A03 software supply chain failures in ODC](owasp-a03-software-supply-chain-failures.md)
 * [OWASP A09 security logging and alerting failures in ODC](owasp-a09-security-logging-alerting-failures.md)
-* [OWASP A10 mishandling of exceptional conditions in ODC](owasp-a10-mishandling-exceptional-conditions.md)

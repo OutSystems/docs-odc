@@ -95,8 +95,6 @@ For more information, refer to [Content security policy](configure-csp.md), [Imp
 
 Under the OutSystems Cloud shared responsibility model, you own the security of the apps you build. For this category, keep the app and stage settings that you control aligned with your security requirements.
 
-The shared responsibility model doesn't assign duties to individual OWASP categories, so this statement is an interpretation of the model.
-
 For more information, refer to [OutSystems Cloud shared responsibility model](https://www.outsystems.com/tk/redirect?g=b04339ce-7b9f-4c93-94b7-e4cf397eab47).
 
 ## Related resources {#related-resources}
@@ -104,5 +102,7 @@ For more information, refer to [OutSystems Cloud shared responsibility model](ht
 For more information about how OutSystems secures ODC, refer to the following articles:
 
 * [Security of OutSystems Developer Cloud](security.md)
+* [OWASP Top 10:2025 coverage in ODC](owasp-top-10-coverage.md)
 * [OWASP A01 broken access control in ODC](owasp-a01-broken-access-control.md)
 * [OWASP A03 software supply chain failures in ODC](owasp-a03-software-supply-chain-failures.md)
+* [OWASP A08 software or data integrity failures in ODC](owasp-a08-software-data-integrity-failures.md)

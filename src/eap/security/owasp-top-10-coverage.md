@@ -34,7 +34,7 @@ isautopublish: true
 
 The OWASP Top 10 lists the most critical security risks to web applications. Security teams use it as an awareness baseline when they assess a platform. It isn't a security standard or a certification.
 
-This article is a surface-level overview of how OutSystems Developer Cloud (ODC) addresses each of the ten categories in the OWASP Top 10:2025 report. For details about the mechanisms behind each category, refer to [How OutSystems helps you address OWASP Top 10](https://www.outsystems.com/tk/redirect?g=74924eac-d729-4c99-bcb4-09b40a483cfa).
+This article is a surface-level overview of how OutSystems Developer Cloud (ODC) addresses each of the ten categories in the OWASP Top 10:2025 report. Each category in the coverage matrix links to an article that describes the mechanisms behind it.
 
 ## Shared responsibility
 
@@ -50,7 +50,7 @@ The coverage matrix has three columns for each OWASP category:
 * **You configure or apply**: Mechanisms that ODC provides and that you set up, use, or subscribe to.
 * **Your responsibility**: What remains with you under the shared responsibility model.
 
-The shared responsibility model doesn't assign duties to individual OWASP categories, so the **Your responsibility** column is an interpretation of the model.
+The **Your responsibility** column applies the shared responsibility model to each category.
 
 ## What changed from the 2021 list
 
@@ -71,7 +71,7 @@ The following table shows each 2025 category and how it changed from the 2021 li
 
 ## Coverage matrix
 
-The following table lists, for each category in the OWASP Top 10:2025 report, what ODC covers by default in cloud stages, what you configure or apply, and what remains your responsibility. Each category links to the matching section of the detailed article.
+The following table lists, for each category in the OWASP Top 10:2025 report, what ODC covers by default in cloud stages, what you configure or apply, and what remains your responsibility. Each category links to the article for that category.
 
 <div class="info" markdown="1">
 

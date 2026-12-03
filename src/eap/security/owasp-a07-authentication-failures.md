@@ -110,14 +110,14 @@ For more information, refer to [System considerations for OpenID Connect](../man
 
 Under the OutSystems Cloud shared responsibility model, you own the security of the apps you build. For this category, apply your organization's authentication policies through an external IdP.
 
-The shared responsibility model doesn't assign duties to individual OWASP categories, so this statement is an interpretation of the model.
-
 For more information, refer to [OutSystems Cloud shared responsibility model](https://www.outsystems.com/tk/redirect?g=b04339ce-7b9f-4c93-94b7-e4cf397eab47).
 
 ## Related resources {#related-resources}
 
-For more information about authentication and security in ODC, refer to the following articles:
+For more information about how OutSystems secures ODC, refer to the following articles:
 
-* [Architecture of authentication and authorization mechanism](../manage-platform-app-lifecycle/platform-architecture/identity.md)
 * [Security of OutSystems Developer Cloud](security.md)
+* [OWASP Top 10:2025 coverage in ODC](owasp-top-10-coverage.md)
+* [OWASP A01 broken access control in ODC](owasp-a01-broken-access-control.md)
 * [OWASP A10 mishandling of exceptional conditions in ODC](owasp-a10-mishandling-exceptional-conditions.md)
+* [Architecture of authentication and authorization mechanism](../manage-platform-app-lifecycle/platform-architecture/identity.md)

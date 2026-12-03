@@ -78,8 +78,6 @@ For more information, refer to [Set as secret](set-as-secret.md).
 
 Under the OutSystems Cloud shared responsibility model, you own the security of the apps you build. For this category, protect the sensitive data that your custom logic and integrations handle.
 
-The shared responsibility model doesn't assign duties to individual OWASP categories, so this statement is an interpretation of the model.
-
 For more information, refer to [OutSystems Cloud shared responsibility model](https://www.outsystems.com/tk/redirect?g=b04339ce-7b9f-4c93-94b7-e4cf397eab47).
 
 ## Related resources {#related-resources}
@@ -87,7 +85,6 @@ For more information, refer to [OutSystems Cloud shared responsibility model](ht
 For more information about how OutSystems secures ODC, refer to the following articles:
 
 * [Security of OutSystems Developer Cloud](security.md)
+* [OWASP Top 10:2025 coverage in ODC](owasp-top-10-coverage.md)
 * [OWASP A05 injection in ODC](owasp-a05-injection.md)
 * [OWASP A06 insecure design in ODC](owasp-a06-insecure-design.md)
-* [OWASP A07 authentication failures in ODC](owasp-a07-authentication-failures.md)
-* [OWASP A10 mishandling of exceptional conditions in ODC](owasp-a10-mishandling-exceptional-conditions.md)

@@ -97,8 +97,6 @@ For more information, refer to [Libraries](../building-apps/libraries/libraries.
 
 Under the OutSystems Cloud shared responsibility model, you own the security of the apps you build. For this category, review the known vulnerabilities in your apps and the updates to the libraries that they use, and decide when to apply them.
 
-The shared responsibility model doesn't assign duties to individual OWASP categories, so this statement is an interpretation of the model.
-
 For more information, refer to [OutSystems Cloud shared responsibility model](https://www.outsystems.com/tk/redirect?g=b04339ce-7b9f-4c93-94b7-e4cf397eab47).
 
 ## Related resources {#related-resources}
@@ -106,4 +104,6 @@ For more information, refer to [OutSystems Cloud shared responsibility model](ht
 For more information about how OutSystems secures ODC, refer to the following articles:
 
 * [Security of OutSystems Developer Cloud](security.md)
+* [OWASP Top 10:2025 coverage in ODC](owasp-top-10-coverage.md)
 * [OWASP A02 security misconfiguration in ODC](owasp-a02-security-misconfiguration.md)
+* [OWASP A08 software or data integrity failures in ODC](owasp-a08-software-data-integrity-failures.md)

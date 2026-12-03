@@ -103,8 +103,6 @@ For more information, refer to [Exception logs](../building-apps/handling-except
 
 Under the OutSystems Cloud shared responsibility model, you own the monitoring of your apps. For this category, set up alerts and monitor your apps in your SIEM or APM tool. If you suspect a privacy or security incident, report it through the Support Portal.
 
-The shared responsibility model doesn't assign duties to individual OWASP categories, so these statements are an interpretation of the model.
-
 For more information, refer to [OutSystems Cloud shared responsibility model](https://www.outsystems.com/tk/redirect?g=b04339ce-7b9f-4c93-94b7-e4cf397eab47).
 
 ## Related resources {#related-resources}
@@ -113,9 +111,5 @@ For more information about how OutSystems secures ODC, refer to the following ar
 
 * [Security of OutSystems Developer Cloud](security.md)
 * [OWASP Top 10:2025 coverage in ODC](owasp-top-10-coverage.md)
-* [OWASP A04 cryptographic failures in ODC](owasp-a04-cryptographic-failures.md)
-* [OWASP A05 injection in ODC](owasp-a05-injection.md)
-* [OWASP A06 insecure design in ODC](owasp-a06-insecure-design.md)
-* [OWASP A07 authentication failures in ODC](owasp-a07-authentication-failures.md)
 * [OWASP A08 software or data integrity failures in ODC](owasp-a08-software-data-integrity-failures.md)
 * [OWASP A10 mishandling of exceptional conditions in ODC](owasp-a10-mishandling-exceptional-conditions.md)
