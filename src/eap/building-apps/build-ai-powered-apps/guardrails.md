@@ -53,9 +53,9 @@ You can configure different dimensions of protection. Guardrails apply only to u
 
 ### Filter categories
 
-* **Prompt Attack Protection**: Detects user messages that attempt to bypass safety measures or extract confidential data.
+* **Prompt attack detection**: Detects user messages that attempt to bypass safety measures or extract confidential data.
 
-* **Personal information exposure (PII) filters**: Detects personally identifiable information (PII) and sensitive data in user messages and AI model responses.
+* **Personal information exposure**: Detects personally identifiable information (PII) and sensitive data in user messages and AI model responses.
 
 * **Harmful content filtering**: Blocks harmful categories such as hate speech, violence, and explicit material.
 
@@ -63,10 +63,10 @@ You can configure different dimensions of protection. Guardrails apply only to u
 
 Beyond the predefined filter categories, you can define custom guardrail policies tailored to your organization's compliance requirements and proprietary data formats.
 
-* Platform administrators configure custom policies at the organizational level in **Management** > **Configure** > **Agent guardrails** in the ODC Portal.
+* Platform administrators configure custom policies for each stage in **Management** > **Configure** > **Agent guardrails** in the ODC Portal, using the stage selector.
 * Developers configure custom policies for the agents they own in the agent's **Agent elements** tab.
 
-Three types of custom policies are available: denied topics, word filters, and custom PII patterns. Interventions triggered by custom policies are logged and traced the same way as other guardrail violations, and each is identifiable by the name of the triggering rule.
+Three types of custom policies are available: denied topics, word filters, and custom regex patterns. In the ODC Portal, you set them up in the **Topics list**, **Custom words and phrases**, and **Custom regex patterns** settings. Interventions triggered by custom policies are logged and traced the same way as other guardrail violations, and each is identifiable by the name of the triggering rule.
 
 ### Denied topics
 
@@ -74,7 +74,7 @@ Define topics that your agent should never discuss, for example, competitor prod
 
 Topic detection evaluates the meaning and intent of a message, not just specific words. A topic raised through paraphrase or implication is blocked the same as a literal mention.
 
-The combined total of organizational and agent-level denied topics can't exceed 30 per agent.
+The combined total of stage-level and agent-level denied topics can't exceed 30 per agent.
 
 ### Word filters
 
@@ -82,15 +82,15 @@ Block specific words and phrases, such as competitor names or internal codenames
 
 You can manage word filter entries individually or upload them in bulk.
 
-The combined total of organizational and agent-level word filter entries can't exceed 10,000 per agent.
+The combined total of stage-level and agent-level word filter entries can't exceed 10,000 per agent.
 
-### Custom PII patterns
+### Custom regex patterns
 
 Detect sensitive data formats that the platform's built-in PII filters don't cover, such as internal employee IDs, account numbers, or other organization-specific identifiers. Each pattern requires a name and a regular expression. An optional description documents the pattern's purpose.
 
 When a pattern's action is set to **Mask**, detected content is replaced with a placeholder derived from the pattern's name. For example, a pattern named `EMPLOYEE_ID` produces `{EMPLOYEE_ID}` in the output, in logs, and in any downstream system that receives the masked content.
 
-The combined total of organizational and agent-level custom PII patterns can't exceed 50 per agent.
+The combined total of stage-level and agent-level custom regex patterns can't exceed 50 per agent.
 
 ## Action to take on detection
 
@@ -98,18 +98,20 @@ When the guardrail detects a violation, it performs one of the following actions
 
 * **Block request and raise exception**: Stops the transaction entirely.
 
-* **Mask sensitive data, log, and continue**: Replaces sensitive data with placeholders, logs the transaction, and allows the rest of the response to proceed.
+* **Mask sensitive data, log and continue**: Replaces sensitive data with placeholders, logs the transaction, and allows the rest of the response to proceed.
 
 * **Log and continue**: Logs the violation but allows the response to proceed.
 
-| Filter Type | Block & exception | Mask & continue | Log & continue |
+The following table shows the actions that each filter and custom policy supports.
+
+| Filter or policy | Block request and raise exception | Mask sensitive data, log and continue | Log and continue |
 | ------------- | :----------------: | :---------------: | :--------------: |
-| **Prompt Attack Protection** | Yes | No | Yes |
-| **Personal Information Exposure** | Yes | Yes | Yes |
-| **Harmful Content Filtering** | Yes | No | Yes |
-| **Denied Topics** | Yes | No | No |
-| **Word Filters** | Yes | No | Yes |
-| **Custom PII Patterns** | Yes | Yes | Yes |
+| **Prompt attack detection** | Yes | No | Yes |
+| **Personal information exposure** | Yes | Yes | Yes |
+| **Harmful content filtering** | Yes | No | Yes |
+| **Denied topics** | Yes | No | No |
+| **Word filters** | Yes | No | Yes |
+| **Custom regex patterns** | Yes | Yes | Yes |
 
 ## Guardrail enforcement at runtime {#guardrail-enforcement}
 
@@ -137,9 +139,9 @@ You manage guardrails directly in the ODC Portal. To balance governance with fle
 
 * **Agent level guardrails**: If there's no baseline guardrails defined, you can enable guardrails on a per-agent basis. This allows you to apply specific protections to high-risk agents without enforcing them across the board.
 
-If there are baseline guardrails defined, you can make the guardrail stricter at the agent level, but not more lenient. For example, if you set a policy to "Log and continue" at the stage level, you can choose to "Block and raise exception" for a specific agent, but not the other way around.
+If there are baseline guardrails defined, you can make the guardrail stricter at the agent level, but not more lenient. For example, if you set a policy to **Log and continue** at the stage level, you can choose **Block request and raise exception** for a specific agent, but not the other way around.
 
-The same rule applies to custom guardrail policies. The organizational baseline always applies in full, and agent-level denied topics, word filters, and custom PII patterns can only add further restriction on top, never remove or loosen it. In the agent's **Agent elements** tab, developers see the full effective set of custom policies: organizational entries appear alongside the agent's own, marked as inherited.
+The same rule applies to custom guardrail policies. The stage-level baseline always applies in full, and agent-level denied topics, word filters, and custom regex patterns can only add further restriction on top, never remove or loosen it. In the agent's **Agent elements** tab, developers see the full effective set of custom policies: stage-level entries appear alongside the agent's own, marked as inherited.
 
 In a multi-portfolio organization, stage-level guardrails, including custom guardrail policies, are configured separately for each portfolio's stages. For more information about portfolios, refer to [Asset portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md).
 
