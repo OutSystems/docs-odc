@@ -5,6 +5,7 @@ tags:
   - Authentication
   - C#
   - Extensions
+  - Libraries
   - REST
 locale: en-us
 guid: e7dd9dd2-dccf-4da1-8eb3-f94dd1982534

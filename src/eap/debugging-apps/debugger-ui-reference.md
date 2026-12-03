@@ -1,11 +1,13 @@
 ---
 summary: Explore the Debugger Tab in OutSystems Developer Cloud (ODC) to manage threads, examine app elements, and control runtime values during debugging sessions.
 tags:
+  - Client Variables
   - Debugging
   - Front-End
   - Logic
   - Troubleshooting
   - UI
+  - Widgets
 locale: en-us
 guid: 81645496-3038-4765-9092-e2ab5a7f413b
 app_type: mobile apps, reactive web apps

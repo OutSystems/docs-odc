@@ -4,6 +4,8 @@ tags:
   - Accessibility
   - Best Practices
   - Front-End
+  - Optimization
+  - Screens
   - Web
 guid: e4937d41-b341-4d6b-bd84-7b7958672549
 locale: en-us
