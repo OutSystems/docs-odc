@@ -19,7 +19,7 @@ audience:
 outsystems-tools:
   - none
 topic:
-  - set-screen-access
+  - restrict-screen-access
 ---
 # Avoid setting screens as accessible by everyone
 
