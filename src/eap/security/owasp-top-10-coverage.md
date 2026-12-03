@@ -98,6 +98,6 @@ For Software Supply Chain Failures (A03), app and library revisions can't change
 
 </div>
 
-## Related security content
+## Related security content {#related-resources}
 
 For more information about how OutSystems secures ODC, refer to [Security of OutSystems Developer Cloud](security.md).

@@ -101,7 +101,7 @@ The model doesn't assign duties to individual OWASP categories. This section is 
 
 For more information, refer to [OutSystems Cloud shared responsibility model](https://www.outsystems.com/tk/redirect?g=b04339ce-7b9f-4c93-94b7-e4cf397eab47).
 
-## Related resources
+## Related resources {#related-resources}
 
 For more information about how OutSystems secures ODC, refer to the following articles:
 
