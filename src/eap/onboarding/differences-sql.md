@@ -14,6 +14,7 @@ outsystems-tools:
   - odc studio
 coverage-type:
   - remember
+  - apply
 topic:
   - sql-syntax-differences
 ---

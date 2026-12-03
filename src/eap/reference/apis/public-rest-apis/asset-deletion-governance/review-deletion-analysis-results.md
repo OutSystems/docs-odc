@@ -5,6 +5,7 @@ summary: Learn how to review ODC deletion analysis results, interpret risk sever
 figma:
 coverage-type:
   - apply
+  - evaluate
 topic:
   - asset-deletion-governance
 app_type: mobile apps, reactive web apps
