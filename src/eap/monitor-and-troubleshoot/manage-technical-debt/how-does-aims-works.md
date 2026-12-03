@@ -1,5 +1,5 @@
 ---
-summary: Analyze code quality in OutSystems Developer Cloud (ODC) for performance, architecture, maintenance, and security insights.
+summary: OutSystems Developer Cloud (ODC) Code quality activation starts analysis for performance, architecture, maintainability, and security findings.
 tags:
   - Architecture
   - Performance

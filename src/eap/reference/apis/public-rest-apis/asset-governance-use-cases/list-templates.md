@@ -1,7 +1,7 @@
 ---
 guid: 16289dfd-ab8f-4714-879c-d744865c094a
 locale: en-us
-summary: Learn how to use OutSystems APIs to retrieve a list of available application templates that you use as a starting point when creating a new asset.
+summary: OutSystems Developer Cloud (ODC) template APIs let you filter application templates by asset type and select a template key for new assets.
 figma:
 coverage-type:
   - apply

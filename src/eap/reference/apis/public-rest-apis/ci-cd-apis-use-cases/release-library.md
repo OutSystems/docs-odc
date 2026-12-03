@@ -1,7 +1,7 @@
 ---
 guid: 88fba3ad-12e0-41fa-9495-8693c9ec462b
 locale: en-us
-summary: Learn how to use OutSystems APIs to programmatically release a library.
+summary: OutSystems Developer Cloud (ODC) release library API tags revisions to automate library releases in CI/CD pipelines.
 figma:
 coverage-type:
   - apply
