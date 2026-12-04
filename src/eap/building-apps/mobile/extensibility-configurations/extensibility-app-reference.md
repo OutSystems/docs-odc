@@ -269,6 +269,8 @@ Applies only to Cordova apps.
 
 Defines how the mobile app handles deeplinks. It can be the default handler, an event handler defined in the app, or a function defined at the window object
 
+`deeplinksHandler` has no effect in Cordova apps built with MABS 13 or later. To customize deeplink behavior in those apps, define the `window.handleOpenURL` function. For more information, refer to [Customize deeplink behavior](../extensibility-configurations-use-cases.md#customize-deeplink-behavior).
+
 `deeplinksHandler`
 
 * Optional  

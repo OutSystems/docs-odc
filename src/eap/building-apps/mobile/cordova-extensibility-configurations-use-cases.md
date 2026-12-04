@@ -119,9 +119,27 @@ You can also reference images in the JSON file.
     (...)
     }
 
-### Customize deeplink behavior
+### Customize deeplink behavior {#customize-deeplink-behavior}
 
-You can customize the deeplink behavior using the `deeplinksHandler` under `appConfigurations` in the [App extensibility configuration JSON schema](extensibility-configurations/extensibility-app-reference.md). The preference can have  different values:
+How you customize deeplink behavior depends on the MABS version that builds the app.
+
+#### Deeplink behavior in apps built with MABS 13 or later {#deeplinks-mabs-13}
+
+In Cordova apps built with MABS 13 or later, deeplinks work the same way as in Capacitor apps. By default, the app navigates to the deeplink URL. To customize this behavior, define the `window.handleOpenURL` function in a script that you add to the app's **Required Scripts** property. The app loads these scripts at startup, so the function is defined even when a deeplink opens the app from a cold start. When this function is defined, the app calls it with the deeplink URL as its argument, instead of navigating. For more information about scripts, refer to [Use JavaScript code from an external library](../../integration-with-systems/javascript/use-external-lib.md).
+
+```javascript
+window.handleOpenURL = function (url) {
+    // Your custom logic here
+}
+```
+
+The app handles only deeplinks that use the app's URL scheme and have the app name as the host. A deeplink without a path, such as `myscheme://MyApp`, opens the app's home screen.
+
+In these apps, the `deeplinksHandler` app configuration, the `DeepLinksHandlerType` preference, and the `DisableOSDeepLinks` preference have no effect.
+
+#### Deeplink behavior in apps built with MABS 12 or earlier {#deeplinks-mabs-12}
+
+In Cordova apps built with MABS 12 or earlier, you can customize the deeplink behavior using the `deeplinksHandler` under `appConfigurations` in the [App extensibility configuration JSON schema](extensibility-configurations/extensibility-app-reference.md). The preference can have the following values:
 
 * `default`: performs a screen navigation to the URL the default behavior.
   
@@ -166,6 +184,18 @@ window.handleOpenURL = function (url) {
     ...
 }
 ```
+
+#### Migrate deeplink handling to MABS 13 {#migrate-deeplinks-mabs-13}
+
+When you build a Cordova app with MABS 13 or later, the app ignores the deeplink settings from MABS 12 or earlier. Check how your app handles deeplinks and update it as follows:
+
+* **`event`**: The app no longer sends deeplinks to the `OSDeepLinksHandlerChannel` subscribers, and no error appears. The app navigates to the deeplink URL instead. Move the logic of your subscriber to the `window.handleOpenURL` function.
+* **`function`**: No change is needed. The app keeps calling the `window.handleOpenURL` function.
+* **`default` with a `window.handleOpenURL` function defined**: The app calls the function and no longer navigates to the deeplink URL. To keep the default navigation, remove the function.
+* **`legacy`**: The app no longer reloads with the deeplink URL. It navigates to the deeplink URL, or calls the `window.handleOpenURL` function if it's defined.
+* **`DisableOSDeepLinks` set to `true`**: The app navigates to the deeplink URL. To keep handling deeplinks in your own code, define the `window.handleOpenURL` function.
+
+The app handles only deeplinks that use the app's URL scheme. In MABS 12 or earlier, deeplinks with another scheme and the app name as the host were also handled. Deeplinks without a path, such as `myscheme://MyApp`, open the app's home screen.
 
 To make this change available for the users, [publish and generate a new mobile application](creating-mobile-package.md) and distribute it.
 

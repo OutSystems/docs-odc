@@ -14,6 +14,7 @@ tags:
   - Best Practices
   - Capacitor
   - Cordova
+  - Extensions
   - Lifecycle
   - Mobile app
   - Native App
@@ -78,10 +79,10 @@ You don't register URL schemes or edit the native project. When MABS builds your
 
 The native shell receives a matching link and hands it to your app. Decide how the link is handled:
 
-* In a Capacitor app, the default is to navigate to the link's URL. To route it yourself, define a `window.handleOpenURL(url)` function in a [JavaScript element](../../../integration-with-systems/javascript/javascript.md). See [Using universal extensibility configurations JSON schema](../extensibility-configurations-use-cases.md).
-* In a Cordova app, set the `deeplinksHandler` property in the [app extensibility configuration](../extensibility-configurations/extensibility-app-reference.md) to `default`, `event`, or `function`. For a worked example, see [Cordova-based extensibility configurations use cases](../cordova-extensibility-configurations-use-cases.md).
+* In a Capacitor app, or in a Cordova app built with MABS 13 or later, the default is to navigate to the link's URL. To route it yourself, define a `window.handleOpenURL(url)` function in a script that you add to the app's **Required Scripts** property, so that the function is defined even when the link opens the app from a cold start. For more information, refer to [Customize deeplink behavior](../extensibility-configurations-use-cases.md#customize-deeplink-behavior) and [Use JavaScript code from an external library](../../../integration-with-systems/javascript/use-external-lib.md).
+* In a Cordova app built with MABS 12 or earlier, set the `deeplinksHandler` property in the [app extensibility configuration](../extensibility-configurations/extensibility-app-reference.md) to `default`, `event`, or `function`. For a working example and the changes when you move to MABS 13, refer to [Cordova-based extensibility configurations use cases](../cordova-extensibility-configurations-use-cases.md#customize-deeplink-behavior).
 
-Link handling works the same whether your app uses the Cordova or the Capacitor shell.
+In apps built with MABS 13 or later, link handling works the same whether your app uses the Cordova or the Capacitor shell.
 
 ### Benefits
 

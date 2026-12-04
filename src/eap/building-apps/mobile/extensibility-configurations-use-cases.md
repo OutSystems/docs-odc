@@ -155,15 +155,19 @@ If your app links to pages on another host, those pages open in the device's def
 
 Here, iOS can load the Vimeo player and player.example.com, and Android can load the maps host only. Pages loaded in the main WebView have access to the plugins of the app, so only add hosts whose content you control. For more information, refer to [allowNavigation](extensibility-configurations/extensibility-app-reference.md#allow-navigation).
 
-### Customize deeplink behavior
+### Customize deeplink behavior {#customize-deeplink-behavior}
 
-In Capacitor, the default behavior for deeplinks is to navigate to the specified URL. To customize this behavior, you must define the `window.handleOpenURL` function. When this function is defined, the function is executed with the deeplink URL as its argument, instead of performing the default navigation.
+In Capacitor apps and in Cordova apps built with MABS 13 or later, the default behavior for deeplinks is to navigate to the specified URL. To customize this behavior, you must define the `window.handleOpenURL` function in a script that you add to the app's **Required Scripts** property. The app loads these scripts at startup, so the function is defined even when a deeplink opens the app from a cold start. When this function is defined, the function is executed with the deeplink URL as its argument, instead of performing the default navigation. For more information about scripts, refer to [Use JavaScript code from an external library](../../integration-with-systems/javascript/use-external-lib.md).
 
 ```
 window.handleOpenURL = function (url) {
     // Your custom logic here
 }
 ```
+
+In Cordova apps built with MABS 13 or later, the app handles only deeplinks that use the app's URL scheme and have the app name as the host. A deeplink without a path, such as `myscheme://MyApp`, opens the app's home screen.
+
+In Cordova apps built with MABS 12 or earlier, the `deeplinksHandler` app configuration defines the deeplink behavior. For more information, refer to [Customize deeplink behavior in Cordova apps](cordova-extensibility-configurations-use-cases.md#customize-deeplink-behavior).
 
 To apply this change for the users you must [publish and generate a new mobile application](creating-mobile-package.md) and distribute it.
 
