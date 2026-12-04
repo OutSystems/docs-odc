@@ -15,6 +15,7 @@ audience:
 tags:
   - CI/CD
   - Deploy
+  - Development lifecycle
   - REST
 outsystems-tools:
   - odc portal

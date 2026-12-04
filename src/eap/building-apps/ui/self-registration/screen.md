@@ -1,6 +1,8 @@
 ---
 summary: "OutSystems Developer Cloud (ODC) self-registration screen: build a Sign up screen in ODC Studio by copying and adapting the Login screen."
 tags:
+  - Forms
+  - Front-End
   - Screens
   - UI
   - Widgets

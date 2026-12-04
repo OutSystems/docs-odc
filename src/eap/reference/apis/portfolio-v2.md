@@ -13,9 +13,6 @@ coverage-type:
 figma:
 api-render: true
 tags:
-  - Deploy
-  - Libraries
-  - Mobile app
   - REST
   - Web services
 outsystems-tools:

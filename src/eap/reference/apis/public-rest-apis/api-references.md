@@ -1,7 +1,6 @@
 ---
 summary: OutSystems Developer Cloud (ODC) REST APIs reference index covering User Management, Portfolio, Build Operations, Deployments, Dependency Management, and more.
 tags:
-  - Authentication
   - Deploy
   - Native App
   - REST

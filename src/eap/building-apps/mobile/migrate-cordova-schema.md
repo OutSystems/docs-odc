@@ -3,6 +3,7 @@ summary: Learn how to migrate existing Cordova-based schema to Universal extensi
 tags:
   - Capacitor
   - Cordova
+  - Extensions
   - Mobile app
 locale: en-us
 guid: b148ff0f-fb1f-4151-89df-d554ca3d3aa9

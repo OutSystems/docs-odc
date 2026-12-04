@@ -4,6 +4,7 @@ tags:
   - Data
   - Data Integrity
   - External Databases
+  - SQL
 guid: d5912694-9622-4631-8431-bdaf4ff6c44a
 locale: en-us
 app_type: mobile apps, reactive web apps

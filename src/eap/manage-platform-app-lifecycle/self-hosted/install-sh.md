@@ -18,7 +18,6 @@ tags:
   - IdP
   - Infrastructure
   - OIDC
-  - Troubleshooting
 outsystems-tools:
   - self hosted console
 helpids:

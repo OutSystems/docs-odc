@@ -5,6 +5,9 @@ tags:
   - End-user Authentication
   - External Authentication
   - IdP
+  - Screens
+  - Settings
+  - SSO
 helpids: 30500
 locale: en-us
 guid: e2b2541f-80b6-49b7-8961-8b7ad2ad65f3
