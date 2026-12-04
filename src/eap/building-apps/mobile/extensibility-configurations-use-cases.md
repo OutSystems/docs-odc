@@ -16,8 +16,8 @@ tags:
   - Android
   - Capacitor
   - Cordova
+  - Extensions
   - iOS
-  - Libraries
   - Mobile app
   - Plugins
 outsystems-tools:
@@ -124,15 +124,12 @@ Enables advanced customization of the native mobile project using JSON files. Th
 
 ### Choose the iOS package manager
 
-In MABS 13 and later, the `iosPackageManager` build configuration selects the package manager for the iOS build of a Capacitor app: Swift Package Manager (SPM) or CocoaPods. Its default value, `auto`, uses SPM unless a Capacitor plugin in the app supports only CocoaPods. Set a different value in the following cases:
-
-* Your app includes a Cordova plugin that supports only CocoaPods. `auto` doesn't check Cordova plugins, so set `cocoapods`.
-* You want every build to use SPM. Set `spm`, so that a plugin that supports only CocoaPods fails the build instead of switching it to CocoaPods.
+In MABS 13 and later, the `iosPackageManager` build configuration selects the package manager for the iOS build of a Capacitor app: Swift Package Manager (SPM) or CocoaPods. Its default value, `auto`, uses SPM unless a Capacitor plugin or Cordova plugin in the app supports only CocoaPods. To make every build use SPM, set `spm`. A plugin that supports only CocoaPods then fails the build instead of switching it to CocoaPods.
 
 ```json
 {
   "buildConfigurations": {
-    "iosPackageManager": "cocoapods"
+    "iosPackageManager": "spm"
   }
 }
 ```

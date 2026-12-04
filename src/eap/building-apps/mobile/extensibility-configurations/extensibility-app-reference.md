@@ -1245,9 +1245,9 @@ Selects the dependency manager for the iOS build: Swift Package Manager (SPM) or
 
 | Value | Description |
 | :---- | :---- |
-| `"auto"` | MABS checks the Capacitor plugins in the app and selects SPM or CocoaPods. |
-| `"spm"` | MABS builds with SPM. The build fails if any Capacitor plugin supports only CocoaPods. |
-| `"cocoapods"` | MABS builds with CocoaPods. The build fails if any Capacitor plugin supports only SPM. |
+| `"auto"` | MABS checks the Capacitor and Cordova plugins in the app and selects SPM or CocoaPods. |
+| `"spm"` | MABS builds with SPM. The build fails if any plugin supports only CocoaPods. |
+| `"cocoapods"` | MABS builds with CocoaPods. The build fails if any plugin supports only SPM. |
 
 ### `spmPreview`  {#spm-preview}
 
