@@ -58,7 +58,7 @@ Within the cluster, Gloo uses the `X-OSEnvironment` HTTP header to determine whi
 
 For example, a request for `prod.apps.example.com` must carry the following headers when it reaches Gloo:
 
-```
+```http
 X-Forwarded-Host: prod.apps.example.com
 X-OSEnvironment: 123e4567-e89b-12d3-a456-426614174000
 ```
