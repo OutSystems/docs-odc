@@ -16,7 +16,8 @@ audience:
 outsystems-tools:
   - none
 topic:
-  - code-quality-overview
+  - code-quality-basics
+  - interpret-overview-dashboard
 isautopublish: true
 ---
 # Getting started with Code quality as a technical lead

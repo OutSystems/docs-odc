@@ -16,7 +16,7 @@ outsystems-tools:
 coverage-type:
   - unblock
 topic:
-  - resolve-internal-error-odc
+  - attribute-validation
 ---
 
 # OS-INTC-60003
