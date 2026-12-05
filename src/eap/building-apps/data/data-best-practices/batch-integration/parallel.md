@@ -14,6 +14,7 @@ platform-version: odc
 figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id=10258-290
 coverage-type:
   - apply
+  - evaluate
 topic:
   - batch-chunk-orchestration
   - parallel-batch-practices
