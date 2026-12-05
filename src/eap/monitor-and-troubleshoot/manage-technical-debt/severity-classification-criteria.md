@@ -13,6 +13,7 @@ coverage-type:
   - understand
   - remember
 audience:
+  - Architect
   - Developer
   - Tech lead
 outsystems-tools:

@@ -10,6 +10,7 @@ platform-version: odc
 figma:
 audience:
   - Developer
+  - Platform administrator
 outsystems-tools:
   - mentor studio
 coverage-type:
