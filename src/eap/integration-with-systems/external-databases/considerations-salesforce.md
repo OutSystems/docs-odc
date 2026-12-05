@@ -1,13 +1,12 @@
 ---
 summary: Salesforce connections in OutSystems Developer Cloud (ODC) cover API names, case-sensitive sorting, and join performance.
 tags:
-  - Data
   - Data Model
   - Entities
   - External Databases
   - Performance
-  - Sorting
   - SQL
+  - Sorting
 guid: 74f7475b-3d68-4120-8267-b9a00785a4c8
 locale: en-us
 app_type: mobile apps, reactive web apps

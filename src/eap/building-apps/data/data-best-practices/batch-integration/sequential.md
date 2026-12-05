@@ -3,6 +3,9 @@ summary: Implement sequential batch integration in OutSystems Developer Cloud (O
 tags:
   - Batch Processing
   - Best Practices
+  - Data
+  - Monitoring
+  - Optimization
   - Performance
   - Timers
 guid: 02e9bab8-8efc-4619-ae7d-7854994cb652

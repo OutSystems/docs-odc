@@ -2,7 +2,6 @@
 summary: Oracle connection considerations in OutSystems Developer Cloud (ODC), including DiffMinutes and DiffSeconds limits and Oracle null handling.
 tags:
   - Data
-  - Entities
   - External Databases
 guid: 408232bd-cb7d-4fca-b856-490e047d7bfd
 locale: en-us

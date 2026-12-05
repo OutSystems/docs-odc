@@ -1,6 +1,7 @@
 ---
 summary: OutSystems Developer Cloud (ODC) IP filters let you restrict app access by stage using AllowList or DenyList rules in the ODC Portal.
 tags:
+  - Authorization
   - IP Filters
   - Security
 locale: en-us

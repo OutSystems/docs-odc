@@ -1,6 +1,7 @@
 ---
 summary: Batch integration in OutSystems Developer Cloud (ODC) processes large data volumes using sequential or parallel patterns with Timers and Events.
 tags:
+  - Asynchronous Processes
   - Batch Processing
   - Best Practices
   - Data
