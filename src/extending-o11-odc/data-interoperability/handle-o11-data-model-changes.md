@@ -1,7 +1,7 @@
 ---
 guid: ac0c64a5-622d-4e69-b59a-c6f2c1d900f2
 locale: en-us
-summary: Learn the best practices for handling O11 data model changes in your ODC apps
+summary: OutSystems 11 (O11) data model changes in ODC apps, refresh connections, update dependencies, and promote exposed entities safely.
 figma: https://www.figma.com/design/epaiN2jasbbKgJA0iSYfZn/Extending-with-ODC?node-id=2628-539
 coverage-type:
   - understand
