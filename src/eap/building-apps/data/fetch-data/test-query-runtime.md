@@ -13,7 +13,6 @@ figma:
 platform-version: odc
 audience:
   - Developer
-  - Front-end developer
   - Tech lead
 outsystems-tools:
   - odc studio
