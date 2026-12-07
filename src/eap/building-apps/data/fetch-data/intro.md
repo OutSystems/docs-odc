@@ -1,5 +1,5 @@
 ---
-summary: OutSystems Developer Cloud (ODC) simplifies data fetching and display from databases using Aggregates and widgets.
+summary: OutSystems Developer Cloud (ODC) data fetching uses Aggregates to query entities, join sources, filter results, and display database data.
 tags:
   - Aggregates
   - Data

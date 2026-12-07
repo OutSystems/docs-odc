@@ -1,5 +1,5 @@
 ---
-summary: ODC entities define your database model using Entity Identifiers, AutoNumber, sequential attributes, and indexes to structure and query app data.
+summary: OutSystems Developer Cloud (ODC) entity modeling explains identifiers, sequential attributes, indexes, and entity changes for reliable app data.
 tags:
   - Data Model
   - Entities

@@ -1,5 +1,5 @@
 ---
-summary: Explore how to use structures and records for efficient data handling in OutSystems Developer Cloud (ODC).
+summary: ODC structures and records help you create compound data types, map aggregate results, and reuse grouped data in REST API actions.
 locale: en-us
 guid: 0453b145-9d9c-4b7c-bf8f-f3a62af56a4f
 app_type: mobile apps, reactive web apps
