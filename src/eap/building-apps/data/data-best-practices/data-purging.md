@@ -1,8 +1,10 @@
 ---
 summary: Data purging in OutSystems Developer Cloud (ODC) using Timers, bulk deletes, control columns, and referential integrity rules.
 tags:
+  - Batch Processing
   - Best Practices
   - Data
+  - Data Integrity
   - Entities
   - Performance
   - Timers

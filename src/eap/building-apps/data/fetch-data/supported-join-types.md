@@ -2,6 +2,7 @@
 summary: "OutSystems Developer Cloud (ODC) join types: Only With, With or Without, With, and cross joins for combining entity records in aggregates."
 tags:
   - Aggregates
+  - Data
   - Entities
 locale: en-us
 guid: edee2ac8-5d4c-4423-9e26-cce4b0f45f4c
