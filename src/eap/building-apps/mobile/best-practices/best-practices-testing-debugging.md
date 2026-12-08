@@ -1,7 +1,7 @@
 ---
 guid: fca52f4d-822f-4375-9081-285d2c43b9d4
 locale: en-us
-summary: Apply these recommendations when testing and debugging mobile apps in OutSystems Developer Cloud to catch issues early and diagnose problems efficiently.
+summary: OutSystems Developer Cloud (ODC) mobile app testing covers real devices, browser fallbacks, native debugging tools, and production logging.
 figma:
 coverage-type:
   - evaluate
@@ -10,6 +10,7 @@ app_type: mobile apps
 platform-version: odc
 audience:
   - Developer
+  - Front-end developer
   - Tech lead
 topic:
   - browser-fallbacks
@@ -63,7 +64,7 @@ Implement a browser fallback for every plugin call in your ODC library client ac
 
 Browser fallbacks let you test the non-native portions of your app, such as logic flows, data actions, screen navigation, and error handling, without a physical device for every iteration. This shortens the feedback loop for logic-level issues and reduces time spent on test setup.
 
-## Test under real-world network conditions { #network-conditions }
+## Test under real-world network conditions {#network-conditions}
 
 Mobile apps operate across a wide range of network conditions, from fast Wi-Fi to 3G, intermittent connectivity, and full offline. Many bugs only surface under poor or absent connectivity, and these are often the issues that matter most to field users.
 
@@ -80,7 +81,7 @@ For finer-grained simulation, such as packet loss or request inspection, refer t
 
 Catching network-related issues before release prevents failures in the field. Mobile users routinely experience poor connectivity, and an app that degrades gracefully in those conditions builds user trust and improves retention.
 
-## Use browser DevTools to debug the web layer on real devices { #remote-devtools }
+## Use browser DevTools to debug the web layer on real devices {#remote-devtools}
 
 The [ODC Studio debugger](../../../debugging-apps/intro.md) is the first tool to reach for when diagnosing logic errors, but it only works in the Development stage and only exposes the OutSystems logic layer. Remote browser DevTools give you direct access to the full web layer, letting you inspect raw network requests and response payloads and view JavaScript errors in the console. They are also useful when a bug only reproduces on a specific device or OS version: you install a Debug (Android) or Development (iOS) build on that device, connect it via USB, and inspect it from your desktop browser without needing ODC Studio. For production issues where you cannot install a debug build, refer to the [client-side logging recommendation](#client-side-logging) instead.
 
@@ -115,7 +116,7 @@ Safari Web Inspector provides equivalent capabilities to Chrome DevTools for the
 
 Remote browser DevTools give you visibility into the web layer that the ODC Studio debugger does not expose, including storage data, all running on real hardware. Connecting the specific device with the problem to your desktop means you inspect exactly what that environment produces, without modifying the app or adding diagnostic code.
 
-## Use Xcode and Android Studio for native-layer debugging { #native-tools }
+## Use Xcode and Android Studio for native-layer debugging {#native-tools}
 
 Chrome DevTools and Safari Web Inspector cover the web layer of your app, including JavaScript logic, screen rendering, and network requests. They do not surface native-layer issues such as plugin errors, native exceptions, failed build configurations, or hardware access errors. For these, native IDE tooling provides the visibility you need.
 
@@ -124,7 +125,7 @@ Chrome DevTools and Safari Web Inspector cover the web layer of your app, includ
 Use the native IDE for your platform when the issue involves a plugin crash, a native exception or crash report, a build configuration problem in `AndroidManifest.xml`, `Info.plist`, or a build action, or a hardware issue that does not surface in the web layer.
 
 * **Android:** Generate a **Debug** build and install it on the device. Open Android Studio, connect your device via USB, and use **Logcat** to view native logs and crash reports filtered by your app's package name.
-* **iOS:** Generate a **Development** build and install it on the device. Open Xcode, go to **Window** > **Devices and Simulators**, and select your device. Use **Open Recent Logs** to inspect crash reports and **Open Console** for live log streaming. If you do not have signing credentials set up, use the **Simulator** build type instead to run the app in Xcode Simulator and inspect logs there, keeping in mind its [architectural limitations](../mobile-build-types.md#iOS-simulator).
+* **iOS:** Generate a **Development** build and install it on the device. Open Xcode, go to **Window** > **Devices and Simulators**, and select your device. Use **Open Recent Logs** to inspect crash reports, and **Open Console** to stream live logs. If you do not have signing credentials set up, use the **Simulator** build type instead to run the app in Xcode Simulator and inspect logs there, keeping in mind its [architectural limitations](../mobile-build-types.md#iOS-simulator).
 
 Before using the native IDE, ensure you generate the package with the correct build type. Debug and Development builds enable additional native logging that is reduced or absent in release builds. For detailed steps, refer to [Create mobile app package](../creating-mobile-package.md).
 
@@ -144,6 +145,8 @@ Call `LogMessage` at meaningful diagnostic points and avoid logging sensitive pe
 
 For native crash reporting, integrate the supported Firebase Crashlytics Plugin from the [Firebase plugins](../../../integration-with-systems/mobile-plugins/firebase-plugin/intro.md) to capture crash reports from the native layer and diagnose crashes that do not surface in ODC logs.
 
+In apps built with MABS 13 or later, an unexpected shutdown record appears in the ODC Portal logs after the app ends while in use. The record tells you that the app stopped, but not why. For the crash details, use Google Play Console, Xcode Organizer, App Store Connect, or the Firebase Crashlytics plugin. For more information, refer to [Find and troubleshoot crashes in your mobile app](../troubleshoot-mobile-app-crashes.md).
+
 ### Benefits
 
 Client-side logging gives you visibility into production issues that cannot be reproduced in a development environment. By capturing the exact sequence of events on the affected device, you reduce the time needed to diagnose and resolve production issues and validate the fix before deploying it broadly.
@@ -155,6 +158,7 @@ Refer to the following resources for further guidance on debugging and monitorin
 * [Debugging apps](../../../debugging-apps/intro.md)
 * [Inspect network traffic](../../../debugging-apps/inspect-network-traffic.md)
 * [Monitoring and troubleshooting apps](../../../monitor-and-troubleshoot/monitor-apps.md)
+* [Find and troubleshoot crashes in your mobile app](../troubleshoot-mobile-app-crashes.md)
 
 * [Best practices for native integrations and plugins](best-practices-native-plugins.md)
 * [Use mobile plugins](../../../integration-with-systems/mobile-plugins/intro.md)
