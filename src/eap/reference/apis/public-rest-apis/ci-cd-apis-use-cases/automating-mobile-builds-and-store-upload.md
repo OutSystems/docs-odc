@@ -1,24 +1,27 @@
 ---
 guid: 4dae4042-c9fe-4c2f-af4f-9939ca189df8
 locale: en-us
-summary: "OutSystems Developer Cloud (ODC) native mobile builds API: start iOS and Android package builds, monitor progress, and upload to app stores via CI/CD."
+summary: "OutSystems Developer Cloud (ODC) native mobile builds API starts iOS and Android builds, tracks progress, and uploads packages through CI/CD."
 figma:
 coverage-type:
   - apply
 topic:
-  - app-distribution
+  - native-mobile-build-api
+  - upload-to-stores-api
 app_type: mobile apps
 platform-version: odc
 audience:
+  - Architect
   - Developer
+  - Platform administrator
   - Tech lead
 tags:
   - Android
+  - Asynchronous Processes
   - CI/CD
   - iOS
   - Mobile app
   - Monitoring
-  - Native App
   - REST
 outsystems-tools:
   - odc portal
@@ -34,13 +37,15 @@ This article explains how to use OutSystems APIs to automate these steps in a CI
 
 * Monitor the builds until they finish, then download the mobile app packages and build logs.
 
-* Upload the mobile app packages to App Store Connect and Google Play by using your upload tool.
+* Configure the App Store Connect and Google Play credentials for your app.
+
+* Upload the mobile app packages to App Store Connect and Google Play, and monitor each upload until it finishes.
 
 A **mobile app package** is the iOS IPA or Android AAB/APK file that you upload to an app store. The API refers to the operation that generates it as a **native build**.
 
 <div class="info" markdown="1">
 
-This article automates the mobile app package creation process through CI/CD workflows. For an overview of how to manually create a package from the ODC Portal with its platform-specific configuration requirements, refer to [Create a mobile app package](../../../../building-apps/mobile/creating-mobile-package.md).
+This article automates the mobile app package creation and store upload processes through CI/CD workflows. For an overview of how to manually create a package from the ODC Portal with its platform-specific configuration requirements, refer to [Create a mobile app package](../../../../building-apps/mobile/creating-mobile-package.md). To upload a package from the ODC Portal, refer to [Upload a mobile package to a store](../../../../building-apps/mobile/app-store-submission/submit-mobile-package-to-store.md).
 
 </div>
 
@@ -60,11 +65,13 @@ Before you start, ensure that you have:
 
     * [Configuration management > View configurations](../../native-mobile-builds-api-v1.md#get-/environments/-environmentKey-/applications/-applicationKey-/configurations/ios) to call the `GET` configuration endpoints.
 
-    * [Configuration management > Edit configurations](../../native-mobile-builds-api-v1.md#patch-/environments/-environmentKey-/applications/-applicationKey-/configurations/ios) to call the `PATCH` configuration endpoints.
+    * [Configuration management > Edit asset configurations](../../native-mobile-builds-api-v1.md#patch-/environments/-environmentKey-/applications/-applicationKey-/configurations/ios) to call the `PATCH` configuration endpoints, including the store credentials endpoints.
 
-    * [Release management > Deploy apps](../../native-mobile-builds-api-v1.md#post-/build-operations) to call the `POST /build-operations` endpoint.
+    * [Release management > Deploy assets](../../native-mobile-builds-api-v1.md#post-/build-operations) to call the `POST /build-operations` endpoint.
 
-    * [Stage > View stage](../../native-mobile-builds-api-v1.md#get-/build-operations/-operationKey-) to list and monitor build operations.
+    * [Release management > Upload to stores](../../native-mobile-builds-api-v1.md#post-/store-operations) to call the `POST /store-operations` endpoint.
+
+    * [Stage > View stage](../../native-mobile-builds-api-v1.md#get-/build-operations/-operationKey-) to list and monitor build operations and store operations.
 
     Include the access token in the `Authorization` header as `Bearer ACCESS_TOKEN`.
 
@@ -74,7 +81,15 @@ Before you start, ensure that you have:
 
     For more information about retrieving the build key and revision, refer to [Selecting the revision and build of your asset](select-revision-build.md).
 
-* App Store Connect and Google Play credentials, and an upload tool for publishing packages from your CI/CD pipeline (for example, Fastlane).
+* A finished build operation that produced a signed mobile app package. For the build type that each store requires, refer to the prerequisites in [Upload a mobile package to iOS App Store Connect](../../../../building-apps/mobile/app-store-submission/submit-package-to-app-store-connect.md#prerequisites) and [Upload a mobile package to Google Play](../../../../building-apps/mobile/app-store-submission/submit-package-to-google-play.md#prerequisites).
+
+* The credentials for each store you upload to:
+
+    * For App Store Connect, an API key (`.p8` file), its key ID, and its issuer ID.
+
+    * For Google Play, the JSON key of a Google Cloud service account that has access to the Google Play Developer API.
+
+    For the account setup that Apple and Google require before you upload, refer to the [prerequisites for uploading a mobile package to a store](../../../../building-apps/mobile/app-store-submission/submit-mobile-package-to-store.md#prerequisites).
 
 ## Configure mobile app package settings
 
@@ -237,19 +252,133 @@ The build operation endpoints have a rate limit of 100 requests per minute. Use 
 
 If the operation finishes with an error, retrieve the build logs and progress messages. Fix the underlying issue (often a missing or invalid configuration) and start a new build.
 
-## Upload the mobile app packages to the app stores
+## Configure store credentials {#store-credentials}
 
-After you download the iOS and Android mobile app packages from `appBinaryDownloadUrl`, upload them to the app stores by using your App Store Connect and Google Play credentials and upload tool.
+To upload mobile app packages for an app, configure the credentials of each store once. ODC reuses them for every upload of that app.
 
-Some iOS builds also include `appDeploymentFileDownloadUrl`, which you use to install the app package on a device.
+To set the App Store Connect credentials, use:
+
+`PATCH /api/native-mobile-builds/v1/environments/{environmentKey}/applications/{applicationKey}/configurations/app-store`
+
+Example request body:
+
+```json
+{
+  "ascPrivateKey": {
+    "value": "ASC_PRIVATE_KEY_BASE64",
+    "metadata": [{ "key": "name", "value": "ASC_PRIVATE_KEY_FILE_NAME" }]
+  },
+  "ascKeyId": { "value": "ASC_KEY_ID" },
+  "ascIssuerId": { "value": "ASC_ISSUER_ID" }
+}
+```
+
+Replace the following:
+
+* `ASC_PRIVATE_KEY_BASE64`: The Base64-encoded content of the App Store Connect API private key file (`.p8`).
+
+* `ASC_PRIVATE_KEY_FILE_NAME`: The name of the private key file, such as `AuthKey_ABC123.p8`.
+
+* `ASC_KEY_ID`: The key ID that Apple generated for the API key.
+
+* `ASC_ISSUER_ID`: The issuer ID of your App Store Connect account.
+
+To set the Google Play credentials, use:
+
+`PATCH /api/native-mobile-builds/v1/environments/{environmentKey}/applications/{applicationKey}/configurations/play-store`
+
+Example request body:
+
+```json
+{
+  "playServiceAccountJson": {
+    "value": "SERVICE_ACCOUNT_JSON_BASE64",
+    "metadata": [{ "key": "name", "value": "SERVICE_ACCOUNT_FILE_NAME" }]
+  }
+}
+```
+
+Replace the following:
+
+* `SERVICE_ACCOUNT_JSON_BASE64`: The Base64-encoded content of the JSON key file of the Google Cloud service account that has access to the Google Play Developer API.
+
+* `SERVICE_ACCOUNT_FILE_NAME`: The name of the JSON key file, such as `service-account.json`.
+
+When you upload a file, the field must include a `metadata` entry with the key `name` and the file name as the value. Without it, the request fails with status code `400`. The `ascKeyId` and `ascIssuerId` fields don't need `metadata`, and neither does removing a credential.
+
+Fields that you omit stay unchanged. To remove a credential, set its field to `null`.
+
+To check which credentials are configured, call `GET` on the same endpoints. The responses never include secret values.
 
 <div class="info" markdown="1">
 
-The Native Mobile Build API doesn’t provide endpoints to upload mobile app packages to App Store Connect or Google Play.
+Store credentials are secrets. Store them in a secure secret store in your CI/CD system.
 
 </div>
 
-Add an approval gate in your CI/CD pipeline before you upload a build to a production store track.
+## Upload the mobile app packages to the app stores
+
+After a build operation finishes, start a store operation to upload its mobile app package to App Store Connect or Google Play. Store operations run asynchronously.
+
+To start a store operation, use:
+
+`POST /api/native-mobile-builds/v1/store-operations`
+
+The request body identifies the build to upload and the stage context. Use the `key` that the build operation returned as the `buildOperationKey`.
+
+Example request body:
+
+```json
+{
+  "buildOperationKey": "c222c222-2cc2-2cc2-222c-c2222c2c2c22",
+  "environmentKey": "1ee11e11-1111-1111-e1ee-1e111e11eee1",
+  "applicationKey": "a111a111-1aa1-1aa1-111a-a1111a1a1a11"
+}
+```
+
+The request doesn't include a platform. The response reports the `platform` of the build.
+
+When the request succeeds, the response has the status code `202` and includes `storeOperationKey`. Use that value as the `{storeOperationKey}` in the monitor endpoints.
+
+The request fails with status code `409` in any of these cases:
+
+* The build has no signed mobile app package yet, or ODC already deleted the package.
+
+* No store configuration exists for the platform of the build.
+
+* An upload of the same build is already in progress.
+
+The request fails with status code `403` if the API client doesn't have the **Upload to stores** permission.
+
+<div class="warning" markdown="1">
+
+Upload only mobile app packages built in your production environment to the app stores.
+
+</div>
+
+## Monitor the store upload {#monitor-upload}
+
+To track an upload, use the `storeOperationKey` that the request returned:
+
+`GET /api/native-mobile-builds/v1/store-operations/{storeOperationKey}`
+
+The `status` field is one of `Pending`, `Validating`, `Uploading`, `Uploaded`, or `Failed`. Poll the endpoint until the status is `Uploaded` or `Failed`. The response also includes the following fields:
+
+* `startedDateTime`, `finishedDateTime`, and `estimatedFinishDateTime`.
+
+* `appIdentifier`, `mobileVersionNumber`, and `mobileVersionCode` of the uploaded build.
+
+* `storeUploadLogUrl`, a time-limited URL to download the full upload log. The value is `null` until the upload job writes its log.
+
+To retrieve the progress messages of an upload, oldest first, use:
+
+`GET /api/native-mobile-builds/v1/store-operations/{storeOperationKey}/log-messages?limit={limit}&offset={offset}`
+
+To list store operations, newest first, use `GET /api/native-mobile-builds/v1/store-operations`. You can filter the list by `applicationKey`, `environmentKey`, `buildOperationKey`, `platform`, and `status`.
+
+If the status is `Failed`, download the log from `storeUploadLogUrl`, fix the issue, and start a new store operation for the same build. Each attempt keeps its own progress messages.
+
+When the status is `Uploaded`, App Store Connect makes the build available in TestFlight, and Google Play makes it available in the **Internal testing** track. Store listing details, review submission, and release stay in the store console.
 
 ## Related resources
 
@@ -265,7 +394,9 @@ Use these resources to learn more about authentication, CI/CD prerequisites, and
 
 * [Deploying your asset to the target stage](deploy-asset.md)
 
-### Official app store upload documentation
+* [Native mobile build API](../../native-mobile-builds-api-v1.md)
+
+### Upload tools from the app stores
 
 * [Upload builds to App Store Connect](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)
 
@@ -278,3 +409,5 @@ Use these resources to learn more about authentication, CI/CD prerequisites, and
 ### Mobile app packages
 
 * [Create a mobile app package](../../../../building-apps/mobile/creating-mobile-package.md) - Learn about package creation requirements, signing assets, and build types
+
+* [Upload a mobile package to a store](../../../../building-apps/mobile/app-store-submission/submit-mobile-package-to-store.md) - Learn about the store prerequisites and how to upload from the ODC Portal
