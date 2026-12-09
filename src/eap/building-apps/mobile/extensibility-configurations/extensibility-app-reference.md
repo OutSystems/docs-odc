@@ -432,6 +432,8 @@ For more information, refer to [Customize system bars with edge-to-edge display]
 
 Sets the color of the icons and text in the system bars of Capacitor apps. Each value is named after the app background behind the system bars, not after the icon color. On Android, the style applies to the status bar and the navigation bar. On iOS, the style applies to the status bar.
 
+If you don't set `style`, Capacitor apps built with MABS 13 or later use `light` when [`backgroundColor`](#backgroundcolor) is a light color, and `dark` when it's a dark color. `backgroundColor` defaults to the app's primary color. For more information, refer to [Default system bar icon color in Capacitor apps](customize-system-bars-edge-to-edge.md#capacitor-default-style).
+
 `style` has no effect in Cordova apps built with MABS 12 or later. To set the icon color in those apps, use the `EdgeToEdgeGlyphTheme` preference. For more information, refer to the [Cordova configuration reference](customize-system-bars-edge-to-edge.md#cordova-reference).
 
 `style`
