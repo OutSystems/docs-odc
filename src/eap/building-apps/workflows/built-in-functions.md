@@ -1,5 +1,5 @@
 ---
-summary: Lear more about the built-in fucntions availbale for workflows in ODC
+summary: The ODC workflow function reference lists supported function groups, unavailable functions, and partial data conversion support.
 tags:
   - Logic
   - Workflows
@@ -17,11 +17,12 @@ coverage-type:
   - remember
 topic:
   - workflow-built-in-functions
+isautopublish: true
 ---
 
 # Using built-in functions in workflows
 
-Just as [built-in functions](https://success.outsystems.com/documentation/11/reference/outsystems_language/logic/built_in_functions/) are used in app development, they are also available when creating workflows. During workflow implementation, expressions can be applied in various scenarios, including decision conditions, inputs for service actions, and parameters or messages for human activities
+As in app development, you can use [built-in functions](../../reference/built-in-functions/intro.md) when creating workflows. During workflow implementation, you can apply expressions in various scenarios, including decision conditions, inputs for service actions, and parameters or messages for human activities.
 
 The following table details the built-in functions available in ODC Studio for workflows.
 
