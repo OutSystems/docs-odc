@@ -277,7 +277,7 @@ The following table lists the Data platform IPs for each customer region. All co
 
 ## Platform unification between O11 and ODC {#platform-unification}
 
-For Platform unification between O11 and ODC, the O11 LifeTime of self-managed infrastructures must allow inbound connections from ODC.
+For Platform unification between O11 and ODC, the O11 LifeTime of self-managed infrastructures must allow inbound connections from ODC. For more information about connecting O11 and ODC, refer to [Data interoperability](../../extending-o11-odc/data-interoperability/data-interop.md).
 
 <div class="info" markdown="1">
 
