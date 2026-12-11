@@ -1,5 +1,5 @@
 ---
-summary: OutSystems Developer Cloud (ODC) offers comprehensive tools for monitoring and troubleshooting applications through logs and traces within its portal.
+summary: ODC app monitoring uses logs, traces, and Analytics in OutSystems Developer Cloud (ODC) to identify errors and performance issues.
 tags:
   - Debugging
   - Logging
@@ -13,11 +13,13 @@ platform-version: odc
 figma: https://www.figma.com/design/IStE4rx9SlrBLEK5OXk4nm/Monitor-and-troubleshoot-apps?node-id=2449-32709&t=EnvgiDeMCyCzCWPm-1
 audience:
   - Developer
+  - Platform administrator
 outsystems-tools:
   - odc portal
 coverage-type:
   - understand
   - apply
+  - unblock
 topic:
   - monitor-app-issues
   - odc-observability-data-retention
@@ -51,6 +53,8 @@ Apps have associated logs. ODC automatically generates some logs, for example wh
 For recommendations on using LogMessage to diagnose production issues in mobile apps, refer to [Best practices for testing and debugging mobile apps](../building-apps/mobile/best-practices/best-practices-testing-debugging.md#client-side-logging).
 
 Each log has a level of severity: **Error**, **Warning**, and **Information**.
+
+Mobile apps built with MABS 13 or later log an [unexpected shutdown record](../building-apps/mobile/troubleshoot-mobile-app-crashes.md#unexpected-shutdown-records) with **Error** severity after the app ends while in use.
 
 ![Logs screen showing error logs from the development stage with filter options.](images/logs-screen-pl.png "Logs Screen")
 

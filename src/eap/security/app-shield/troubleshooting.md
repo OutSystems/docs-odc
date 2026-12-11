@@ -38,6 +38,8 @@ Applies only to Mobile Apps.
 
 When AppShield detects a security threat to the app, it either blocks it or, in some scenarios, immediately **crashes the app** to close all windows at malicious attempts.
 
+In apps built with MABS 13 or later, when AppShield closes the app while it's in use, the app logs an unexpected shutdown record in the ODC Portal logs. The record doesn't include the reason code. On Android, the reason code stays in the device log and in the crash report in Google Play Console. For more information, refer to [Unexpected shutdown records in ODC Portal logs](../../building-apps/mobile/troubleshoot-mobile-app-crashes.md#unexpected-shutdown-records).
+
 ### Android
 
 When a crash occurs on **Android**, the device log should contain an entry that can help identify the reason of the crash.

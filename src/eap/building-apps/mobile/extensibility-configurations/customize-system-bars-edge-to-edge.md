@@ -45,7 +45,7 @@ Capacitor and Cordova apps handle the system bars differently. The following tab
 | --- | --- | --- |
 | Edge-to-edge display on Android | On, with no opt-out. Requires Android System WebView 140 or later. With an earlier version, the content stays between the system bars. | On by default. You can opt out with the `AndroidEdgeToEdge` preference. |
 | System bar background on Android | Transparent | Transparent in edge-to-edge display. A solid color when you opt out. |
-| System bar icon color | Set with `systemBars.style` | Set with the `EdgeToEdgeGlyphTheme` preference, or follows the status bar color |
+| System bar icon color | Set with `systemBars.style`, or follows the app's background color | Set with the `EdgeToEdgeGlyphTheme` preference, or follows the status bar color |
 | `--safe-area-inset-*` CSS variables on Android | Size of the system bars and display cutouts. `0` with Android System WebView earlier than 140. | Size of the system bars and display cutouts in edge-to-edge display. `0` when you opt out. |
 | `--safe-area-inset-*` CSS variables on iOS | Not set | Not set |
 
@@ -61,6 +61,7 @@ Capacitor apps built with MABS 13 have the following changes:
 
 * On Android, apps always use edge-to-edge display. No setting opts out of edge-to-edge display.
 * The system bars have no background color on Android and iOS. The `systemBars.statusBarBackgroundColor` app configuration and the `StatusBarBackgroundColor` preference have no effect.
+* If you don't set `systemBars.style`, the system bar icon color follows the brightness of your app's background color. In MABS 12, the icons are light in that case. For more information, refer to [Default system bar icon color in Capacitor apps](#capacitor-default-style).
 
 The `StatusBarStyle`, `StatusBarDefaultScrollToTop`, and `StatusBarOverlaysWebView` preferences have no effect in Capacitor apps. To set the icon color of the system bars, use `systemBars.style`.
 
@@ -90,13 +91,30 @@ The following table describes the values of `systemBars.style`:
 
 | Value | Icon color |
 | --- | --- |
-| `dark` | Light icons, for dark app content behind the system bars. Apps use this value when `systemBars.style` isn't set. |
+| `dark` | Light icons, for dark app content behind the system bars. |
 | `light` | Dark icons, for light app content behind the system bars. |
 | `default` | Follows the device appearance. Dark icons in light mode, and light icons in dark mode. |
 
 You can set a global style in `appConfigurations.systemBars` and override it for one platform in `appConfigurations.android.systemBars` or `appConfigurations.ios.systemBars`.
 
 While the launch screen or the loading screen is visible, the icon color follows the brightness of the screen's background color. After the loading screen closes, the app applies `systemBars.style`.
+
+### Default system bar icon color in Capacitor apps {#capacitor-default-style}
+
+If you don't set `systemBars.style`, MABS 13 and later pick the style at build time from the brightness of your app's background color. The background color is your app's primary color, unless you set `backgroundColor` in `appConfigurations`. MABS picks the style as follows:
+
+* If the background color is light, the app uses `light`, which shows dark icons.
+* If the background color is dark, the app uses `dark`, which shows light icons.
+
+The default style doesn't account for any content inside the WebView. When the content behind the system bars, such as a header, contrasts with the background color, the icons are hard to read. The following apps keep the primary color as the background color and show the problem:
+
+* An app with a dark primary color and a white header shows light icons over the white header.
+* An app with a light primary color and a dark header, for example in a dark theme, shows dark icons over the dark header.
+
+To make the icons readable, use one of the following options:
+
+* To set one style for the whole app, set `systemBars.style` in the extensibility configuration.
+* To set a style for specific screens, call `SystemBars.setStyle` at runtime. For more information, refer to [Capacitor JavaScript API](#capacitor-javascript-api).
 
 ### Capacitor configuration examples
 
@@ -130,6 +148,20 @@ To show dark icons on iOS, and icons that follow the device appearance on Androi
     }
 }
 ```
+
+### Capacitor JavaScript API {#capacitor-javascript-api}
+
+To change the system bar icon color while your app runs, use the `SystemBars.setStyle` function of the Capacitor SystemBars API in `@capacitor/core`. For example, use it on a screen whose header color differs from the rest of the app. In a JavaScript element, call the function through `window.Capacitor.Plugins.SystemBars`:
+
+```javascript
+if (window.Capacitor && window.Capacitor.Plugins.SystemBars) {
+    window.Capacitor.Plugins.SystemBars.setStyle({ style: "LIGHT" });
+}
+```
+
+The `if` statement skips the call when Capacitor isn't available, for example when the app runs in a browser.
+
+The `style` option takes `DARK`, `LIGHT`, or `DEFAULT`. The values are uppercase and have the same meaning as the values of `systemBars.style`.
 
 ## Cordova apps
 
@@ -325,9 +357,11 @@ Part of your app's content appears behind the status bar or the navigation bar. 
 
 ### System bar icons hard to read
 
-The system bar icons have the same brightness as the app content behind them. To solve this problem, set the icon color to contrast with your content:
+The system bar icons have the same brightness as the app content behind them. If you don't set the icon color, the app picks it from a color in your configuration, not from the header behind the icons. For more information about the color that Capacitor apps use, refer to [Default system bar icon color in Capacitor apps](#capacitor-default-style).
 
-* In Capacitor apps, set `systemBars.style`. Use `light` for dark icons, or `dark` for light icons.
+To solve this problem, set the icon color to contrast with your content:
+
+* In Capacitor apps, set `systemBars.style`. Use `light` for dark icons, or `dark` for light icons. To set the icon color for specific screens, call `SystemBars.setStyle`.
 * In Cordova apps, set the `EdgeToEdgeGlyphTheme` preference to `dark` or `light`.
 
 ### Status bar color doesn't change
@@ -354,3 +388,4 @@ For more information about mobile app configurations and CSS, refer to the follo
 * [Extensibility configurations reference](extensibility-app-reference.md)
 * [Best practices for app lifecycle, navigation, and deep linking](../best-practices/best-practices-app-lifecycle-navigation.md)
 * [MDN: CSS env() function](https://developer.mozilla.org/en-US/docs/Web/CSS/env)
+* [Capacitor: System Bars API](https://capacitorjs.com/docs/apis/system-bars)

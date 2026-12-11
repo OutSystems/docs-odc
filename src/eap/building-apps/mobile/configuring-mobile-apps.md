@@ -100,6 +100,8 @@ Each option is named after the app background behind the system bars, not after 
 * **Light** - Dark icons and text. Use this option when your app has a light header or background.
 * **Dark** - Light icons and text. Use this option when your app has a dark header or background.
 
+If you don't select an option, apps built with MABS 13 or later pick the icon color from the brightness of your app's background color. For more information, refer to [Default system bar icon color in Capacitor apps](extensibility-configurations/customize-system-bars-edge-to-edge.md#capacitor-default-style).
+
 This setting maps to `appConfigurations.android.systemBars.style` in the [app extensibility JSON](extensibility-configurations/extensibility-app-reference.md#systembars), where **System** corresponds to `"default"`, **Light** to `"light"`, and **Dark** to `"dark"`.
 
 The setting has no effect in these cases:

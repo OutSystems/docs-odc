@@ -1,7 +1,7 @@
 ---
 guid: 0fb1e2f0-a05d-46c8-b70f-930add9672b8
 locale: en-us
-summary: Sentry for ODC provides advanced security, compliance, and monitoring capabilities on top of ODC's built-in platform security.
+summary: Sentry for ODC adds IP filtering, audit trail streaming, intrusion detection, and malware scanning to ODC security.
 figma:
 coverage-type:
   - understand
@@ -17,6 +17,7 @@ audience:
 tags:
   - IP Filters
   - Logging
+  - Monitoring
   - Security
 outsystems-tools:
   - odc portal
@@ -45,3 +46,5 @@ Sentry for ODC includes the following capabilities:
 ## Check your subscription
 
 To confirm that Sentry for ODC is active for your organization, check the [Subscription page](../manage-platform-app-lifecycle/subscription-console.md) in ODC Portal. If Sentry for ODC isn't listed, contact your OutSystems account manager.
+
+Sentry for ODC is purchased together with 24x7 Extended Support. For details about support levels, refer to [Support terms and service level agreements](https://www.outsystems.com/legal/success/support-terms-and-service-level-agreements-sla-of-the-outsystems11-and-odc-software).

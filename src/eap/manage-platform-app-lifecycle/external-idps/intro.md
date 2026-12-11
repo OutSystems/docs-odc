@@ -138,7 +138,7 @@ If your IdP can't be exposed to the public internet, allowlist the ODC Identity 
 
 * Only the `client_secret_post` authentication method is supported for providers used in cloud stages. In self-hosted tenants, providers configured **For self-hosted** must be public clients, and you don't configure a client secret for them.
 
-* Only the Authorization Code flow with PKCE is supported. Implicit and hybrid flows are not supported.
+* ODC supports only the Authorization Code flow. It doesn't support implicit and hybrid flows.
 
 * Client secrets are cached after the first successful authentication. Changes to the client secret in your IdP might take up to one hour to take effect.
 

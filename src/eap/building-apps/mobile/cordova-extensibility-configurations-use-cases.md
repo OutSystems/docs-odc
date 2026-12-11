@@ -133,9 +133,18 @@ window.handleOpenURL = function (url) {
 }
 ```
 
+The app calls the function once for each deeplink. To also navigate to the deeplink URL, navigate from the function, before any code that blocks:
+
+```javascript
+window.handleOpenURL = function (url) {
+    // Your custom logic here
+    OutSystemsApp.public.Navigation.navigateTo(url, 1, false);
+}
+```
+
 The app handles only deeplinks that use the app's URL scheme and have the app name as the host. A deeplink without a path, such as `myscheme://MyApp`, opens the app's home screen.
 
-In these apps, the `deeplinksHandler` app configuration, the `DeepLinksHandlerType` preference, and the `DisableOSDeepLinks` preference have no effect.
+In these apps, the `deeplinksHandler` app configuration and the `DeepLinksHandlerType` preference have no effect.
 
 #### Deeplink behavior in apps built with MABS 12 or earlier {#deeplinks-mabs-12}
 
@@ -191,11 +200,10 @@ When you build a Cordova app with MABS 13 or later, the app ignores the deeplink
 
 * **`event`**: The app no longer sends deeplinks to the `OSDeepLinksHandlerChannel` subscribers, and no error appears. The app navigates to the deeplink URL instead. Move the logic of your subscriber to the `window.handleOpenURL` function.
 * **`function`**: No change is needed. The app keeps calling the `window.handleOpenURL` function.
-* **`default` with a `window.handleOpenURL` function defined**: The app calls the function and no longer navigates to the deeplink URL. To keep the default navigation, remove the function.
+* **`default` with a `window.handleOpenURL` function defined**: The app calls the function and no longer navigates to the deeplink URL. To keep the default navigation, remove the function, or navigate from it as shown in [Deeplink behavior in apps built with MABS 13 or later](#deeplinks-mabs-13).
 * **`legacy`**: The app no longer reloads with the deeplink URL. It navigates to the deeplink URL, or calls the `window.handleOpenURL` function if it's defined.
-* **`DisableOSDeepLinks` set to `true`**: The app navigates to the deeplink URL. To keep handling deeplinks in your own code, define the `window.handleOpenURL` function.
 
-The app handles only deeplinks that use the app's URL scheme. In MABS 12 or earlier, deeplinks with another scheme and the app name as the host were also handled. Deeplinks without a path, such as `myscheme://MyApp`, open the app's home screen.
+The app handles only deeplinks that use the app's URL scheme. Deeplinks without a path, such as `myscheme://MyApp`, open the app's home screen.
 
 To make this change available for the users, [publish and generate a new mobile application](creating-mobile-package.md) and distribute it.
 

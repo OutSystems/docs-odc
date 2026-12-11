@@ -11,8 +11,10 @@ figma: https://www.figma.com/design/B7ap11pZif6ZobXV6HC1xJ/Deploy-your-apps?node
 coverage-type:
   - understand
   - apply
+  - unblock
 topic:
   - rollback-app-version-odc
+  - rollback-revision-constraints
 audience:
   - Developer
   - Platform administrator
@@ -26,7 +28,7 @@ When apps have dependencies, managing revisions and versions is critical to ensu
 
 Versioning allows you to manage backward compatibility, control changes, and roll an app back in case of deployment issues. This ensures smoother and more predictable updates.
 
-![Diagram of rolling back an app in ODC Portal example](images/rollback-asset-odcs.png "ODC Portal App Rollback Diagram")
+![Diagram of rolling back an app in ODC Portal example](images/rollback-asset-diag.png "ODC Portal App Rollback Diagram")
 
 For example, consider App A, which depends on App B. You publish a new revision of App B, which causes deployment inconsistencies with App A. To fix this, you must roll App B back to a previous revision.
 
@@ -35,6 +37,20 @@ For example, consider App A, which depends on App B. You publish a new revision 
 In a multi-portfolio organization, refer to [Asset deployment with multiple portfolios](../manage-platform-app-lifecycle/portfolios/portfolios-deploy-assets.md).
 
 </div>
+
+## Revision availability for rollback
+
+When you roll back an app, you can only select revisions that were deployed to the previous stage. If a revision was never deployed to that stage, you can't select it for rollback.
+
+### Example
+
+You have a pipeline with Development → QA → Production. Version 1.0.0 was deployed directly to Production before QA was added to the pipeline. When you try to roll back Production to version 1.0.0, you can't roll back to it because it was never deployed to QA.
+
+### Roll back a revision that skipped stages
+
+To roll back to a revision that wasn't deployed to the previous stage, deploy it to that stage first, then roll back using the standard procedure.
+
+## Roll back an app
 
 To roll an app back, follow these steps:
 
