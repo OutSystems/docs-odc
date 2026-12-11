@@ -1,8 +1,8 @@
 ---
 summary: OutSystems Developer Cloud (ODC) limitations for Mentor Web, Mentor Studio, and OutSystems MCP, covering sessions, blueprint phases, editor restrictions, and work from an MCP host.
 tags:
-  - AI
   - Agentic
+  - AI
   - Mentor
   - Mentor Studio
   - Mentor Web
@@ -19,6 +19,7 @@ outsystems-tools:
 coverage-type:
   - remember
   - understand
+  - unblock
 audience:
   - Developer
   - Front-end developer
@@ -76,7 +77,6 @@ Mentor Studio modifies app elements but doesn't perform stage-level operations, 
 Mentor Studio has partial awareness of the ODC Studio state. For what Mentor reads from your selection and the open view, refer to [Use the current selection as context](mentor-studio/how-it-works.md#current-selection).
 
 * **Conversation length.** Long iterations may reach the maximum conversation length. Start a new conversation if responses become inconsistent.
-* **No chat persistence.** Closing the app clears the conversation history.
 
 ### Reliability {#reliability}
 
