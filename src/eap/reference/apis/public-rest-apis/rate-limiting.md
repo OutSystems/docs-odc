@@ -47,7 +47,7 @@ The rate limits per organization are as follows:
 | [Environment configurations](../env-config-v1.md) | 10 | None |
 | [External library generation](https://www.outsystems.com/tk/redirect?g=47875596-0618-4d20-824a-fbbaea2d353b) | 100 | `POST` methods: **10** (per endpoint) |
 | [Code quality](https://www.outsystems.com/tk/redirect?g=56511d24-4834-4a34-aed7-226f63891109) | 100 | `POST /code-analyses`: **10** |
-| [Native mobile build](../native-mobile-builds-api-v1.md) | 100 | `POST` methods: **5** (per endpoint)<br/>`PATCH` methods: **10** (per endpoint) |
+| [Native mobile build](../native-mobile-builds-api-v1.md) | 1000 | `POST` methods: **10** (shared across endpoints)<br/>`GET` methods: **200** (shared across endpoints)<br/>`PATCH` methods: **10** (shared across endpoints) |
 | [Subscription](../subscription-v1.md) | 100 | None |
 
 ## Exceeding the rate limit
