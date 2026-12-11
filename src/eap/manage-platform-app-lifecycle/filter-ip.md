@@ -31,7 +31,7 @@ IP filters require an add-on [subscription](subscription-console.md). Please con
 
 </div>
 
-This article is intended for administrators who need to control network access to their apps in ODC. Administrators can enhance security by creating and managing IP filter groups and defining access rules for each stage to specify which IP addresses are allowed. In a multi-portfolio organization, IP filter rules are applied per stage within a portfolio. For more information, refer to [Configuration management with multiple portfolios](portfolios/portfolios-configurations.md). IP filters in ODC don't restrict access to the ODC Portal itself. They only apply to deployed assets such as apps, agents, workflows, custom code executions, and REST API calls between apps.
+This article is intended for administrators who need to control network access to their apps in ODC. Administrators can enhance security by creating and managing IP filter groups and defining access rules for each stage to specify which IP addresses are allowed. In a multi-portfolio organization, IP filter rules are applied per stage within a portfolio. For more information, refer to [Configuration management with multiple portfolios](portfolios/portfolios-configurations.md). IP filters in ODC don't restrict access to the ODC Portal itself. They only apply to deployed assets such as apps, agentic apps, workflows, custom code executions, and REST API calls between apps.
 
 On OutSystems-hosted stages, you can manage IP-based access control directly from the Portal. For self-hosted stages, skip to [IP filtering on self-hosted stages](#sh-ip-filtering).
 For more information on ODC's built-in security, refer to [Security of OutSystems Developer Cloud.](../security/security.md)
@@ -87,6 +87,10 @@ To secure a Production app for specific partners, create a user-defined IP filte
 An example includes:
 
 * For the Production stage, an IP filter group uses an **AllowList**. Rules within it allow access from partner IPs: `203.0.113.0/24` (Partner A), `198.51.100.10` (Partner B), and `2001:DB8:0002::/48` (Partner C). The system blocks all other IPs. The Development stage for the same app can have a different IP filter group and access control method, demonstrating the **stage-specific** nature of the configuration.
+
+### IP filtering for agentic apps {#agentic-apps}
+
+An AI agent has no endpoint of its own that's reachable from the public internet. A request reaches an agent through the app, workflow, or platform API that consumes it, and the IP filter applies at that entry point. A request that an active filter rule blocks never reaches the agent.
 
 ### Associate apps with IP filter groups before deployment {#associate-apps-ip-filter-groups}
 
