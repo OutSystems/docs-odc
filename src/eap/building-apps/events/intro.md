@@ -2,6 +2,7 @@
 summary: OutSystems Developer Cloud (ODC) event-driven architecture uses pub/sub to run decoupled apps asynchronously.
 tags:
   - Architecture
+  - Asynchronous Processes
   - Events
 locale: en-us
 guid: 5bfd1452-1ff8-4180-a437-65603671437b

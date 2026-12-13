@@ -6,6 +6,7 @@ tags:
   - Caching
   - Logic
   - Performance
+  - Roles
   - Security
 outsystems-tools:
   - odc studio
