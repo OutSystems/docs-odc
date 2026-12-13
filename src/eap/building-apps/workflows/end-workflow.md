@@ -1,5 +1,5 @@
 ---
-summary: Learn how to end a workflow
+summary: OutSystems Developer Cloud (ODC) workflow End node completes main and conditional flows, setting the instance status to Done.
 topic:
   - end-workflow
 tags:

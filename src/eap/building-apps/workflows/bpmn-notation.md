@@ -1,5 +1,5 @@
 ---
-summary: OutSystems Developer Cloud (ODC) supports BPMN practitioners with a comprehensive guide to process modeling notation and execution.
+summary: BPMN notation in OutSystems Developer Cloud (ODC) maps events, tasks, gateways, and annotations to workflow components.
 tags:
   - BPMN
   - Business Processes

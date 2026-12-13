@@ -1,5 +1,5 @@
 ---
-summary: Utilize Go to nodes in OutSystems Developer Cloud (ODC) workflows to improve flexibility and handle loop and error scenarios effectively.
+summary: Go to a flow step in OutSystems Developer Cloud (ODC) redirects workflow execution to earlier nodes for loops, error paths, and variable access.
 tags:
   - Workflows
 locale: en-us
