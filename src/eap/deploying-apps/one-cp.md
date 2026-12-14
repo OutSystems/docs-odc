@@ -7,7 +7,6 @@ tags:
   - Development lifecycle
   - Libraries
   - Mentor
-  - Mentor Studio
 locale: en-us
 guid: 2c3f88e1-c53a-450d-9e36-ac83a7bf7a5d
 app_type: mobile apps, reactive web apps
@@ -100,3 +99,11 @@ In the publish dialog, choose one of the following:
 * Ask Mentor to rewrite the message, then review it again.
 
 Mentor drafts the message, and you decide when to publish. The same character limit and read-only record apply.
+
+## Related resources {#related-resources}
+
+For more information about deploying a published revision, refer to:
+
+* [Deploying assets](deploy-apps.md): deploy your published revision to a stage.
+
+* [Guidance for deployment inconsistencies](deployment-inconsistencies.md): resolve impact analysis warnings and blockers during deployment.

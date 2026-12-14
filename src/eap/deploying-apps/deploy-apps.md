@@ -73,7 +73,7 @@ The **Deployments** screen lists apps and workflows. A library reaches each stag
 
 Use ODC Studio to create and publish your apps. Use the ODC Portal to create and publish your workflows and deploy both apps and workflows to different stages.
 
-When you build and publish an app or workflow, your asset becomes available in the Development stage. You publish to Development first, and then deploy to other stages.
+When you build and publish an app or workflow, your asset becomes available in the Development stage. You publish to Development first, and then deploy to other stages. For more information about the publishing steps, refer to [Understanding 1-Click Publish](one-cp.md).
 
 If your deployed asset encounters issues, you can roll back to a previous version or apply a code fix. For guidance on which approach to use, refer to [Production hotfixes](hotfixing/hotfix-overview.md).
 

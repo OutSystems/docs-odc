@@ -306,6 +306,8 @@ If you deploy without merging the hotfix first, the production incident can retu
 
 </div>
 
+For more information about the hotfix workflow, refer to [Production hotfixes](hotfixing/hotfix-overview.md).
+
 ### Revision didn't follow stage order {#stage-order-revision}
 
 A revision deployed to this stage didn't follow the stage order. When it was deployed, it hadn't been deployed to all earlier stages. Deploying your revision overwrites it. Make sure your revision includes those changes, or they won't be visible on this stage.
@@ -317,9 +319,21 @@ To prevent losing those fixes, ensure your revision includes the same fixes as t
 
 If you roll back to a revision that didn't follow the stage order, it still shows as not following the stage order. The next deployment shows any of the deployment inconsistency warnings.
 
+For more information about deployments that don't follow the stage order, refer to [Hotfix deployments and stage order](hotfixing/hotfix-deployments-and-stage-order.md).
+
 ### Missing app
 
 The consumer asset uses shareable elements from the producer asset, but the producer asset is either not deployed in the target stage or was deleted from the stage. To fix this, you can either:
 
 * Remove the shareable elements from the consumer asset that are dependent on the missing app or library.
 * Add the missing shareable elements to the producer asset and publish the updates.
+
+## Related resources {#related-resources}
+
+For more information about deploying assets and resolving deployment issues, refer to:
+
+* [Deploying assets](deploy-apps.md): deploy apps and workflows to stages in your pipeline.
+
+* [Production hotfixes](hotfixing/hotfix-overview.md): fix a production issue when a rollback isn't an option.
+
+* [Rollback apps](rollback.md): revert to a previous app version when issues occur.

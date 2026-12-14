@@ -690,9 +690,9 @@
 # Deploying apps
 - href: eap/deploying-apps/deploy-apps.md
 - topics:
-    - href: eap/deploying-apps/deployment-inconsistencies.md
     # One-Click Publish
     - href: eap/deploying-apps/one-cp.md
+    - href: eap/deploying-apps/deployment-inconsistencies.md
     - href: eap/deploying-apps/rollback.md
     # Hotfixing
     - href: eap/deploying-apps/hotfixing/hotfix-overview.md
