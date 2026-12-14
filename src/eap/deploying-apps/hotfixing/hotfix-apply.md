@@ -7,7 +7,7 @@ tags:
   - Lifecycle
   - Quality Assurance
   - Testing
-  - Workflows
+  - Troubleshooting
 topic:
   - hotfix-in-qa
   - deploy-hotfix-production
@@ -71,9 +71,9 @@ To start a hotfix using ODC Portal, follow these steps:
 
 1. Click **Start hotfix**.
 
-    In the stage dropdown, select the non-production stage where you'll validate the fix.
+    If your organization has more than one non-production stage, from the dropdown, select the stage where you'll validate the fix. With only one non-production stage, ODC selects it automatically and the dialog has no dropdown.
 
-    Every time you publish, your revision overwrites the one deployed in that stage. Other users working there see your changes.
+    Every time you publish, your revision overwrites the one deployed in that stage, affecting other users working there.
 
     ![Start hotfix dialog with stage dropdown showing multiple non-production stages](images/hotfix-stage-dropdown-pl.png "Start hotfix stage selection")
 
@@ -124,11 +124,11 @@ Publishing in hotfix mode works differently from a regular 1-Click Publish. ODC 
 
 1. Before ODC publishes, it analyzes the impact of deploying your changes on the stage. If it finds warnings, the publish continues. If it finds errors, the publish fails. Fix the errors and publish again.
 
-    Your changes overwrite the current revision in that stage and become immediately visible to other developers using it.
+    Your changes overwrite the current revision in that stage, immediately affecting other developers using it.
 
 ## Test and validate the hotfix in the stage {#test-and-validate-the-hotfix-in-the-stage}
 
-Before the hotfix goes to production, test and validate it in the non-production stage to confirm it resolves the issue without introducing new problems. Anyone who can access the non-production stage can perform this validation, without needing ODC Studio access or the **AssetChange** permission required to make the fix itself. Your deployment immediately overwrites the revision in that stage, so other developers see your hotfix. If your app is a producer and you changed something consumers depend on, they will see these changes right away.
+Before the hotfix goes to production, test and validate it in the non-production stage to confirm it resolves the issue without introducing new problems. Anyone who can access the non-production stage can perform this validation, without needing ODC Studio access or the **AssetChange** permission required to make the fix itself. Your deployment immediately overwrites the revision in that stage, affecting other developers using it. If your app is a producer and you changed something consumers depend on, those changes affect them right away.
 
 To test and validate the fix, follow these steps:
 
