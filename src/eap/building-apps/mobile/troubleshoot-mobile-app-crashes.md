@@ -13,6 +13,8 @@ audience:
   - Developer
   - Tech lead
 topic:
+  - diagnose-mobile-crashes
+  - shutdown-records
 tags:
   - Android
   - Debugging
