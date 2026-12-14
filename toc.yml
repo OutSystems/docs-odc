@@ -694,8 +694,6 @@
     # One-Click Publish
     - href: eap/deploying-apps/one-cp.md
     - href: eap/deploying-apps/rollback.md
-    # Existing hotfix guidance
-    - href: eap/deploying-apps/hotfixing-production-code.md
     # Hotfixing
     - href: eap/deploying-apps/hotfixing/hotfix-overview.md
     - topics:

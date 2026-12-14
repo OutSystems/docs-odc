@@ -228,11 +228,7 @@ When you mark the hotfix as solved, it closes without merging to development. If
 For more information about the hotfix workflow and related topics, refer to:
 
 * [Production hotfixes](hotfix-overview.md)
-
 * [Hotfix deployments and stage order](hotfix-deployments-and-stage-order.md)
-
 * [Automate a production hotfix](../../reference/apis/public-rest-apis/ci-cd-apis-use-cases/automate-hotfix.md)
-
 * [Rollback apps](../rollback.md)
-
 * [Deploying assets](../deploy-apps.md)

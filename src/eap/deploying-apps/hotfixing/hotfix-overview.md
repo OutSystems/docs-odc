@@ -5,7 +5,6 @@ tags:
   - Deploy
   - Development lifecycle
   - Lifecycle
-  - Quality Assurance
   - Testing
 guid: f75072a7-51b5-479b-b5d1-1c2184885659
 locale: en-us
@@ -40,10 +39,13 @@ ODC supports hotfixing apps only. Hotfixing workflows, agents, and libraries is 
 
 ## Rollback or hotfix
 
-When a bug or issue is discovered in a production app, you need to fix it quickly. Before deciding on a hotfix, consider your options in order: disable the affected feature, roll back to a previous stable version, or fix the issue through your normal development pipeline. Use a hotfix as a last resort. Your decision depends on whether a code change is needed and whether the other options are viable.
+When a bug or issue is discovered in a production app, first assess whether it needs immediate action. If it can wait for your next release, use your standard deployment process instead of an emergency procedure. If it can't wait, consider your options in order: disable the affected feature, roll back to a previous stable version, or fix the issue through your normal development pipeline. Use a hotfix as a last resort. Your decision depends on whether a code change is needed and whether the other options are viable.
+
+ODC builds and compiles your app once, in the development stage, and every non-production and production stage runs that same compiled build. This build-once architecture means you can't publish a code change directly to production. A fix always starts in development and moves forward through the pipeline. A hotfix is the exception, since it lets you work backward from the production revision instead.
 
 | Situation | Recommended action |
 | --- | --- |
+| The issue doesn't affect users yet, or it can wait for your next release. | Use your standard deployment process instead of an emergency procedure. |
 | A feature toggle is available for the affected feature. | Disable the feature toggle to revert the change. No code or deployment required. |
 | A recent deployment introduced the bug and an older version is safe to return to. | [Roll back](../rollback.md) to the previous version. No code change required. |
 | You need to write new code to fix the issue, or rolling back would lose important recent changes. | Refer to [Apply a hotfix](hotfix-apply.md). |
