@@ -1,8 +1,8 @@
 ---
 summary: "Mentor in OutSystems Developer Cloud (ODC) applies layered safeguards: data isolation, safe output, user approvals, and access governance."
 tags:
-  - AI
   - Agentic
+  - AI
   - Data
   - Logging
   - Mentor
@@ -83,7 +83,7 @@ Human approval is a safeguard against unintended changes. Mentor proposes comple
 
 ## Access and governance {#access-governance}
 
-Agentic development inherits your existing ODC governance. Access follows your ODC roles and permissions, and apps created or modified through agentic development follow the same governance, deployment, and review processes as any other ODC app. For how administrators govern who can use Mentor and how agentic development fits the software development lifecycle (SDLC), refer to [Agentic development in the SDLC](sdlc.md).
+Agentic development inherits your existing ODC governance. Access follows your ODC roles and permissions. Administrators grant the **Mentor** > **Use** permission to control who can use Mentor. Apps created or modified through agentic development follow the same governance, deployment, and review processes as any other ODC app. For how administrators govern who can use Mentor and how agentic development fits the software development lifecycle (SDLC), refer to [Agentic development in the SDLC](sdlc.md).
 
 ## Work from an MCP host {#mcp-host}
 
