@@ -32,7 +32,7 @@ isautopublish: true
 
 <div class="info" markdown="1">
 
-To manage teams, you need the **Manage teams** permission in your organization role.
+To manage teams, you need the **Manage teams** permission in your organization role. You don't need the **Manage teams** permission to add an asset that you created to a team you belong to. For more information, refer to [Add assets to a team](#add-assets).
 
 </div>
 
@@ -110,7 +110,12 @@ Adding an asset to a team gives every member the team's role on that asset. You 
 
 * Add an existing asset to a team through the **ODC Portal**.
 
-* Add the asset to a team when you create it in **ODC Studio**, such as an app or a library - it also requires the **Manage teams** permission in the organization role.
+* Add the asset to a team when you create it in **ODC Studio**, such as an app or a library.
+
+Your permissions determine which assets you can add to a team:
+
+* With the **Manage teams** permission, you can add any asset to any team.
+* Without the **Manage teams** permission, you can add an asset to a team when you created the asset, the asset doesn't belong to a team yet, and you're a member of the team. In ODC Studio, you can pick only a team that you belong to.
 
 Follow these steps to add an asset to a Team through the **ODC Portal**:
 
@@ -129,6 +134,8 @@ Follow these steps to add an asset to a Team through the **ODC Portal**:
 1. Click **Save**.
 
     ![Screenshot of the Edit team assets section in ODC Portal, with the Team column showing Unassigned for one asset and that row highlighted.](images/select-asset-pl.png "Add assets to a team in ODC Portal")
+
+Without the **Manage teams** permission, you can't remove assets from the team.
 
 An asset belongs to at most one team. To add an asset that's already owned by another team, [remove it from that team](#remove-asset) first, and then add the asset to the new team.
 
