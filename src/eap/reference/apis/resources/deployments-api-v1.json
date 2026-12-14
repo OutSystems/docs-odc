@@ -28,7 +28,7 @@
           "deployment-operations"
         ],
         "summary": "Returns a list of deployments.",
-        "description": "Returns a list of deployments that match a given filter. Use query parameters to refine the search.\n\nAPI Client needs the **Stage > View stage** permission for the operation.",
+        "description": "Returns a list of deployments that match a given filter. Use query parameters to refine the search.\n\nAPI Client needs the **Portfolio management > View stage** permission for the operation.",
         "operationId": "DeploymentOperations_Filter",
         "parameters": [
           {
@@ -83,6 +83,14 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "isOutOfOrder",
+            "in": "query",
+            "description": "Filter deployments by whether they were out-of-order, if filled.",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -143,7 +151,7 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Sort order of the elements.\n-element1 for descending, element2 for ascending.\nMultiple orders joined by comma.\nExample -element1,element2 to sort by element1 descending then by element2 ascending\nCurrently supported sort values: CreatedAt, UpdatedAt, ApplicationKey, AssetKey, ApplicationName, AssetName, FinishedAt\nDefault sort: -CreatedAt",
+            "description": "Sort order of the elements.\n-element1 for descending, element2 for ascending.\nMultiple orders joined by comma.\nExample -element1,element2 to sort by element1 descending then by element2 ascending\nCurrently supported sort values: CreatedAt, UpdatedAt, ApplicationKey, AssetKey, ApplicationName, AssetName, FinishedAt, IsOutOfOrder\nDefault sort: -CreatedAt",
             "schema": {
               "type": "string"
             }
@@ -155,7 +163,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Int32NullableDeploymentOperationResponsePagedListResponse"
+                  "$ref": "#/components/schemas/DeploymentOperationResponsePagedListResponse"
                 }
               }
             }
@@ -191,7 +199,7 @@
             }
           }
         },
-        "x-os-permissions": "API Client needs the **Stage > View stage** permission for the operation."
+        "x-os-permissions": "API Client needs the **Portfolio management > View stage** permission for the operation."
       },
       "post": {
         "tags": [
@@ -267,6 +275,16 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too Many Requests",
             "content": {
@@ -276,6 +294,9 @@
                 }
               }
             }
+          },
+          "502": {
+            "description": "Bad Gateway"
           }
         },
         "x-os-permissions": "API Client needs the **Release management > Deploy assets** permission for the operation."
@@ -287,7 +308,7 @@
           "deployment-operations"
         ],
         "summary": "Returns one deployment given the deployment operation key.",
-        "description": "Returns one deployment given the deployment operation key. If the deployment is not found, a 404 error is returned.\n\nAPI Client needs the **Stage > View stage** permission for the operation.",
+        "description": "Returns one deployment given the deployment operation key. If the deployment is not found, a 404 error is returned.\n\nAPI Client needs the **Portfolio management > View stage** permission for the operation.",
         "operationId": "DeploymentOperations_Get",
         "parameters": [
           {
@@ -353,7 +374,7 @@
             }
           }
         },
-        "x-os-permissions": "API Client needs the **Stage > View stage** permission for the operation."
+        "x-os-permissions": "API Client needs the **Portfolio management > View stage** permission for the operation."
       }
     },
     "/deployment-operations/{operationKey}/messages": {
@@ -362,7 +383,7 @@
           "deployment-operations"
         ],
         "summary": "Returns deployment log messages for a given deployment operation key.",
-        "description": "Returns deployment log messages for a given deployment operation key. If the deployment is not found, a 404 error is returned.\n\nAPI Client needs the **Stage > View stage** permission for the operation.",
+        "description": "Returns deployment log messages for a given deployment operation key. If the deployment is not found, a 404 error is returned.\n\nAPI Client needs the **Portfolio management > View stage** permission for the operation.",
         "operationId": "DeploymentOperations_GetMessages",
         "parameters": [
           {
@@ -445,7 +466,7 @@
             }
           }
         },
-        "x-os-permissions": "API Client needs the **Stage > View stage** permission for the operation."
+        "x-os-permissions": "API Client needs the **Portfolio management > View stage** permission for the operation."
       }
     },
     "/publish-operations": {
@@ -454,7 +475,7 @@
           "publish-operations"
         ],
         "summary": "Returns a list of publications that match a given filter.",
-        "description": "Returns a list of publications that match a given filter. Use query parameters to refine the search.\n\nAPI Client needs the **Stage > View stage** permission for the operation.",
+        "description": "Returns a list of publications that match a given filter. Use query parameters to refine the search.\n\nAPI Client needs the **Portfolio management > View stage** permission for the operation.",
         "operationId": "PublishOperations_Filter",
         "parameters": [
           {
@@ -481,19 +502,25 @@
           {
             "name": "revision",
             "in": "query",
-            "description": "Filter assets by revision number, if filled.",
+            "description": "Filter assets by revision number(s), if filled. Accepts comma-separated values (e.g., revision=1,2,3) or single value (e.g., revision=5).",
             "schema": {
-              "type": "integer",
-              "format": "int32"
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int32"
+              }
             }
           },
           {
             "name": "assetKey",
             "in": "query",
-            "description": "Filter by Asset key, if filled.",
+            "description": "Filter by Asset key(s), if filled. Accepts comma-separated values (e.g., assetKey=guid1,guid2) or single value (e.g., assetKey=guid1).",
             "schema": {
-              "type": "string",
-              "format": "uuid"
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
             }
           },
           {
@@ -544,19 +571,19 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Sort order of the elements.\n-element1 for descending, element2 for ascending.\nMultiple orders joined by comma.\nExample -element1,element2 to sort by element1 descending then by element2 ascending\nCurrently supported sort values: CreatedAt, UpdatedAt, ApplicationKey, AssetKey, ApplicationName, AssetName, FinishedAt\nDefault sort: -CreatedAt",
+            "description": "Sort order of the elements.\n-element1 for descending, element2 for ascending.\nMultiple orders joined by comma.\nExample -element1,element2 to sort by element1 descending then by element2 ascending\nCurrently supported sort values: CreatedAt, UpdatedAt, ApplicationKey, AssetKey, ApplicationName, AssetName, FinishedAt, IsOutOfOrder\nDefault sort: -CreatedAt",
             "schema": {
               "type": "string"
             }
           }
         ],
         "responses": {
-          "429": {
-            "description": "Too Many Requests",
+          "200": {
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
+                  "$ref": "#/components/schemas/PublishOperationResponsePagedListResponse"
                 }
               }
             }
@@ -571,18 +598,18 @@
               }
             }
           },
-          "200": {
-            "description": "OK",
+          "429": {
+            "description": "Too Many Requests",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Int32NullablePublishOperationResponsePagedListResponse"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
           }
         },
-        "x-os-permissions": "API Client needs the **Stage > View stage** permission for the operation."
+        "x-os-permissions": "API Client needs the **Portfolio management > View stage** permission for the operation."
       },
       "post": {
         "tags": [
@@ -625,8 +652,38 @@
               }
             }
           },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
           "401": {
             "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
             "content": {
               "application/json": {
                 "schema": {
@@ -644,6 +701,9 @@
                 }
               }
             }
+          },
+          "502": {
+            "description": "Bad Gateway"
           }
         },
         "x-os-permissions": "API Client needs the **Asset management > Change** permission for the operation."
@@ -655,7 +715,7 @@
           "publish-operations"
         ],
         "summary": "Return a publication by its operation key.",
-        "description": "Returns a publication by its operation key. If the publication is not found, a 404 error is returned.\n\nAPI Client needs the **Stage > View stage** permission for the operation.",
+        "description": "Returns a publication by its operation key. If the publication is not found, a 404 error is returned.\n\nAPI Client needs the **Portfolio management > View stage** permission for the operation.",
         "operationId": "PublishOperations_Get",
         "parameters": [
           {
@@ -711,7 +771,7 @@
             }
           }
         },
-        "x-os-permissions": "API Client needs the **Stage > View stage** permission for the operation."
+        "x-os-permissions": "API Client needs the **Portfolio management > View stage** permission for the operation."
       }
     },
     "/publish-operations/{operationKey}/messages": {
@@ -720,7 +780,7 @@
           "publish-operations"
         ],
         "summary": "Returns publication log messages for a given publication operation key.",
-        "description": "Returns publication log messages for a given publication operation key. If the publication is not found, a 404 error is returned.\n\nAPI Client needs the **Stage > View stage** permission for the operation.",
+        "description": "Returns publication log messages for a given publication operation key. If the publication is not found, a 404 error is returned.\n\nAPI Client needs the **Portfolio management > View stage** permission for the operation.",
         "operationId": "PublishOperations_GetMessages",
         "parameters": [
           {
@@ -803,7 +863,7 @@
             }
           }
         },
-        "x-os-permissions": "API Client needs the **Stage > View stage** permission for the operation."
+        "x-os-permissions": "API Client needs the **Portfolio management > View stage** permission for the operation."
       }
     }
   },
@@ -827,7 +887,7 @@
           },
           "buildKey": {
             "type": "string",
-            "description": "Build unique identifier.\nMandatory for Deployment.",
+            "description": "Build unique identifier.\nMandatory for Deployment if the asset type is different than \"AgentDefinition\".",
             "format": "uuid",
             "nullable": true
           },
@@ -841,6 +901,12 @@
             "type": "string",
             "description": "Environment Identifier.\nMandatory.",
             "format": "uuid"
+          },
+          "sandboxKey": {
+            "type": "string",
+            "description": "Optional key of a sandbox of the environment to undeploy the application from, instead of the environment itself.\nOnly supported with the Undeploy operation and for applications. The environment and the sandbox itself stay.",
+            "format": "uuid",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -915,26 +981,28 @@
             "description": "Portfolio Key.",
             "format": "uuid",
             "nullable": true
+          },
+          "isOutOfOrder": {
+            "type": "boolean",
+            "description": "Whether the asset was deployed out-of-order."
+          },
+          "sandboxKey": {
+            "type": "string",
+            "description": "Key of the sandbox the operation ran in, when it ran in a sandbox of the environment.",
+            "format": "uuid",
+            "nullable": true
           }
         },
         "additionalProperties": false,
         "description": "Information about one deployment"
       },
-      "DeploymentOperationsType": {
-        "enum": [
-          "Deploy",
-          "Undeploy",
-          "ApplyConfigs"
-        ],
-        "type": "string"
-      },
-      "Int32NullableDeploymentOperationResponsePagedListResponse": {
+      "DeploymentOperationResponsePagedListResponse": {
         "type": "object",
         "properties": {
           "page": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Int32NullablePageInfo"
+                "$ref": "#/components/schemas/PageInfoWithTotals"
               }
             ],
             "description": "Page information.",
@@ -954,60 +1022,13 @@
         "additionalProperties": false,
         "description": "Represents a response containing a paged set of results."
       },
-      "Int32NullablePageInfo": {
-        "type": "object",
-        "properties": {
-          "count": {
-            "type": "integer",
-            "description": "Number of results in the current page.",
-            "format": "int32"
-          },
-          "limit": {
-            "type": "integer",
-            "description": "Limit of results per page.",
-            "format": "int32"
-          },
-          "offset": {
-            "type": "integer",
-            "description": "Offset of the current page of results.",
-            "format": "int32",
-            "nullable": true
-          },
-          "nextPageOffset": {
-            "type": "integer",
-            "description": "Offset of the next page of results.",
-            "format": "int32",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false,
-        "description": "Contains response page information."
-      },
-      "Int32NullablePublishOperationResponsePagedListResponse": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Int32NullablePageInfo"
-              }
-            ],
-            "description": "Page information.",
-            "nullable": true,
-            "readOnly": true
-          },
-          "results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PublishOperationResponse"
-            },
-            "description": "List of results.",
-            "nullable": true,
-            "readOnly": true
-          }
-        },
-        "additionalProperties": false,
-        "description": "Represents a response containing a paged set of results."
+      "DeploymentOperationsType": {
+        "enum": [
+          "Deploy",
+          "Undeploy",
+          "ApplyConfigs"
+        ],
+        "type": "string"
       },
       "MessageDetailsV1": {
         "type": "object",
@@ -1059,7 +1080,7 @@
                 "$ref": "#/components/schemas/MessageDetailsV1"
               }
             ],
-            "description": "Message detailed info.",
+            "description": "optional message details",
             "nullable": true
           }
         },
@@ -1073,6 +1094,45 @@
           "Error"
         ],
         "type": "string"
+      },
+      "PageInfoWithTotals": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Number of results in the current page.",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit of results per page.",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset of the current page of results.",
+            "format": "int32"
+          },
+          "nextPageOffset": {
+            "type": "integer",
+            "description": "Offset of the next page of results. Null when there is no next page.",
+            "format": "int32",
+            "nullable": true
+          },
+          "totalResults": {
+            "type": "integer",
+            "description": "Total of results.",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "Total of result pages.",
+            "format": "int32",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Contains response page information including totals."
       },
       "ProblemDetails": {
         "type": "object",
@@ -1139,6 +1199,18 @@
             "type": "string",
             "description": "Unique environment identifier.\nOptional for the hotfix scenario.",
             "format": "uuid"
+          },
+          "buildKey": {
+            "type": "string",
+            "description": "Optional key of an existing build to publish instead of building the asset again.\nThe build must exist, be a successfully finished Debug build of the given asset revision, and the asset must be an application\n(web, mobile or agentic). Workflows and libraries don't support it. When omitted, the asset is built as usual.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "sandboxKey": {
+            "type": "string",
+            "description": "Optional key of an existing sandbox of the environment to publish the asset into, instead of the environment itself.\nOnly applications can be published into a sandbox. It can't be combined with a build key, because a new build is always requested.",
+            "format": "uuid",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -1196,6 +1268,12 @@
             "format": "uuid",
             "nullable": true
           },
+          "sandboxKey": {
+            "type": "string",
+            "description": "Unique identifier of the sandbox the asset was published into. Empty for a publish that doesn't target a sandbox.",
+            "format": "uuid",
+            "nullable": true
+          },
           "operation": {
             "allOf": [
               {
@@ -1206,6 +1284,32 @@
           }
         },
         "additionalProperties": false
+      },
+      "PublishOperationResponsePagedListResponse": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PageInfoWithTotals"
+              }
+            ],
+            "description": "Page information.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublishOperationResponse"
+            },
+            "description": "List of results.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a response containing a paged set of results."
       },
       "PublishOperationsType": {
         "enum": [
