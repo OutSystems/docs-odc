@@ -5,6 +5,7 @@ tags:
   - CI/CD
   - Deploy
   - Development lifecycle
+  - Lifecycle
   - Workflows
 locale: en-us
 guid: d0aa50bf-0378-4bb9-8c4f-71b37092dd8b
@@ -74,6 +75,8 @@ Use ODC Studio to create and publish your apps. Use the ODC Portal to create and
 
 When you build and publish an app or workflow, your asset becomes available in the Development stage. You publish to Development first, and then deploy to other stages.
 
+If your deployed asset encounters issues, you can roll back to a previous version or apply a code fix. For guidance on which approach to use, refer to [Production hotfixes](hotfixing/hotfix-overview.md).
+
 To deploy your asset to a stage:
 
 1. Go to the ODC Portal and select **Deployments**.
@@ -98,7 +101,7 @@ To deploy your asset to a stage:
 
     </div>
 
-Your asset is deployed to your selected stage. To roll back an update from a stage, you must deploy an older revision in ODC Portal. For more information, refer to [Rollback apps](rollback.md).
+Your asset is deployed to your selected stage. To roll back an update from a stage, you must deploy an older revision in ODC Portal. For more information, refer to [Rollback apps](rollback.md). If you need to make a code change to fix a production issue, refer to [Production hotfixes](hotfixing/hotfix-overview.md).
 
 For more information about the impact analysis report, refer to [Understanding the impact analysis report](#understanding-the-impact-analysis-report).
 
@@ -153,9 +156,13 @@ Workflows support multiple revisions in the same stage. Each workflow instance r
 
 For apps, only one revision runs per stage. Each new deployment replaces the previous revision.
 
-The following example illustrates how multiple workflow revisions coexist. A bank loan application workflow has three revisions in Production. Two users start the application process on version 1.0.0 revision 2. Each user's application is an instance. While those instances are in progress (a process that takes one to two months), the team deploys version 1.1.0 revision 3 with an additional step. Two new users start on revision 3. Later, the team deploys version 1.2.0 revision 4.
+#### Scenario
 
-![Diagram showing multiple revisions of a bank loan application workflow with different users completing processes in various versions and revisions.](images/application-workflow-diag.png "Example Application Workflow")
+Two users (user 1 and user 2) initiate the application process using version 1.0.0 revision 2 of the workflow. Each user application represents an instance. The process typically takes a month or two to complete. During this time, a newer workflow version 1.1.0 revision 3 with an additional step may be deployed.
+
+Then, two new users (user 3 and user 4) initiate the application process using version 1.1.0 revision 3 of the workflow. During this time, a new workflow version 1.2.0 revision 4 with more enhancements may be deployed.
+
+![Diagram showing multiple revisions of a bank loan application workflow with different users completing processes in various versions and revisions.](images/application-workflow-diag.png "Bank loan workflow revisions")
 
 Each user completes the process on the revision they started with. Users 1 and 2 finish on version 1.0.0 revision 2. User 3 finishes on version 1.1.0 revision 3. User 4's application is terminated for external reasons. Once all instances of revisions 2 and 3 are complete or terminated, ODC removes those revisions from Production. User 5 starts on the latest deployed version, 1.2.0 revision 4.
 
@@ -175,13 +182,13 @@ A change to a sharing rule doesn't affect assets that are already published and 
 
 When **deploying an app**, the impact analysis report shows:
 
-* Potential impacts your app has on workflows and consumer apps
+* Potential impacts your app has on workflows and consumer apps.
 
-* Potential impacts producer apps have on your app
+* Potential impacts producer apps have on your app.
 
 When **deploying a workflow**, the analysis report shows:
 
-* Potential impacts producer apps have on the workflow you're deploying
+* Potential impacts producer apps have on the workflow you're deploying.
 
 For more information about impact analysis inconsistencies, refer to [Guidance for deployment inconsistencies](../deploying-apps/deployment-inconsistencies.md).
 
@@ -204,4 +211,7 @@ To access the log information for an asset deployment, select the row for the de
 For more information about deployment and delivery in ODC, refer to:
 
 * [Asset portfolios](../manage-platform-app-lifecycle/portfolios/portfolios-overview.md)
+
 * [Continuous Delivery in ODC](https://learn.outsystems.com/training/journeys/continuous-delivery-2396) online course
+
+* [Production hotfixes](hotfixing/hotfix-overview.md)

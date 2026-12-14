@@ -2,6 +2,8 @@
 helpids: 30474
 summary: "OutSystems Developer Cloud (ODC) deployment inconsistencies: blockers, warnings, and fixes for entity, parameter, and structure mismatches in Impact Analysis."
 tags:
+  - Blocks
+  - Data Integrity
   - Deploy
   - Entities
   - Screens
@@ -15,11 +17,13 @@ figma:
 audience:
   - Developer
   - Front-end developer
+  - Platform administrator
 outsystems-tools:
   - odc studio
   - odc portal
 coverage-type:
   - remember
+  - apply
   - unblock
 topic:
   - fix-deployment-inconsistencies
@@ -255,7 +259,9 @@ The consumer asset uses a structure that does not exist in the producer asset. T
 
 ### Name collision
 
-There is another asset deployed in the target stage with the same name as the one being deployed. To fix this, you can either:
+There is another asset deployed in the target stage with the same name as the one being deployed.
+
+To fix this, you can either:
 
 * Change the new asset's name.
 * Change the existing asset's name.
@@ -274,6 +280,42 @@ The currently deployed version of the asset uses the same URL as another asset. 
 * Change the existing asset's URL.
 
 A common cause is two apps whose display names normalize to the same internal name. To learn how ODC derives the internal name from the display name, refer to [Application naming and URLs](../building-apps/app-naming.md).
+
+### Open branch {#open-branch}
+
+You're about to override a revision from an open branch. The branch's work is kept, but won't be visible on this stage unless you or the team re-deploy the branch.
+
+To fix this, you can:
+
+* Merge the branch to development before deploying to preserve the work in the codebase.
+* After deploying, coordinate with the team to re-deploy the branch if needed.
+
+### Ongoing hotfix {#ongoing-hotfix}
+
+You're about to override a revision from an active hotfix branch. The hotfix's work is kept, but won't be visible on this stage unless you or the team re-deploy the branch.
+
+To prevent overwriting the incident fix, you can:
+
+* **In ODC Portal:** Merge the hotfix in ODC Studio, where you review the changes, then deploy the merged revision to this stage. This action requires **Asset management > Change** permission.
+* **With the API:** Merge the hotfix branch, then deploy the merged revision to this stage.
+* After deploying, coordinate with the team to re-deploy the hotfix branch if needed.
+
+<div class="warning" markdown="1">
+
+If you deploy without merging the hotfix first, the production incident can return for all users in that stage.
+
+</div>
+
+### Revision didn't follow stage order {#stage-order-revision}
+
+A revision deployed to this stage didn't follow the stage order. When it was deployed, it hadn't been deployed to all earlier stages. Deploying your revision overwrites it. Make sure your revision includes those changes, or they won't be visible on this stage.
+
+To prevent losing those fixes, ensure your revision includes the same fixes as the deployed revision. You can:
+
+* In ODC Studio, manually re-implement the changes.
+* With the API, merge the branch, then deploy the merged revision to this stage.
+
+If you roll back to a revision that didn't follow the stage order, it still shows as not following the stage order. The next deployment shows any of the deployment inconsistency warnings.
 
 ### Missing app
 

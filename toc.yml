@@ -691,9 +691,18 @@
 - href: eap/deploying-apps/deploy-apps.md
 - topics:
     - href: eap/deploying-apps/deployment-inconsistencies.md
+    # One-Click Publish
     - href: eap/deploying-apps/one-cp.md
     - href: eap/deploying-apps/rollback.md
+    # Existing hotfix guidance
     - href: eap/deploying-apps/hotfixing-production-code.md
+    # Hotfixing
+    - href: eap/deploying-apps/hotfixing/hotfix-overview.md
+    - topics:
+        # Apply the hotfix
+        - href: eap/deploying-apps/hotfixing/hotfix-apply.md
+        # Hotfix deployments and the stage order
+        - href: eap/deploying-apps/hotfixing/hotfix-deployments-and-stage-order.md
 
 # Integration with external systems
 - href: eap/integration-with-systems/intro.md
@@ -1091,6 +1100,7 @@
         - href: eap/reference/apis/public-rest-apis/ci-cd-apis-use-cases/deploy-asset.md
         - href: eap/reference/apis/public-rest-apis/ci-cd-apis-use-cases/automating-mobile-builds-and-store-upload.md
         - href: eap/reference/apis/public-rest-apis/ci-cd-apis-use-cases/release-library.md
+        - href: eap/reference/apis/public-rest-apis/ci-cd-apis-use-cases/automate-hotfix.md
     - href: eap/reference/apis/public-rest-apis/upload-external-library-api.md
 
 # Reference

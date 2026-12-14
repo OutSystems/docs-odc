@@ -1,8 +1,10 @@
 ---
-summary: ODC REST APIs cover user access, asset governance, CI/CD automation, and external library uploads.
+summary: OutSystems Developer Cloud (ODC) REST APIs cover user access, asset governance, CI/CD automation, and external library uploads.
 tags:
   - CI/CD
+  - Libraries
   - REST
+  - Web services
 guid: d3b941b4-bb78-4c6d-b8ce-1e21f5b2db8f
 topic:
   - odc-rest-api-use-cases
@@ -13,6 +15,7 @@ content-type:
   - conceptual
 audience:
   - Developer
+  - Platform administrator
 coverage-type:
   - remember
 figma:
