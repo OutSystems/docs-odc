@@ -22,7 +22,9 @@ coverage-type:
   - understand
   - apply
 topic:
-  - using-cordova-plugins
+  - choose-mobile-framework
+  - choose-plugin-source
+  - supported-mobile-plugins
 isautopublish: true
 ---
 

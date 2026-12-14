@@ -20,8 +20,11 @@ coverage-type:
   - apply
   - remember
 topic:
-  - using-cordova-plugins
+  - contacts-plugin-reference
+  - remove-contact-by-version
+  - set-contacts-ios-permission
   - using-capacitor-plugins
+  - using-cordova-plugins
 isautopublish: true
 ---
 
