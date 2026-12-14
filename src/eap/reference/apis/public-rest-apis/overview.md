@@ -1,5 +1,5 @@
 ---
-summary: OutSystems Developer Cloud (ODC) REST APIs for user management, deployments, builds, and code quality with OAuth 2.0 authentication.
+summary: OutSystems Developer Cloud (ODC) REST APIs for user management, deployments, builds, code quality, and knowledge bases with OAuth 2.0 authentication.
 tags:
   - Authentication
   - Authorization
@@ -176,6 +176,20 @@ The Code quality REST API enables you to analyze and monitor the technical debt 
 * Monitor quality scores and track trends over time to improve code standards.
 
 For detailed information about the endpoints, refer to [Code quality API reference](../code-quality-api-v1.md).
+
+### Knowledge bases
+
+The Knowledge base REST API enables you to create and manage knowledge bases and the files that they index. You can use this API to:
+
+* Create, list, update, and delete knowledge bases.
+
+* List the data sources of a knowledge base.
+
+* Upload files to a data source in a stage and track their indexing status.
+
+* Retry indexing, get a download link for, or delete a file.
+
+For detailed information about the endpoints, refer to [Knowledge base API reference](../knowledge-base-v1.md).
 
 ### Subscription
 

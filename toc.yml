@@ -1071,6 +1071,7 @@
         - href: eap/reference/apis/organization-v1.md
         - href: eap/reference/apis/code-quality-api-v1.md
         - href: eap/reference/apis/external-library-generation-api-v1.md
+        - href: eap/reference/apis/knowledge-base-v1.md
         - href: eap/reference/apis/subscription-v1.md 
 
 - href: eap/reference/apis/public-rest-apis/use-cases.md

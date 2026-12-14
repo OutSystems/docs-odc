@@ -1,0 +1,2915 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Knowledge Base API",
+    "description": "Create and manage knowledge bases and the files indexed into them.",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "https://ODC_PORTAL_DOMAIN/api/knowledge-base/v1",
+      "description": "Replace ODC_PORTAL_DOMAIN with the domain of your organization."
+    },
+    {
+      "url": "https://{odc-portal-domain}/api/knowledge-base/v1",
+      "description": "Replace {odc-portal-domain} with the domain of your organization.",
+      "variables": {
+        "odc-portal-domain": {
+          "default": "ODC_PORTAL_DOMAIN",
+          "description": "The domain of your organization"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/knowledge-bases/{knowledgeBaseId}/data-sources": {
+      "get": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "List data sources in a knowledge base.",
+        "description": "Returns the data sources that belong to the knowledge base.\nWhen `embed` is `fileSummary`, each item includes a file summary.\nReturns 404 when the knowledge base does not exist.\nAPI clients share a limit of 30 read requests per minute per tenant across all\nknowledge base read operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > View configurations** permission.",
+        "operationId": "PublicDataSourceCollection_ListDataSources",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portfolioKey",
+            "in": "query",
+            "description": "Optional portfolio key (UUID) that the knowledge base belongs to.",
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "embed",
+            "in": "query",
+            "description": "Set to `fileSummary` to include file counts by status for the stage in `environmentKey`.",
+            "schema": {
+              "pattern": "^fileSummary$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentKey",
+            "in": "query",
+            "description": "Stage key. Required when `embed` is `fileSummary`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot read knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The data sources could not be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The data sources in the knowledge base.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataSourceListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > View configurations** permission."
+      }
+    },
+    "/knowledge-bases/{knowledgeBaseId}/data-sources/{dataSourceId}": {
+      "get": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "Get a data source.",
+        "description": "Returns the data source, including its chunking configuration.\nWhen `embed` is `fileSummary`, the response includes file counts by status.\nReturns 404 when the knowledge base or the data source does not exist.\nAPI clients share a limit of 30 read requests per minute per tenant across all\nknowledge base read operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > View configurations** permission.",
+        "operationId": "PublicDataSourceItem_GetDataSource",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dataSourceId",
+            "in": "path",
+            "description": "Data source identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portfolioKey",
+            "in": "query",
+            "description": "Optional portfolio key (UUID) that the knowledge base belongs to.",
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "embed",
+            "in": "query",
+            "description": "Set to `fileSummary` to include file counts by status for the stage in `environmentKey`.",
+            "schema": {
+              "pattern": "^fileSummary$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentKey",
+            "in": "query",
+            "description": "Stage key. Required when `embed` is `fileSummary`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot read knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The data source could not be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The data source.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataSourceGetResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base or data source does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > View configurations** permission."
+      }
+    },
+    "/knowledge-bases/{knowledgeBaseId}/data-sources/{dataSourceId}/environments/{environmentKey}/files/{fileId}/retry": {
+      "post": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "Retry indexing of a file.",
+        "description": "Accepts the retry of a file whose indexing failed and moves the file back to indexing.\nIndexing then completes in the background; poll the file to follow its status.\nOnly a file that failed indexing can be retried. A file that failed to upload must be uploaded again,\nand any other state returns 409.\nAPI clients share a limit of 5 write requests per minute per tenant across all\nknowledge base write operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > Edit asset configurations** permission.",
+        "operationId": "PublicFileRetry_RetryFile",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dataSourceId",
+            "in": "path",
+            "description": "Data source identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "environmentKey",
+            "in": "path",
+            "description": "Stage that holds the file: the stage label, the environment ID, or the environment key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fileId",
+            "in": "path",
+            "description": "File identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portfolioKey",
+            "in": "query",
+            "description": "Portfolio that owns the knowledge base, as a GUID. Send it when portfolio permissions are enabled.",
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot change knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The retry could not be started.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "The retry was accepted and the file is indexing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetryFileResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The stage or the query is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base, data source, or file does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The file is not in a state that can be retried.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A required dependency was unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > Edit asset configurations** permission."
+      }
+    },
+    "/knowledge-bases/{knowledgeBaseId}/data-sources/{dataSourceId}/files/{fileId}": {
+      "delete": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "Delete a file.",
+        "description": "Accepts the delete and removes the file and its indexed content in the background.\nPoll the file until it returns 404 to confirm removal. Deleting a file that is already being deleted\nis accepted again.\nAPI clients share a limit of 5 write requests per minute per tenant across all\nknowledge base write operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > Edit asset configurations** permission.",
+        "operationId": "PublicFiles_DeleteFile",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dataSourceId",
+            "in": "path",
+            "description": "Data source identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "fileId",
+            "in": "path",
+            "description": "File identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "environmentKey",
+            "in": "query",
+            "description": "Stage that holds the file: the stage label, the environment ID, or the environment key.",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "name": "portfolioKey",
+            "in": "query",
+            "description": "Portfolio that owns the knowledge base, as a GUID. Send it when portfolio permissions are enabled.",
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot change knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Deletion could not be started.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Deletion was accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteKbFileResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid, or `environmentKey` is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base, data source, or file does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A required dependency was unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > Edit asset configurations** permission."
+      },
+      "get": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "Get a file.",
+        "description": "Returns the file status, chunking method, timestamps, and the failure reason when indexing failed.\nWhen `embed` is `fileSummary`, the response also includes chunk, vector, and token counts.\nReturns 404 when the knowledge base, data source, or file does not exist.\nAPI clients share a limit of 30 read requests per minute per tenant across all\nknowledge base read operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > View configurations** permission.",
+        "operationId": "PublicFiles_GetFile",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dataSourceId",
+            "in": "path",
+            "description": "Data source identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "fileId",
+            "in": "path",
+            "description": "File identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portfolioKey",
+            "in": "query",
+            "description": "Portfolio that owns the knowledge base, as a GUID. Send it when portfolio permissions are enabled.",
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "embed",
+            "in": "query",
+            "description": "Set to `fileSummary` to include chunk, vector, and token counts.",
+            "schema": {
+              "pattern": "^fileSummary$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentKey",
+            "in": "query",
+            "description": "Stage that holds the file: the stage label, the environment ID, or the environment key.",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 0,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot read knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The file could not be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The file.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetFileDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid, or `environmentKey` is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base, data source, or file does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > View configurations** permission."
+      }
+    },
+    "/knowledge-bases/{knowledgeBaseId}/data-sources/{dataSourceId}/files/{fileId}/download": {
+      "get": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "Get a download link for a file.",
+        "description": "Returns a short-lived URL for the original uploaded file and the number of seconds it stays valid.\nThe file must be uploaded, indexing, indexed, or failed indexing; otherwise the request returns 409.\nAPI clients share a limit of 30 read requests per minute per tenant across all\nknowledge base read operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > View configurations** permission.",
+        "operationId": "PublicFiles_DownloadFile",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dataSourceId",
+            "in": "path",
+            "description": "Data source identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "fileId",
+            "in": "path",
+            "description": "File identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "environmentKey",
+            "in": "query",
+            "description": "Stage that holds the file: the stage label, the environment ID, or the environment key.",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "name": "portfolioKey",
+            "in": "query",
+            "description": "Portfolio that owns the knowledge base, as a GUID. Send it when portfolio permissions are enabled.",
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot read knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The download link could not be created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The download link.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DownloadFileResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid, or `environmentKey` is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base, data source, or file does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The file is not in a state that can be downloaded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A required dependency was unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The download link was not created in time; retry the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > View configurations** permission."
+      }
+    },
+    "/knowledge-bases/{knowledgeBaseId}/data-sources/{dataSourceId}/files": {
+      "get": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "List files in a data source.",
+        "description": "Returns one page of the files uploaded to the data source for the stage in `environmentKey`.\nFilter by `name` and `fileStatus`, and page with `limit` and `offset`.\nReturns 404 when the knowledge base or the data source does not exist.\nAPI clients share a limit of 30 read requests per minute per tenant across all\nknowledge base read operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > View configurations** permission.",
+        "operationId": "PublicFiles_ListFiles",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dataSourceId",
+            "in": "path",
+            "description": "Data source identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portfolioKey",
+            "in": "query",
+            "description": "Portfolio that owns the knowledge base, as a GUID. Send it when portfolio permissions are enabled.",
+            "schema": {
+              "minLength": 1,
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentKey",
+            "in": "query",
+            "description": "Stage whose files are listed: the stage label, the environment ID, or the environment key.",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "File name to search for. Matches part of the name unless `isExactSearch` is true.",
+            "schema": {
+              "maxLength": 512,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "name": "isExactSearch",
+            "in": "query",
+            "description": "When true, `name` must match the whole file name.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "searchIgnoresSpaces",
+            "in": "query",
+            "description": "When true, spaces are ignored when matching `name`.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "fileStatus",
+            "in": "query",
+            "description": "Comma-separated statuses to include: `Uploading`, `Uploaded`, `Indexing`, `Indexed`,\n`UploadError`, `IndexingError`, or `Deleting`. Omit to include every status.",
+            "schema": {
+              "maxLength": 512,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, from 1 to 100. Defaults to 20.",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of files to skip before the page starts. Defaults to 0.",
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "orderByAttribute",
+            "in": "query",
+            "description": "Sort field: `filename`, `sizeBytes`, or `uploadedOn`. Defaults to `uploadedOn`.",
+            "schema": {
+              "pattern": "^([fF][iI][lL][eE][nN][aA][mM][eE]|[sS][iI][zZ][eE][bB][yY][tT][eE][sS]|[uU][pP][lL][oO][aA][dD][eE][dD][oO][nN])$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderByDirection",
+            "in": "query",
+            "description": "Sort direction: `ASC` or `DESC`. Defaults to `DESC`.",
+            "schema": {
+              "pattern": "^([aA][sS][cC]|[dD][eE][sS][cC])$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot read knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The files could not be listed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "One page of files.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListFilesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid, or `environmentKey` is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base or data source does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > View configurations** permission."
+      }
+    },
+    "/knowledge-bases/{knowledgeBaseId}/data-sources/{dataSourceId}/environments/{environmentKey}/file/upload": {
+      "post": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "Upload a file for indexing.",
+        "description": "Send the raw file bytes as the request body. The knowledge base must be ready, and the data source\nmust accept uploaded files.\n            \nDescribe the file with `filename`, `sizeBytes`, and `contentType` in one of three ways:\n<list type=\"number\"><item>The `X-File-Metadata` header, holding a JSON object with those fields.</item><item>The `filename`, `sizeBytes`, and `contentType` headers.</item><item>The query parameters `?filename=…&sizeBytes=…&contentType=…`.</item></list>\n            \nReturns the new file identifier with status `Indexing`. Indexing completes in the background;\npoll the URL in the `Location` header, which includes the stage, to follow its status.\nAPI clients share a limit of 5 write requests per minute per tenant across all\nknowledge base write operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > Edit asset configurations** permission.",
+        "operationId": "PublicFileUpload_UploadFile",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dataSourceId",
+            "in": "path",
+            "description": "Data source identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "environmentKey",
+            "in": "path",
+            "description": "Stage to upload to: the stage label, the environment ID, or the environment key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-File-Metadata",
+            "in": "header",
+            "description": "File metadata as a JSON object with `filename`, `sizeBytes`, and `contentType`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filename",
+            "in": "header",
+            "description": "File name, when `X-File-Metadata` is not sent.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contentType",
+            "in": "header",
+            "description": "File MIME type, when `X-File-Metadata` is not sent.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sizeBytes",
+            "in": "header",
+            "description": "File size in bytes, when `X-File-Metadata` is not sent.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filename",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contentType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sizeBytes",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot change knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The file could not be uploaded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The file was stored and indexing started.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadFileResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The stage or the metadata is invalid, the file format is not supported, or the body is empty.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base or data source does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The knowledge base is not Ready, Updating, or UpdateError.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The file is larger than the upload limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The data source file limit, or the tenant document or storage limit, is reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A required dependency was unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The file was not stored in time; retry the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > Edit asset configurations** permission."
+      }
+    },
+    "/knowledge-bases": {
+      "post": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "Create a knowledge base.",
+        "description": "Creates a knowledge base and its first data source, then starts indexing.\nThe response `Location` header is the URL of the new knowledge base.\nAPI clients share a limit of 5 write requests per minute per tenant across all\nknowledge base write operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > Edit asset configurations** permission.",
+        "operationId": "PublicKnowledgeBaseCollection_CreateKnowledgeBase",
+        "requestBody": {
+          "description": "Name, description, and at least one data source.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/KnowledgeBaseRequest"
+                  }
+                ],
+                "description": "Request body used by create knowledge base API."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/KnowledgeBaseRequest"
+                  }
+                ],
+                "description": "Request body used by create knowledge base API."
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot change knowledge bases, the tenant is not entitled, or knowledge bases are not available in this region (`OS-AIAP-40304`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The knowledge base could not be created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The knowledge base was created. `Location` points at it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeBaseCreateResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The name is already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The tenant has reached the knowledge base limit, or the caller exceeded the request rate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A required dependency was unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > Edit asset configurations** permission."
+      },
+      "get": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "List knowledge bases.",
+        "description": "Returns a page of knowledge bases for the authenticated tenant.\nWhen `sort` is omitted, results are sorted by `updatedOn` descending.\n`name` is an exact, case-insensitive match. `nameContains` is a contains match.\nSend only one of those name filters. An empty match returns an empty `results` array.\nAPI clients share a limit of 30 read requests per minute per tenant across all\nknowledge base read operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > View configurations** permission.",
+        "operationId": "PublicKnowledgeBaseCollection_GetKnowledgeBases",
+        "parameters": [
+          {
+            "name": "portfolioKey",
+            "in": "query",
+            "description": "Optional portfolio key (UUID) that limits the list to one portfolio.",
+            "schema": {
+              "minLength": 1,
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "nameContains",
+            "in": "query",
+            "description": "Case-insensitive contains match on the knowledge base name.\nDo not send this together with OutSystems.AI.Acp.Kb.Requests.PublicKnowledgeBaseListRequest.Name.",
+            "schema": {
+              "maxLength": 512,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Exact, case-insensitive name match. Do not send this together with OutSystems.AI.Acp.Kb.Requests.PublicKnowledgeBaseListRequest.NameContains.",
+            "schema": {
+              "maxLength": 512,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "name": "searchIgnoresSpaces",
+            "in": "query",
+            "description": "When `true`, spaces are removed from the name filter before it is compared,\nso \"My KB\" and \"MyKB\" match.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort field and direction. Accepted values: `name`, `-name`, `updatedOn`, `-updatedOn`.\nA leading minus sign sorts descending. When omitted, results are sorted by `updatedOn` descending.",
+            "schema": {
+              "pattern": "^(-)?(name|updatedOn)$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of items to return (1–200). Default: 20.",
+            "schema": {
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Zero-based offset of the first item to return. Default: 0.",
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot read knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The list could not be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "A page of knowledge bases.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeBaseListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid, including an unknown sort or both name filters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > View configurations** permission."
+      }
+    },
+    "/knowledge-bases/{knowledgeBaseId}": {
+      "delete": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "Delete a knowledge base.",
+        "description": "Accepts the delete and finishes removing the knowledge base in the background.\nThe response `Location` header is the knowledge base URL, which can be polled while deletion is in progress.\nDeleting a knowledge base that is already being deleted is accepted again and retries the cleanup.\nReturns 404 when the knowledge base does not exist and 409 when an app still uses it.\nAPI clients share a limit of 5 write requests per minute per tenant across all\nknowledge base write operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > Edit asset configurations** permission.",
+        "operationId": "PublicKnowledgeBaseItem_DeleteKnowledgeBase",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot change knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Deletion could not be started.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Deletion was accepted. `Location` is the knowledge base URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeBaseDeleteResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "An app still uses the knowledge base. Remove it from the app, then retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Deletion could not be completed. The knowledge base stays in deletion; retry the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A required dependency was unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > Edit asset configurations** permission."
+      },
+      "get": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "Get a knowledge base.",
+        "description": "Returns the knowledge base. When `embed` is `indexSummary`, also send `environmentKey`\nto include the index summary for that stage. Returns 404 when the knowledge base does not exist.\nAPI clients share a limit of 30 read requests per minute per tenant across all\nknowledge base read operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > View configurations** permission.",
+        "operationId": "PublicKnowledgeBaseItem_GetKnowledgeBase",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "portfolioKey",
+            "in": "query",
+            "description": "Optional portfolio key (UUID) that the knowledge base belongs to.",
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "embed",
+            "in": "query",
+            "description": "Set to `indexSummary` to include the index summary for the stage in `environmentKey`.",
+            "schema": {
+              "pattern": "^indexSummary$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentKey",
+            "in": "query",
+            "description": "Stage key. Required when `embed` is `indexSummary`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot read knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The knowledge base could not be read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The knowledge base.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeBaseGetResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > View configurations** permission."
+      },
+      "patch": {
+        "tags": [
+          "KnowledgeBases"
+        ],
+        "summary": "Update a knowledge base name or description, or start a 1.0 to 2.0 convert.",
+        "description": "Send at least one of `name`, `description`, or `intent`. Omitted fields are left unchanged.\n`intent` must be `provision` when present. A real name or description change on a 1.0 knowledge\nbase starts the same convert. Every PATCH while a convert is in progress returns 409.\nRetry is the same PATCH after the root reaches UpdateError.\nReturns 409 when the knowledge base is being deleted, the new name is already taken, or a convert is rejected.\nA plain edit returns 204. An opt-in 1.0 to 2.0 convert returns 202 while provisioning continues.\nUploads stay open while the knowledge base is Updating or UpdateError.\nThe response body is empty.\nAPI clients share a limit of 5 write requests per minute per tenant across all\nknowledge base write operations; requests over the limit receive 429.\n\nAPI Client needs the **Configuration management > Edit asset configurations** permission.",
+        "operationId": "PublicKnowledgeBaseItem_UpdateKnowledgeBase",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "in": "path",
+            "description": "Knowledge base identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Fields to change.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateKnowledgeBaseRequest"
+                  }
+                ],
+                "description": "Request body for `PATCH /knowledge-bases/{knowledgeBaseId}`."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateKnowledgeBaseRequest"
+                  }
+                ],
+                "description": "Request body for `PATCH /knowledge-bases/{knowledgeBaseId}`."
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "The bearer token is missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller cannot change knowledge bases, or the tenant is not entitled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The knowledge base could not be updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "The knowledge base was updated. The body is empty."
+          },
+          "202": {
+            "description": "A 1.0 to 2.0 convert was accepted. The body is empty."
+          },
+          "400": {
+            "description": "The body is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The knowledge base does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The knowledge base is being deleted, a convert is in progress, the name is already in use, or a convert is rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A required dependency was unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Configuration management > Edit asset configurations** permission."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChunkingConfigRequest": {
+        "required": [
+          "chunkingMethod"
+        ],
+        "type": "object",
+        "properties": {
+          "chunkingMethod": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "Accepted values (case-insensitive): `Recursive`, `Smart`, `FixedSize`, `ByPage`, `ByParagraph`, `BySectionHeader`, `None`."
+          },
+          "chunkSize": {
+            "maximum": 8192,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Target chunk size in tokens (1 – 8192). Defaults to 1000 when not provided (all methods).",
+            "format": "int32",
+            "nullable": true
+          },
+          "chunkOverlap": {
+            "maximum": 8192,
+            "minimum": 0,
+            "type": "integer",
+            "description": "Overlap between consecutive chunks in tokens (0 – 8192); the effective value (after defaults) must be ≤ the effective chunkSize.\nWhen omitted the default depends on the method: 200 for Recursive/Smart/FixedSize, 0 for ByPage/ByParagraph/BySectionHeader.\nFor None it is always 0 (any supplied value is ignored).",
+            "format": "int32",
+            "nullable": true
+          },
+          "separators": {
+            "type": "string",
+            "description": "Separator string for recursive splitting (comma-separated values, e.g. `\"\\n\\n,\\n, ,\"`).",
+            "nullable": true
+          },
+          "keepSeparator": {
+            "type": "boolean",
+            "description": "Whether to retain the matched separator at the start of each chunk.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "`chunkingConfig` on create knowledge base."
+      },
+      "DataSourceGetEmbeddedResponse": {
+        "type": "object",
+        "properties": {
+          "fileSummary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KbDetailedFilesSummary"
+              }
+            ],
+            "description": "Detailed per-status file-count breakdown for a data source within a specific environment stage.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Conditional embedded resources for the single data source GET response."
+      },
+      "DataSourceGetResponse": {
+        "type": "object",
+        "properties": {
+          "dataSourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "portfolioKey": {
+            "type": "string",
+            "description": "Portfolio identifier; empty when not applicable or portfolio permissions are off.",
+            "nullable": true
+          },
+          "lifeCycleStatus": {
+            "type": "string",
+            "description": "Data source lifecycle status (e.g. `Available`, `Unavailable`).",
+            "nullable": true
+          },
+          "chunkingConfig": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KbChunkingConfigResponse"
+              }
+            ],
+            "description": "Chunking configuration frozen when this data source was created.",
+            "nullable": true
+          },
+          "createdOn": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedOn": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "_embedded": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DataSourceGetEmbeddedResponse"
+              }
+            ],
+            "description": "Conditional embedded resources for the single data source GET response.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Full data source response for `GET /knowledge-bases/{knowledgeBaseId}/data-sources/{dataSourceId}`."
+      },
+      "DataSourceListResponse": {
+        "type": "object",
+        "properties": {
+          "dataSources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KbDataSourceResponse"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Wrapper for the list data sources response."
+      },
+      "DeleteKbFileResponse": {
+        "required": [
+          "fileId",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response body for DELETE .../files/{fileId}."
+      },
+      "DownloadFileResponse": {
+        "required": [
+          "filename",
+          "ttlSeconds",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "nullable": true
+          },
+          "ttlSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "filename": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response body for GET .../files/{fileId}/download."
+      },
+      "FileDetailEmbeddedResponse": {
+        "type": "object",
+        "properties": {
+          "fileSummary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FileDetailSummaryResponse"
+              }
+            ],
+            "description": "Per-file summary stats (chunk/vector/token counts).",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Conditional embedded resources for the file detail GET response."
+      },
+      "FileDetailSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "chunkCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "vectorCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalTokens": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Per-file summary stats (chunk/vector/token counts)."
+      },
+      "GetFileDetailResponse": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "nullable": true
+          },
+          "filename": {
+            "type": "string",
+            "nullable": true
+          },
+          "mimeType": {
+            "type": "string",
+            "nullable": true
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "portfolioKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "chunkingMethod": {
+            "type": "string",
+            "nullable": true
+          },
+          "failureCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "failureMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "uploadedOn": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "uploadedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "indexedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "_embedded": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FileDetailEmbeddedResponse"
+              }
+            ],
+            "description": "Conditional embedded resources for the file detail GET response.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Full file detail response for `GET .../files/{fileId}`."
+      },
+      "KbChunkingConfigResponse": {
+        "type": "object",
+        "properties": {
+          "chunkingMethod": {
+            "type": "string",
+            "nullable": true
+          },
+          "chunkSize": {
+            "type": "integer",
+            "description": "Target chunk size in tokens/characters; `null` when not applicable for the method.",
+            "format": "int64",
+            "nullable": true
+          },
+          "chunkOverlap": {
+            "type": "integer",
+            "description": "Overlap between adjacent chunks; `null` when not applicable.",
+            "format": "int64",
+            "nullable": true
+          },
+          "separators": {
+            "type": "string",
+            "description": "Custom separator string; `null` when not set.",
+            "nullable": true
+          },
+          "keepSeparator": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Chunking configuration frozen at data source creation time."
+      },
+      "KbDataSourceEmbeddedResponse": {
+        "type": "object",
+        "properties": {
+          "fileSummary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KbDataSourceFileSummaryResponse"
+              }
+            ],
+            "description": "Compact file summary (total, indexed, lastSyncOn) for a data source.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Conditional embedded resources for a data source list item."
+      },
+      "KbDataSourceFileSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "indexed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastSyncOn": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Compact file summary (total, indexed, lastSyncOn) for a data source."
+      },
+      "KbDataSourceResponse": {
+        "type": "object",
+        "properties": {
+          "dataSourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "portfolioKey": {
+            "type": "string",
+            "description": "Portfolio identifier; empty when not applicable or portfolio permissions are off.",
+            "nullable": true
+          },
+          "lifeCycleStatus": {
+            "type": "string",
+            "description": "Data source lifecycle status (e.g. `Available`, `Unavailable`).",
+            "nullable": true
+          },
+          "createdOn": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedOn": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "_embedded": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KbDataSourceEmbeddedResponse"
+              }
+            ],
+            "description": "Conditional embedded resources for a data source list item.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Data source item in list responses."
+      },
+      "KbDetailedFilesSummary": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "indexed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "indexing": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "uploading": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "indexingError": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "uploadError": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "deleting": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalSizeBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalChunkCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalVectorCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lastSyncOn": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Detailed per-status file-count breakdown for a data source within a specific environment stage."
+      },
+      "KbEnvironmentProvisioningResponse": {
+        "required": [
+          "environmentKey",
+          "indexStatus",
+          "toolStatus"
+        ],
+        "type": "object",
+        "properties": {
+          "environmentKey": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Stage key this row belongs to (`KB_INDEX.environmentKey`, never the internal environment GUID)."
+          },
+          "toolStatus": {
+            "minLength": 1,
+            "type": "string",
+            "description": "MCP tool provisioning state for the stage (`KbToolStatus` name)."
+          },
+          "indexStatus": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Vector index status for the stage (`KbIndexStatus` name)."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Per-stage MCP tool provisioning state for one knowledge base, emitted in the additive\n`environments[]` array of a list item when tool projection is active.\nWire names are pinned with System.Text.Json.Serialization.JsonPropertyNameAttribute because this is a\nCatalog-facing contract and the host configures no global naming policy."
+      },
+      "KbFileListItemResponse": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "nullable": true
+          },
+          "filename": {
+            "type": "string",
+            "nullable": true
+          },
+          "mimeType": {
+            "type": "string",
+            "nullable": true
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "portfolioKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "chunkCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "vectorCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "failureCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "failureMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "uploadedOn": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "uploadedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "indexedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastSyncOn": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One file row in the list files response."
+      },
+      "KbFilesPageInfo": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nextPageOffset": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "totalResults": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Pagination metadata for list files responses (matches mock API PageObject)."
+      },
+      "KbGetEmbeddedResponse": {
+        "type": "object",
+        "properties": {
+          "indexSummary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KbIndexResponse"
+              }
+            ],
+            "description": "Index state for a specific environment stage.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Conditional embedded resources for the single KB GET response."
+      },
+      "KbIndexResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Vector index pipeline status (e.g. `Pending`, `Created`, `Failed`).",
+            "nullable": true
+          },
+          "failureCode": {
+            "type": "string",
+            "description": "Machine-readable failure code; null when status is not `Failed`.",
+            "nullable": true
+          },
+          "failureMessage": {
+            "type": "string",
+            "description": "Human-readable failure reason; null when status is not `Failed`.",
+            "nullable": true
+          },
+          "createdOn": {
+            "type": "string",
+            "description": "Timestamp when the index row was first created.",
+            "nullable": true
+          },
+          "lastSyncOn": {
+            "type": "string",
+            "description": "Timestamp of the last successful sync; null if never synced.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Index state for a specific environment stage."
+      },
+      "KbListPageInfo": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Requested page size.",
+            "format": "int64"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Zero-based start offset of this page.",
+            "format": "int64"
+          },
+          "nextPageOffset": {
+            "type": "integer",
+            "description": "Offset to use to retrieve the next page; `null` when this is the last page.",
+            "format": "int64",
+            "nullable": true
+          },
+          "totalResults": {
+            "type": "integer",
+            "description": "Total number of items matching the filters (across all pages).",
+            "format": "int64"
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "Total number of pages for the current limit.",
+            "format": "int64"
+          },
+          "count": {
+            "type": "integer",
+            "description": "Number of items in this response page.",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Pagination metadata returned with every list response."
+      },
+      "KbSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "knowledgeBaseId": {
+            "type": "string",
+            "description": "Knowledge base identifier (UUID).",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name.",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Optional description.",
+            "nullable": true
+          },
+          "portfolioKey": {
+            "type": "string",
+            "description": "Portfolio identifier; empty when not applicable or portfolio permissions are off.",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "KB lifecycle status. Normally the persisted `KbStatus` name; on the list endpoint a convertible 1.0 KB\n(root `Ready` with the MCP tool `NotProvisioned` on every stage) is surfaced as the derived value\n`UpdateAvailable` (RDAN-708) — read-only, not a persisted status.",
+            "nullable": true
+          },
+          "createdOn": {
+            "type": "string",
+            "description": "Creation timestamp (ISO 8601).",
+            "nullable": true
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "Identity of the user who created this knowledge base.",
+            "nullable": true
+          },
+          "updatedOn": {
+            "type": "string",
+            "description": "Last-modified timestamp (ISO 8601).",
+            "nullable": true
+          },
+          "updatedBy": {
+            "type": "string",
+            "description": "Identity of the user who last modified this knowledge base.",
+            "nullable": true
+          },
+          "mcpId": {
+            "type": "string",
+            "description": "MCP deployment id (`kb-{kbId}`). Present only when tool projection is active; omitted otherwise.",
+            "nullable": true
+          },
+          "toolName": {
+            "type": "string",
+            "description": "Base MCP tool name (the constant `search`) Catalog binds on the AgentDeployment; ADO federation\nprefixes it, so the agent sees `{mcpId}_search`. Present only when tool projection is active;\nomitted otherwise.",
+            "nullable": true
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KbEnvironmentProvisioningResponse"
+            },
+            "description": "Per-stage tool/index provisioning state. Present only when tool projection is active; omitted otherwise.\nAn empty list serializes as `[]` (projection active but no matching `KB_INDEX` rows).",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Summary representation of a knowledge base returned in list responses."
+      },
+      "KnowledgeBaseCreateResponse": {
+        "type": "object",
+        "properties": {
+          "knowledgeBaseId": {
+            "type": "string",
+            "description": "Generated knowledge base identifier (UUID).",
+            "nullable": true
+          },
+          "dataSources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeBaseDataSourceCreateEntry"
+            },
+            "description": "Data source entries created within this knowledge base.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response body for `POST /knowledge-bases` (HTTP 201)."
+      },
+      "KnowledgeBaseDataSourceCreateEntry": {
+        "type": "object",
+        "properties": {
+          "dataSourceId": {
+            "type": "string",
+            "description": "Generated data source identifier (UUID).",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Data source entry returned within the HTTP 201 create response."
+      },
+      "KnowledgeBaseDataSourceRequest": {
+        "required": [
+          "chunkingConfig",
+          "name",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string",
+            "description": "Required. Data source display name."
+          },
+          "description": {
+            "maxLength": 1024,
+            "type": "string",
+            "description": "Optional. Data source description (max 1024 characters).",
+            "nullable": true
+          },
+          "type": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "Required. Data source type (for example `upload_files`)."
+          },
+          "chunkingConfig": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChunkingConfigRequest"
+              }
+            ],
+            "description": "Required. Nested chunking configuration."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Data source on create knowledge base."
+      },
+      "KnowledgeBaseDeleteResponse": {
+        "type": "object",
+        "properties": {
+          "knowledgeBaseId": {
+            "type": "string",
+            "description": "Knowledge base identifier.",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "Knowledge base status after the delete is accepted. Always `Deleting`.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response body for a knowledge base delete on the stable public API (HTTP 202 Accepted)."
+      },
+      "KnowledgeBaseGetResponse": {
+        "type": "object",
+        "properties": {
+          "knowledgeBaseId": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "portfolioKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdOn": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedOn": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "_embedded": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KbGetEmbeddedResponse"
+              }
+            ],
+            "description": "Conditional embedded resources for the single KB GET response.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Full knowledge base response body for `GET /knowledge-bases/{knowledgeBaseId}`."
+      },
+      "KnowledgeBaseListResponse": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KbListPageInfo"
+              }
+            ],
+            "description": "Pagination metadata.",
+            "nullable": true
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KbSummaryResponse"
+            },
+            "description": "Knowledge base summaries for the current page.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response body for `GET /knowledge-bases` (HTTP 200)."
+      },
+      "KnowledgeBaseRequest": {
+        "required": [
+          "dataSources",
+          "description",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 42,
+            "minLength": 1,
+            "type": "string",
+            "description": "Required. Knowledge base name. Must not be blank. Maximum length: 42 characters."
+          },
+          "description": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string",
+            "description": "Required. Knowledge base description. Must not be blank. Maximum length: 1024 characters."
+          },
+          "portfolioKey": {
+            "minLength": 1,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "type": "string",
+            "description": "Optional portfolio identifier (UUID with hyphens).",
+            "nullable": true
+          },
+          "dataSources": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeBaseDataSourceRequest"
+            },
+            "description": "Required. At least one data source."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request body used by create knowledge base API."
+      },
+      "ListFilesResponse": {
+        "required": [
+          "page",
+          "results"
+        ],
+        "type": "object",
+        "properties": {
+          "page": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KbFilesPageInfo"
+              }
+            ],
+            "description": "Pagination metadata for list files responses (matches mock API PageObject)."
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KbFileListItemResponse"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response for GET list files."
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "A URI reference that identifies the problem type.",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code applicable to the problem.",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation of the error.",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "description": "A URI that identifies the specific occurrence of the problem.",
+            "nullable": true
+          },
+          "traceId": {
+            "type": "string",
+            "description": "This field helps OutSystems support track and investigate specific error occurrences. Providing this identifier when reporting an issue allows for more precise and faster troubleshooting."
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "This error code serves the purpose to communicate with OutSystems Support and help diagnose errors."
+          }
+        },
+        "description": "A standardized error response as per RFC 7807 (Problem Details for HTTP APIs)."
+      },
+      "RetryFileResponse": {
+        "required": [
+          "fileId",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File identifier (same value returned by the upload-urls endpoint).",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "New file status; always `Indexing` on a successful retry.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response body for the retry file endpoint. Returned with HTTP 202 Accepted.\n\nRetry only applies to a file in `IndexingError`: its `fileVersion` is incremented, a fresh\n`KBIngestRequest` is published to SSS, and the file transitions to `Indexing`. Indexing then\ncompletes asynchronously via the SSS document-status callback, so OutSystems.AI.Acp.Kb.Models.RetryFileResponse.Status is always\n`Indexing` on success."
+      },
+      "UpdateKnowledgeBaseRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 42,
+            "type": "string",
+            "description": "Optional updated name. When present, must be 1–42 characters.",
+            "nullable": true
+          },
+          "description": {
+            "maxLength": 1024,
+            "type": "string",
+            "description": "Optional updated description. Maximum 1024 characters.",
+            "nullable": true
+          },
+          "intent": {
+            "pattern": "^provision$",
+            "type": "string",
+            "description": "Opt-in 1.0 → 2.0 convert trigger. When present, must be the literal `provision`.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request body for `PATCH /knowledge-bases/{knowledgeBaseId}`."
+      },
+      "UploadFileResponse": {
+        "required": [
+          "fileId",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "Newly generated file identifier (UUID); use it to poll file status via the files list endpoint.",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "File status — `Indexing` on the 201 response (file stored and ingest dispatched).",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response body for the server-side file upload endpoint (ACP API contracts §9).\nReturned with HTTP 201 Created: the file has been stored in S3, the document row is persisted\nin `Indexing` state, and the ingest request has been published to SSS."
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "description": "Enter your bearer token in the format 'Bearer {token}'",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "public",
+      "description": "Lists data sources for one knowledge base on the stable public API."
+    },
+    {
+      "name": "KnowledgeBases"
+    }
+  ]
+}
