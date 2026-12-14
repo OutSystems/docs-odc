@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Asset Repository API",
-    "description": "REST endpoints for retrieving information about assets revisions. ",
+    "description": "REST endpoints for retrieving information about assets revisions.\n",
     "version": "v1"
   },
   "servers": [
@@ -70,7 +70,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApplicationVersion"
+                  "$ref": "#/components/schemas/AssetRevisionV1"
                 }
               }
             }
@@ -153,7 +153,18 @@
           {
             "name": "assetTypes",
             "in": "query",
-            "description": "Filter by one or more asset types, recognized values are [WebApplication, MobileApplication, LowCodeLibrary, ExtensionLibrary, ExternalConnection, ExternalLibrary, Workflow, WidgetLibrary, AIModelConnection, SearchServiceConnection, Agent, MCPConnection, A2AConnection, KnowledgeBase].",
+            "description": "Filter by one or more asset types, recognized values are [WebApplication, MobileApplication, LowCodeLibrary, ExtensionLibrary, ExternalConnection, ExternalLibrary, Workflow, WidgetLibrary, AIModelConnection, SearchServiceConnection, Agent, MCPConnection, A2AConnection, KnowledgeBase, MobileLibrary].",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "providerTypes",
+            "in": "query",
+            "description": "Filter by one or more provider types (the external provider a connection integrates with). Returns assets whose latest revision matches any of the listed values.",
             "schema": {
               "type": "array",
               "items": {
@@ -186,7 +197,7 @@
           {
             "name": "embed",
             "in": "query",
-            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata].",
+            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata, branch].",
             "schema": {
               "type": "array",
               "items": {
@@ -248,6 +259,22 @@
                   "$ref": "#/components/schemas/PermissionType"
                 }
               ]
+            }
+          },
+          {
+            "name": "shareableToAssetKey",
+            "in": "query",
+            "description": "Optional. Narrows the list to the assets shared with the given asset, i.e. its potential producers. Mutually exclusive with shareableFromAssetKey. The caller needs AssetView on the given asset when it exists.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "shareableFromAssetKey",
+            "in": "query",
+            "description": "Optional. Narrows the list to the assets the given asset is shared with, i.e. its potential consumers. Mutually exclusive with shareableToAssetKey. The caller needs AssetView on the given asset when it exists.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -336,6 +363,241 @@
           },
           "default": {
             "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/assets/{assetKey}/branches": {
+      "post": {
+        "tags": [],
+        "summary": "Creates a new branch on an asset.",
+        "description": "The branch starts from the given global revision, which must exist on the asset. The branch that owns that revision\nbecomes the new branch's parent. The new branch is Active.\n\nTo create a branch, API Client needs the **Asset management > Change** permission.",
+        "operationId": "AssetRepository_CreateBranch",
+        "parameters": [
+          {
+            "name": "assetKey",
+            "in": "path",
+            "description": "The asset's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The branch to create.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BranchCreationRequest"
+                  }
+                ],
+                "description": "Request body for creating a branch on an asset."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BranchCreationRequest"
+                  }
+                ],
+                "description": "Request body for creating a branch on an asset."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "To create a branch, API Client needs the **Asset management > Change** permission."
+      },
+      "get": {
+        "tags": [],
+        "summary": "Lists the branches of an asset.",
+        "description": "Returns a paginated list of the asset's branches matching the supplied filters.\n\n",
+        "operationId": "AssetRepository_ListBranches",
+        "parameters": [
+          {
+            "name": "assetKey",
+            "in": "path",
+            "description": "The asset's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Filter by one or more branch statuses. Recognized values are [Active, Merged, Cancelled].",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Filter by branch name (case-insensitive exact match).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "label",
+            "in": "query",
+            "description": "Filter by branch label (case-insensitive exact match).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Used for sorting the list. When omitted, branches are sorted by name, ascending. Prepend a hyphen, \"-\", to get a descending sort. Allowed: name, createdAt.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results returned.",
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Offset of the first result returned.",
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchResourcePagedListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
             "content": {
               "application/json": {
                 "schema": {
@@ -449,7 +711,7 @@
           {
             "name": "embed",
             "in": "query",
-            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata].",
+            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata, branch].",
             "schema": {
               "type": "array",
               "items": {
@@ -526,7 +788,7 @@
       "get": {
         "tags": [],
         "summary": "Gets the highest-tagged revision of an asset.",
-        "description": "Returns the highest-tagged revision of the requested asset.\n\n",
+        "description": "Returns the highest-tagged revision of the requested asset. The search covers all of the asset's branches, unless a branch is given.\n\n",
         "operationId": "AssetRepository_GetApplicationHighestTagRevision",
         "parameters": [
           {
@@ -539,9 +801,17 @@
             }
           },
           {
+            "name": "branch",
+            "in": "query",
+            "description": "The key of the branch to scope the search to. The Main branch's key is the asset key. When omitted, the highest tag across all of the asset's branches is returned.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "embed",
             "in": "query",
-            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata].",
+            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata, branch].",
             "schema": {
               "type": "array",
               "items": {
@@ -633,7 +903,7 @@
           {
             "name": "embed",
             "in": "query",
-            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata].",
+            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata, branch].",
             "schema": {
               "type": "array",
               "items": {
@@ -735,7 +1005,7 @@
           {
             "name": "embed",
             "in": "query",
-            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata].",
+            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata, branch].",
             "schema": {
               "type": "array",
               "items": {
@@ -1370,11 +1640,386 @@
         "x-os-permissions": "API Client needs the **Asset management > Open** permissions."
       }
     },
+    "/assets/{assetKey}/branches/{branchKey}": {
+      "get": {
+        "tags": [],
+        "summary": "Gets a single branch of an asset.",
+        "description": "Returns the requested branch.\n\n",
+        "operationId": "AssetRepository_GetBranch",
+        "parameters": [
+          {
+            "name": "assetKey",
+            "in": "path",
+            "description": "The asset's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branchKey",
+            "in": "path",
+            "description": "The branch's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [],
+        "summary": "Updates a branch of an asset.",
+        "description": "Cancels a branch, updates its description, or both. The only status change accepted is to Cancelled, on an\nActive branch that is not the asset's Main branch.\n\nTo update a branch, API Client needs the **Asset management > Change** permission.",
+        "operationId": "AssetRepository_UpdateBranch",
+        "parameters": [
+          {
+            "name": "assetKey",
+            "in": "path",
+            "description": "The asset's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branchKey",
+            "in": "path",
+            "description": "The branch's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The branch fields to update.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BranchUpdateRequest"
+                  }
+                ],
+                "description": "Request body for updating a branch of an asset. At least one of the fields must be supplied."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BranchUpdateRequest"
+                  }
+                ],
+                "description": "Request body for updating a branch of an asset. At least one of the fields must be supplied."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "To update a branch, API Client needs the **Asset management > Change** permission."
+      }
+    },
+    "/assets/{assetKey}/branches/{branchKey}/first-active-ancestor": {
+      "get": {
+        "tags": [],
+        "summary": "Gets the first Active ancestor of a branch.",
+        "description": "Returns the nearest Active branch up the branch's parent chain. The Main branch is always Active, so it is returned\nwhen no closer ancestor is Active. The requested branch can be in any status. Not supported for the Main branch, which\nhas no ancestor.\n\n",
+        "operationId": "AssetRepository_GetBranchFirstActiveAncestor",
+        "parameters": [
+          {
+            "name": "assetKey",
+            "in": "path",
+            "description": "The asset's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branchKey",
+            "in": "path",
+            "description": "The branch's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/assets/{assetKey}/branches/{branchKey}/latest-revision": {
+      "get": {
+        "tags": [],
+        "summary": "Gets the latest revision of a branch.",
+        "description": "Returns the latest revision of the branch. The revision's branch information is always embedded.\n\n",
+        "operationId": "AssetRepository_GetBranchLatestRevision",
+        "parameters": [
+          {
+            "name": "assetKey",
+            "in": "path",
+            "description": "The asset's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branchKey",
+            "in": "path",
+            "description": "The branch's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "embed",
+            "in": "query",
+            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata, branch]. The branch embed is always returned.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetRevisionV1"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/assets/{assetKey}/revisions": {
       "get": {
         "tags": [],
         "summary": "Lists all revisions of an asset.",
-        "description": "Returns a paginated list of all revisions for a specific asset.\n\n",
+        "description": "Returns a paginated list of all revisions for a specific asset. When no branch filter is supplied, revisions from all branches are returned.\n\n",
         "operationId": "AssetRepository_ListAssetRevisions",
         "parameters": [
           {
@@ -1447,7 +2092,18 @@
           {
             "name": "embed",
             "in": "query",
-            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata].",
+            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata, branch].",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "branch",
+            "in": "query",
+            "description": "One or more branch keys, comma-separated, to filter revisions by. The Main branch's key is the asset key. When omitted, revisions from all branches are returned.",
             "schema": {
               "type": "array",
               "items": {
@@ -1533,6 +2189,129 @@
           },
           "default": {
             "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/assets/{assetKey}/branches/{branchKey}/revisions": {
+      "get": {
+        "tags": [],
+        "summary": "Lists the revisions of a branch.",
+        "description": "Returns a paginated list of the branch's revisions. Each revision's branch information is always embedded.\n\n",
+        "operationId": "AssetRepository_ListBranchRevisions",
+        "parameters": [
+          {
+            "name": "assetKey",
+            "in": "path",
+            "description": "The asset's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branchKey",
+            "in": "path",
+            "description": "The branch's key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Used for sorting the list. When omitted, revisions are sorted by revision, descending. Otherwise ascending; prepend a hyphen, \"-\", to get a descending sort. Allowed: revision, tag.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "embed",
+            "in": "query",
+            "description": "Embedded resources to return with the asset revision. Recognized values are [releaseNote, icon, sourceCode, signature, metadata, branch]. The branch embed is always returned.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results returned.",
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Offset of the first result returned.",
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetRevisionV1PagedListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
             "content": {
               "application/json": {
                 "schema": {
@@ -1680,216 +2459,6 @@
   },
   "components": {
     "schemas": {
-      "ApplicationType": {
-        "enum": [
-          "WebApplication",
-          "MobileApplication",
-          "LowCodeLibrary",
-          "ExtensionLibrary",
-          "ExternalConnection",
-          "ExternalLibrary"
-        ],
-        "type": "string",
-        "description": "Enumeration of application types."
-      },
-      "ApplicationVersion": {
-        "required": [
-          "applicationKey",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "applicationKey": {
-            "minLength": 1,
-            "type": "string",
-            "description": "Application key (format: guid)."
-          },
-          "revision": {
-            "type": "integer",
-            "description": "Revision number.",
-            "format": "int32"
-          },
-          "revisionUserKey": {
-            "type": "string",
-            "description": "Key of the user that created the revision (format: guid).",
-            "nullable": true
-          },
-          "revisionUserName": {
-            "type": "string",
-            "description": "Name of the user that created the revision.",
-            "nullable": true,
-            "deprecated": true
-          },
-          "revisionUserEmail": {
-            "type": "string",
-            "description": "Email of the user that created the revision.",
-            "nullable": true
-          },
-          "revisionDateTime": {
-            "type": "string",
-            "description": "Timestamp when the revision was created.",
-            "format": "date-time"
-          },
-          "tag": {
-            "type": "string",
-            "description": "Version tag associated with this revision, in MAJOR.MINOR.PATCH format.",
-            "nullable": true
-          },
-          "name": {
-            "minLength": 1,
-            "type": "string",
-            "description": "Name of the application."
-          },
-          "description": {
-            "type": "string",
-            "description": "Description of the application.",
-            "nullable": true
-          },
-          "applicationType": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ApplicationType"
-              }
-            ],
-            "description": "Type of the application.",
-            "nullable": true
-          },
-          "isExternal": {
-            "type": "boolean",
-            "description": "If an application is installed by an external system"
-          },
-          "isDeployable": {
-            "type": "boolean",
-            "description": "Indicates whether the application is of a deployable application type."
-          },
-          "isBuiltInApp": {
-            "type": "boolean",
-            "description": "Indicates whether the application is a built-in app."
-          },
-          "fromTemplateKey": {
-            "type": "string",
-            "description": "Key of the template used to generate the application (format: guid).",
-            "nullable": true
-          },
-          "iconUrl": {
-            "type": "string",
-            "description": "URL of the application icon.",
-            "format": "uri",
-            "nullable": true
-          },
-          "primaryColor": {
-            "type": "string",
-            "description": "Primary color of the application (format: hexadecimal RGB with leading #).",
-            "nullable": true
-          },
-          "urlPath": {
-            "type": "string",
-            "description": "URL base path where the application will be made available. Only available for deployable applications.",
-            "nullable": true
-          },
-          "templateType": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TemplateType"
-              }
-            ],
-            "description": "Type of template when application is a template.",
-            "nullable": true
-          },
-          "toolVersion": {
-            "type": "string",
-            "description": "IDE version used to create the application revision.",
-            "nullable": true
-          },
-          "sourceCodeBinaryUrl": {
-            "type": "string",
-            "description": "URL to fetch the application source code.",
-            "format": "uri",
-            "nullable": true
-          },
-          "metamodelJsonUrl": {
-            "type": "string",
-            "description": "URL to fetch metamodel JSON, which contains meta-information about the application.",
-            "format": "uri",
-            "nullable": true
-          },
-          "signatureBinaryUrl": {
-            "type": "string",
-            "description": "URL to fetch the signature binary, to perform dependency analysis.",
-            "format": "uri",
-            "nullable": true
-          },
-          "releaseNotesUrl": {
-            "type": "string",
-            "description": "URL to fetch the release notes.",
-            "format": "uri",
-            "nullable": true
-          },
-          "signatureDigest": {
-            "type": "string",
-            "description": "Digest that allows checking if the the signature of any of the public elements of the application has changes. (format: guid)",
-            "nullable": true
-          },
-          "compatibilitySignatureDigest": {
-            "type": "string",
-            "description": "Digest that allows checking if the signature of any of the public elements of the application might have breaking changes. (format: guid)",
-            "nullable": true
-          },
-          "modelDigest": {
-            "type": "string",
-            "description": "Digest that allows checking if the application model has any changes. (format: guid)",
-            "nullable": true
-          },
-          "labels": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string",
-              "nullable": true
-            },
-            "description": "Dictionary of all the labels assigned to an application revision",
-            "nullable": true
-          },
-          "runtime": {
-            "type": "string",
-            "description": "If the application is of the 'External Library' type, this field will inform us in which runtime the high-code was written to run",
-            "nullable": true
-          },
-          "publishUserEmail": {
-            "type": "string",
-            "description": "Application Revision Last Publish User Email",
-            "nullable": true
-          },
-          "publishUserKey": {
-            "type": "string",
-            "description": "Application Revision Last Publish User Key",
-            "nullable": true
-          },
-          "publishDateTime": {
-            "type": "string",
-            "description": "Application Revision Last Publish Timestamp",
-            "format": "date-time",
-            "nullable": true
-          },
-          "releaseUserEmail": {
-            "type": "string",
-            "description": "Application Release User Email",
-            "nullable": true
-          },
-          "releaseUserKey": {
-            "type": "string",
-            "description": "Application Release User Key",
-            "nullable": true
-          },
-          "releaseDateTime": {
-            "type": "string",
-            "description": "Application Release Date Time",
-            "format": "date-time",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false,
-        "description": "Represents a version of an application."
-      },
       "AssetCreateFromTemplateRequest": {
         "type": "object",
         "properties": {
@@ -2033,6 +2602,15 @@
             ],
             "description": "Embedded Metadata",
             "nullable": true
+          },
+          "branchInformation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BranchInformation"
+              }
+            ],
+            "description": "Embedded Branch Information: the branch the revision belongs to and its number within that branch.\nReturned when embed includes branch.",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -2096,6 +2674,11 @@
           "runtime": {
             "type": "string",
             "description": "If the asset is of the 'External Library' type, this field will inform us in which runtime the high-code was written to run",
+            "nullable": true
+          },
+          "providerType": {
+            "type": "string",
+            "description": "For connection assets, the external provider the connection integrates with. Null when the asset does not define one.",
             "nullable": true
           },
           "mobileFrameworks": {
@@ -2372,6 +2955,18 @@
             "format": "uuid",
             "nullable": true
           },
+          "branchKey": {
+            "type": "string",
+            "description": "(Optional) The key of the branch to create the revision on. The branch must belong to the asset and be Active.\nDefaults to the asset's Main branch when omitted. The Main branch's key is the asset key.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "mergedWithRevision": {
+            "type": "integer",
+            "description": "(Optional) The global revision whose work this revision merges in. Requires an OML file whose version history includes that\nrevision, with source code that differs from the latest revision of the target branch. The revision must belong either to the\nparent of the branch this revision is created on, and be newer than that branch's last merged revision, which then moves to it;\nor to an Active branch whose first Active ancestor is the branch this revision is created on, which closes that branch as Merged\ninto this revision.",
+            "format": "int32",
+            "nullable": true
+          },
           "fileUri": {
             "type": "string",
             "description": "(Optional) Allows providing application source code for the new version (OML or XIF formats are supported). \nIf an OML or XIF is provided, its key is used to associate to the correct application - The application key must always match the OML/XIF key",
@@ -2459,6 +3054,11 @@
             "description": "If the asset is of the 'External Library' type, this field will inform us in which runtime the high-code was written to run",
             "nullable": true
           },
+          "providerType": {
+            "type": "string",
+            "description": "For connection assets, the external provider the connection integrates with. Null when the asset does not define one.",
+            "nullable": true
+          },
           "mobileFrameworks": {
             "type": "array",
             "items": {
@@ -2492,6 +3092,182 @@
           }
         },
         "additionalProperties": false
+      },
+      "BranchCreationRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Branch name. Must be unique among the Active branches of the asset (compared case-insensitively\nafter trimming whitespace) and match the pattern ^[A-Za-z0-9_-]{1,64}$.",
+            "nullable": true
+          },
+          "startedFromRevision": {
+            "type": "integer",
+            "description": "The global revision the branch starts from. Required, greater than zero, and must exist on the asset.",
+            "format": "int32"
+          },
+          "label": {
+            "type": "string",
+            "description": "Free-form label, at most 64 characters. Optional.",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Branch description. Optional.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request body for creating a branch on an asset."
+      },
+      "BranchInformation": {
+        "type": "object",
+        "properties": {
+          "branchKey": {
+            "type": "string",
+            "description": "Key of the branch this revision belongs to. For the Main branch this equals the asset key.",
+            "format": "uuid"
+          },
+          "branchRevision": {
+            "type": "integer",
+            "description": "Revision number within its branch. Each branch numbers its revisions independently.",
+            "format": "int32"
+          },
+          "isMainBranch": {
+            "type": "boolean",
+            "description": "Whether this revision belongs to the asset's Main branch."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The branch an asset revision belongs to."
+      },
+      "BranchResource": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Branch key. For the Main branch this equals the asset key.",
+            "format": "uuid"
+          },
+          "assetKey": {
+            "type": "string",
+            "description": "Key of the asset this branch belongs to.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Branch name.",
+            "nullable": true
+          },
+          "label": {
+            "type": "string",
+            "description": "Free-form label. Nullable.",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "Branch status: Active, Merged or Cancelled.",
+            "nullable": true
+          },
+          "parentBranchKey": {
+            "type": "string",
+            "description": "Key of the parent branch. Null for the Main branch.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "isMainBranch": {
+            "type": "boolean",
+            "description": "True when this is the asset's Main branch."
+          },
+          "startedFromRevision": {
+            "type": "integer",
+            "description": "The global revision this branch started from. Null for the Main branch.",
+            "format": "int32",
+            "nullable": true
+          },
+          "lastMergedRevision": {
+            "type": "integer",
+            "description": "The last global revision of the parent branch that was merged into this branch. Nullable.",
+            "format": "int32",
+            "nullable": true
+          },
+          "mergedToRevision": {
+            "type": "integer",
+            "description": "The global revision this branch was merged into, on the branch that was its first Active ancestor at the time. Set only when the branch is Merged; null otherwise.",
+            "format": "int32",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Branch description. Nullable.",
+            "nullable": true
+          },
+          "creationDateTime": {
+            "type": "string",
+            "description": "When the branch was created.",
+            "format": "date-time"
+          },
+          "creationUserKey": {
+            "type": "string",
+            "description": "Key of the user who created the branch.",
+            "nullable": true
+          },
+          "lastUpdatedDateTime": {
+            "type": "string",
+            "description": "When the branch was last updated.",
+            "format": "date-time"
+          },
+          "lastUpdateUserKey": {
+            "type": "string",
+            "description": "Key of the user who last updated the branch.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A branch of an asset."
+      },
+      "BranchResourcePagedListResponse": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PageInfoWithTotals"
+              }
+            ],
+            "description": "Page information.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BranchResource"
+            },
+            "description": "List of results.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a response containing a paged set of results."
+      },
+      "BranchUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "The new status of the branch. The only accepted value is Cancelled, and only for an Active branch that is\nnot the asset's Main branch. Omit to leave the status unchanged.",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "The new branch description, editable whatever the branch status is. Omit to leave it unchanged, or send an\nempty string to clear it.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request body for updating a branch of an asset. At least one of the fields must be supplied."
       },
       "PageInfoWithTotals": {
         "type": "object",
@@ -2629,16 +3405,14 @@
     }
   },
   "security": [
-    {
-      "bearerAuth": []
-    }
+    {}
   ],
   "tags": [
     {
-      "name": "private"
+      "name": "public"
     },
     {
-      "name": "public"
+      "name": "private"
     }
   ]
 }
