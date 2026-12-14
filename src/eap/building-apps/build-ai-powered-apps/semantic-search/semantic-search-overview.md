@@ -11,7 +11,7 @@ guid: ddeb91b6-41dd-4fd7-9555-71cc95f498dc
 locale: en-us
 app_type: mobile apps, reactive web apps
 platform-version: odc
-figma:
+figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id=9242-10
 coverage-type:
   - understand
   - evaluate
@@ -58,34 +58,9 @@ During indexing, the platform performs the following tasks:
 
 During search, the platform converts the query into an embedding and compares it with the stored embeddings. The platform returns the chunks whose meaning is closest to the query, ranked by a score. A higher score means a closer match, and you can exclude the results below a minimum score.
 
-Indexing writes embeddings to the index, and each search reads from it. The following diagram shows the two flows.
+Indexing writes embeddings to the index, and each search reads from it. The following diagram shows the indexing and search flows and who starts each one.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#F5F6FA","primaryTextColor": "#0A141E","primaryBorderColor": "#0A141E","lineColor": "#0A141E","secondaryColor": "#FFFFFF","clusterBkg": "#FFFFFF","clusterBorder": "#0A141E"}, "flowchart": {"subGraphTitleMargin": {"top": 16, "bottom": 16}}}}%%
-flowchart TD
-    classDef primary fill:#F5F6FA,stroke:#0A141E,stroke-width:2px,color:#0A141E;
-    classDef action fill:#F5F6FA,stroke:#0A141E,stroke-width:1px,color:#0A141E;
-    classDef terminator fill:#F5F6FA,stroke:#0A141E,stroke-width:1px,color:#0A141E;
-
-    subgraph Indexing [Indexing, in the background]
-        direction LR
-        T([Text in<br/>entity attributes]):::terminator --> K(Split into<br/>chunks):::action
-        F([Files in entities<br/>or knowledge bases]):::terminator --> X(Extract text):::action
-        X --> K
-        K --> E(Generate<br/>embeddings):::action
-    end
-
-    E --> V[(Index)]:::primary
-
-    subgraph Search [Search, on each query]
-        direction LR
-        Q([Query]):::terminator --> QE(Generate query<br/>embedding):::action
-        QE --> M(Compare with<br/>stored embeddings):::action
-        M --> R([Ranked chunks<br/>with scores]):::terminator
-    end
-
-    V -.-> M
-```
+![Swimlane diagram of semantic search indexing and search. During indexing, in the background, an administrator uploads a file to a knowledge base in the ODC Portal, and an app or agent stores a file in a record with a File attribute. The ODC platform extracts the text of both files. The app or agent also saves text in a record with a text attribute, and that text skips the extraction step. The ODC platform splits all the text into chunks, generates embeddings, and stores the embeddings in the index. During search, on each query, the app or agent sends a query. The ODC platform generates the query embedding and compares it with the embeddings stored in the index. The app or agent gets ranked chunks with scores.](images/semantic-search-indexing-search-diag.png "Semantic search indexing and search flow")
 
 Saving a record or uploading a file completes without waiting for the indexing. A change appears in search results after the platform finishes processing it. The page for each search option describes its indexing events and how to check the indexing status.
 
