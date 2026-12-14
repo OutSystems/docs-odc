@@ -129,6 +129,20 @@ The Asset Configurations REST API enables you to manage configuration settings f
 
 For detailed information about the endpoints, refer to [Asset Configurations API reference](../asset-config-v1.md).
 
+### Asset governance {#asset-governance}
+
+The Asset Governance REST API enables you to manage how your organization shares assets. You can use this API to:
+
+* Read the sharing policy of the organization, a portfolio, a team, or an asset.
+
+* Change the sharing mode of a policy and the consumers that it names, in one request that applies all the changes or none.
+
+* List the consumers that a policy names, and the producers whose policy names a given consumer.
+
+For more information about how sharing rules work, refer to [Control element reuse with sharing rules](../../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
+
+For detailed information about the endpoints, refer to [Asset Governance API reference](../asset-gov-v1.md).
+
 ### Environment configurations
 
 The Environment Configurations REST API helps you ensure consistent security and connectivity across your IT landscape. You can use this API to:

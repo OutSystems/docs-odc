@@ -1066,6 +1066,7 @@
         - href: eap/reference/apis/dependency-v1.md
         - href: eap/reference/apis/asset-v1.md
         - href: eap/reference/apis/asset-config-v1.md
+        - href: eap/reference/apis/asset-gov-v1.md
         - href: eap/reference/apis/env-config-v1.md
         - href: eap/reference/apis/organization-v1.md
         - href: eap/reference/apis/code-quality-api-v1.md
