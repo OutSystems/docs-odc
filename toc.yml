@@ -853,6 +853,12 @@
         - href: eap/manage-platform-app-lifecycle/portfolios/portfolios-forge.md
         - href: eap/manage-platform-app-lifecycle/portfolios/portfolios-deploy-assets.md
         - href: eap/manage-platform-app-lifecycle/portfolios/portfolios-best-practices.md
+    - href: eap/manage-platform-app-lifecycle/sharing-rules/sharing-rules.md
+    - topics:
+        - href: eap/manage-platform-app-lifecycle/sharing-rules/manage-sharing-rules.md
+        - href: eap/manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md
+        - href: eap/manage-platform-app-lifecycle/sharing-rules/restrict-sharing-safely.md
+        - href: eap/manage-platform-app-lifecycle/sharing-rules/troubleshoot-sharing-rules.md
     - href: eap/manage-platform-app-lifecycle/self-hosted/sh-overview.md
     - topics:
         - href: eap/manage-platform-app-lifecycle/self-hosted/sh-install-reqs.md

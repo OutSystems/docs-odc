@@ -171,6 +171,8 @@ When you deploy an asset in the ODC Portal, ODC runs an impact analysis automati
 
 * Other assets (consumers) reference your asset and have missing or incompatible elements.
 
+A change to a sharing rule doesn't affect assets that are already published and running. For more information, refer to [Sharing rules when you publish, clone, and install](../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md).
+
 When **deploying an app**, the impact analysis report shows:
 
 * Potential impacts your app has on workflows and consumer apps

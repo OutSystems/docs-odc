@@ -90,7 +90,7 @@ ODC provides a **workflow editor**, a visual web-based tool for implementing wor
 
 <div class="info" markdown="1">
 
-To use workflows you need the requisite _Asset Management_ permission(s). To get the necessary permission(s), contact the administrator from your ODC organization.
+To use workflows you need the requisite **Asset management** permissions. To get them, contact the administrator of your ODC organization.
 
 </div>
 
@@ -161,11 +161,11 @@ For more information, refer to [Compare workflow revisions](compare-versions.md)
 
 Here are some points to consider as you implement workflows in ODC:
 
-* **Workflows are loosely coupled** to apps and can consume only the public elements from the app, such as events, service actions, and screens. To learn more about strong and weak dependencies, refer to [Understanding strong and weak dependencies](../reuse/intro.md).
+* **Workflows are loosely coupled** to apps and consume only shareable elements, such as events, service actions, and screens, from apps whose sharing rules let the workflow use them. To learn more about strong and weak dependencies, refer to [Understanding strong and weak dependencies](../reuse/intro.md).
 
-* **Workflows are always consumers** and not producers.
+* **Workflows are always consumers** and not producers. What a workflow can use follows the sharing rules of the producers it references. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
-* **Workflows can be implemented, tested, and deployed across stages independent of ODC apps and libraries**. Because they rely on the app's public elements, they are subject to impact analysis. For detailed information about deploying workflows, refer to [Deploying assets](../../deploying-apps/deploy-apps.md).  
+* **Workflows can be implemented, tested, and deployed across stages independent of ODC apps and libraries**. Because they rely on the shareable elements of apps, they are subject to impact analysis. For detailed information about deploying workflows, refer to [Deploying assets](../../deploying-apps/deploy-apps.md).  
 
 * **Workflows can have** [**multiple revisions**](../../deploying-apps/deploy-apps.md#workflow-revisions) **running simultaneously in the same stage**, and every revision can have one or more instances of the workflow in execution. An instance is a unit of execution of a workflow. Each instance can run up to 1,000 activities. Every node an instance runs counts as one activity, and a node that runs again, for example after a **Go to a flow step** node, counts again. When an instance tries to run more than 1,000 activities, ODC terminates the instance and its status changes to **Terminated**. You can't retry an instance that ODC terminated. Design loops to finish well before the limit.
 
@@ -175,7 +175,7 @@ Here are some points to consider as you implement workflows in ODC:
 
     </div>
 
-* **Workflows are portfolio-scoped**: If your organization uses [portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md), each workflow belongs to one portfolio. Workflows consume events, screens, roles, and service actions from apps in the same portfolio. To share logic across portfolios, use [libraries](../libraries/libraries.md).
+* **Workflows are portfolio-scoped**: If your organization uses [portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md), each workflow belongs to one portfolio. Workflows consume events, screens, roles, and service actions from apps in the same portfolio, and only the elements that the sharing rules of those apps allow. To share logic across portfolios, use [libraries](../libraries/libraries.md).
 
 ## Known constraints
 

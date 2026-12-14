@@ -43,7 +43,7 @@ OutSystems SSL Pinning Plugin uses a customized version of the SSL certificate v
 
 <div class="info" markdown="1">
 
-To learn how to install and reference a plugin in your OutSystems mobile apps, and how to install a demo app, see [Installing a plugin](../intro.md/#installing-a-plugin-and-adding-a-public-element-to-your-app).
+To learn how to install and reference a plugin in your OutSystems mobile apps, and how to install a demo app, refer to [Install a plugin and use it in your app](../os-supported-plugins.md#install-a-plugin-and-use-it-in-your-app).
 
 </div>
 
@@ -179,7 +179,7 @@ This setup is specific to Cordova. Refer to [Using the plugin in Capacitor apps]
 
 ### Install the SSL Pinning plugin from Forge
 
-Install the SSL Pinning Plugin from [Forge](https://www.outsystems.com/forge/) in your stage. For the plugin installation instructions, see [Installing a plugin](../intro.md/#installing-a-plugin-and-adding-a-public-element-to-your-app).
+Install the SSL Pinning Plugin from [Forge](https://www.outsystems.com/forge/) in your stage. For the plugin installation instructions, refer to [Install a plugin and use it in your app](../os-supported-plugins.md#install-a-plugin-and-use-it-in-your-app).
 
 ### Add the configuration file to the app
 

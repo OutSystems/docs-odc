@@ -39,6 +39,7 @@ Before creating an app, verify the following:
 * Access to an ODC organization with agentic development enabled.
 * Confirm your role includes the **Mentor** > **Use** and **Asset management** > **Create** permissions. Without **Mentor** > **Use**, Mentor shows a message that asks you to contact your administrator. For more information, refer to [Roles and permissions for members (IT-users)](../../user-management/roles.md).
 * If your app references external data, set up Data Fabric connections in ODC before you start. Mentor can reference connected entities during generation but cannot create connections.
+* Mentor references elements of other assets only when the sharing rules of their producers let the generated app use them. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 Agentic development uses generative AI, so results vary and you refine as you go. Keep these constraints in mind when creating apps:
 

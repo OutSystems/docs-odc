@@ -20,6 +20,7 @@ coverage-type:
   - apply
 topic:
   - workflow-activity-filters
+isautopublish: true
 ---
 # Build UI components using workflow entities
 
@@ -27,7 +28,7 @@ By using aggregates to filter workflow activities, you can, for example, build r
 
 Before you can create an aggregate that filters activities in a specific workflow, you need to do the following:
 
-* Add the necessary **system entities** to your ODC app as public elements.
+* Add the necessary **system entities** to your ODC app through **Add shared elements**.
 
     ![Screenshot showing adding public elements in ODC Studio](images/workflow-public-elements-odcs.png "Add public elements to your ODC app")
 
@@ -37,7 +38,7 @@ Before you can create an aggregate that filters activities in a specific workflo
 
 * Copy the **ActivityDefinitionId** - In the Workflow editor, go to a specific activity, click the ellipsis, and select **Copy activity definition key**. The activity definition key identifies the specific activity in a workflow.
 
-    ![Screenshot showing how to copy the activity definition key in the ODC Portal](images/activity-def-key-pl.png "Copy the process definition key in ODC Portal")
+    ![Screenshot showing how to copy the activity definition key in the ODC Portal](images/activity-def-key-pl.png "Copy the activity definition key in ODC Portal")
 
 The following is an example of how you can create an aggregate that filters a specific workflow process by a specific human activity.
 

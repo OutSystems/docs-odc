@@ -32,6 +32,8 @@ topic:
 
 1-Click Publish (1-CP) builds your app or library for the Development stage. Each publish that changes the asset stores a new revision. You can optionally add a message describing your changes when publishing.
 
+Sharing rules apply when you publish. For more information, refer to [Sharing rules when you publish, clone, and install](../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md).
+
 ## Publishing an app {#publishing-app}
 
 OutSystems Developer Cloud (ODC) automates app publishing with its 1-Click Publish button. When you click the 1-Click Publish button to publish an app in the Development stage, the button initiates the following steps:
@@ -60,7 +62,7 @@ When you click the 1-Click Publish button to publish a library, ODC initiates th
 
 A library reference is a strong reference, so ODC merges the library's package into the container of each asset that consumes it. A library runs inside its consumers, so the consuming asset owns the database scripts that ODC generates. Libraries define static entities that act as enumerations, and data storage and queries stay with the consuming app.
 
-To make a library's elements available to other assets, you release it in the ODC Portal. For more information, refer to [Release a new version of a library](../building-apps/libraries/libraries.md#release-library).
+To let other assets use a library's elements, you release it in the ODC Portal. Sharing rules also decide which assets can use them. For more information, refer to [Release a new version of a library](../building-apps/libraries/libraries.md#release-library).
 
 ## Adding a message when publishing {#adding-message}
 

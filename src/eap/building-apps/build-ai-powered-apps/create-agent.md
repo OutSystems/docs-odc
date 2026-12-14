@@ -69,13 +69,13 @@ An `AgentFlow` server action encapsulates the agent functionality. It orchestrat
 * `Call<AIModelName>` (added from the **Call Agent** toolbox element): Sends the formatted messages to the selected AI model and receives a response. The agent can include actions the model can invoke, such as those from an [MCP server](tools/mcp-connectors.md), if they use simple data types. The agent can also include a structured format that can be included in your agent’s response. You can also perform tests by entering different messages to evaluate how the selected models respond.
 * `StoreMemory`: Saves the conversation or generated information for future reference. This maintains context and enables multi-turn or personalized interactions. For details about state persistence, refer to [Agentic apps in ODC](agentic-apps.md#state-persistence).
 
-The service action encapsulates the agent logic. After you publish, the service action becomes available for other apps to reference.
+The service action encapsulates the agent logic. After you publish, the service action becomes available for other apps to reference. An app can use it only when it's in the same portfolio as the agentic app and the sharing rules of the agentic app allow it. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 ### 6. Develop consumer app functionality
 
 After you publish the agentic app, create or update a consumer app to use the agent functionality:
 
-* **Consume CallMyAgent**: Add a dependency on the agentic app's service action in the consumer app. The action appears as `Call<AgentName>`.
+* **Consume CallMyAgent**: In the consumer app, add the agentic app's service action as a shareable element through **Add shared elements**. The action appears as `Call<AgentName>`.
 
 * **Generate SessionId**: Create logic to generate and manage session identifiers to maintain conversational context across interactions.
 
@@ -96,7 +96,7 @@ To create a new agent:
 
 1. Right-click the **Agents** folder and select **Add Agent**.
 
-1. Configure the agent’s properties and associate it with an AI model (ensure the model is a public element).
+1. Configure the agent’s properties and associate it with an AI model that you added to the app.
 
 1. Add the new agent to your AgentFlow logic by:
 

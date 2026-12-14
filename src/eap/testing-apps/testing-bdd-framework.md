@@ -23,6 +23,7 @@ outsystems-tools:
 coverage-type:
   - apply
   - understand
+isautopublish: true
 ---
 
 # Component testing with BDDFramework tools
@@ -37,7 +38,7 @@ Component testing in OutSystems includes the following standard test types:
 
 To start using the BDDFramework tool, install it from the Forge:
 
-* [BDDFramework](https://www.outsystems.com/forge/component-overview/15745/bdd-framework-odc) - The component allows you to test public Server Actions
+* [BDDFramework](https://www.outsystems.com/forge/component-overview/15745/bdd-framework-odc) - The component allows you to test shareable Server Actions
 
 The tool provide the following features:
 
@@ -55,6 +56,8 @@ You can install BDDFramework tool in your OutSystems infrastructure, just as you
 1. In the ODC Portal Forge screen, type BDDFramework, in the search box.
 1. Click **Install**. You'll be prompted a Terms of Use warning, Accept it to carry on with the installation.
 
+The install follows your organization's sharing rules. For more information, refer to [Sharing rules when you publish, clone, and install](../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md#forge-installs).
+
 Once the installation is complete, it's time to start implementing tests.
 
 ## Getting started
@@ -64,8 +67,9 @@ The following steps walk through creating a test.
 ### Create a test application
 
 1. Create an application in ODC Studio.
-1. Add **BDD Framework** as a [public element](../building-apps/libraries/use-public-elements.md).
-1. Adding the **BDD Framework** as a public element adds BDDFramework capabilities to your app:
+1. Add **BDD Framework** in the **Add shared elements** window.
+
+1. Adding **BDD Framework** adds BDDFramework capabilities to your app:
     ![ODC Studio interface showing the addition of BDD Framework as a public element.](images/bdd-framework-1-odcs.png "Adding BDD Framework as a public element")
     ![ODC Studio interface displaying BDD Framework capabilities added to the app.](images/bdd-framework-2-odcs.png "BDD Framework capabilities added")
 

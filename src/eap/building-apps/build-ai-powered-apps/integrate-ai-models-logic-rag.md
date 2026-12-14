@@ -45,7 +45,9 @@ First, you must find the specific Server Action ODC creates for your model.
 
 1. **Find the connection name:** In the ODC Portal, navigate to **INTEGRATE > AI models**. Select your model and check the **Name** field in its **Details**, referred to here as **(model name)**.
 1. **Find the Server Action in ODC Studio:** In ODC Studio, go to the **Logic** tab. Under **Server Actions** looks for the action named **Call(model name)**.
-1. **Add it as public element if missing:** If you can't find the Server Action, add it as a [public element](../../app-architecture/reuse-elements.md#public-elements)
+1. **Add it as a shareable element if missing:** If you can't find the Server Action, add it as a shareable element through **Add shared elements**. If ODC Studio doesn't offer the action, a sharing rule on the model or search connection can be the cause.
+
+If an element is missing from **Add shared elements**, refer to [Why an element is missing from the Add shared elements window](../../manage-platform-app-lifecycle/sharing-rules/troubleshoot-sharing-rules.md#missing-element).
 
 This section explains how to call a configured AI model from your ODC app logic. This is how the interaction generally works when your ODC app logic communicates with an AI model using the provided structures:
 

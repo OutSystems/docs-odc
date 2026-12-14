@@ -41,19 +41,19 @@ Apps within a portfolio share service actions and entities. Apps in different po
 
 ### Recommendations
 
-Before grouping assets into portfolios, identify the service actions and public entities each app exposes and which apps consume them. Refactor cross-portfolio dependencies into [libraries](../../building-apps/libraries/libraries.md) for shared logic or [REST APIs](../../integration-with-systems/exposing_rest/intro.md) for shared data before separating the assets.
+Before grouping assets into portfolios, identify the service actions and shareable entities each app exposes and which apps consume them. Refactor cross-portfolio dependencies into [libraries](../../building-apps/libraries/libraries.md) for shared logic or [REST APIs](../../integration-with-systems/exposing_rest/intro.md) for shared data before separating the assets.
 
 ### Benefits
 
 Auditing dependencies up front avoids surprise breakages and reduces the need to move or restructure assets after creation, which ODC doesn't support natively.
 
-## Keep apps that share public elements in the same portfolio
+## Keep apps that use each other's shareable elements in the same portfolio
 
-Service actions and entities are portfolio-scoped. Apps that need to consume each other's public elements only work when they're in the same portfolio.
+Service actions and entities are portfolio-scoped. Apps that need to consume each other's shareable elements only work when they're in the same portfolio.
 
 ### Recommendations
 
-Map your apps to bounded contexts and keep apps in the same bounded context together in one portfolio. When in doubt, group apps that share service actions, public entities, or tightly coupled business logic.
+Map your apps to bounded contexts and keep apps in the same bounded context together in one portfolio. When in doubt, group apps that share service actions, shareable entities, or tightly coupled business logic.
 
 ### Benefits
 
@@ -65,7 +65,7 @@ Libraries are the only mechanism for sharing logic across portfolio boundaries. 
 
 ### Recommendations
 
-Move shared stateless functionality (UI components, validation rules, integration connectors, utility functions) into [libraries](../../building-apps/libraries/libraries.md). Any asset in any portfolio can consume a library.
+Move shared stateless functionality (UI components, validation rules, integration connectors, utility functions) into [libraries](../../building-apps/libraries/libraries.md). Assets in other portfolios can use a library unless its sharing rule doesn't allow them. For more information, refer to [Control element reuse with sharing rules](../sharing-rules/sharing-rules.md).
 
 ### Benefits
 

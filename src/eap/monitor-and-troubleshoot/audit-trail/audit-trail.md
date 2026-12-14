@@ -254,6 +254,12 @@ Get a detailed record of actions on your core app development resources, includi
 
 * DeleteMCPConnection
 
+### Sharing rule management
+
+Track changes to the sharing rules that decide which assets can use the shareable elements of other assets. This event is organization-scoped. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
+
+* Update sharing rules (`UpdateSharingRules`)
+
 ### Native mobile build management
 
 ODC tracks the following native mobile build and configuration actions:

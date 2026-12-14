@@ -7,7 +7,6 @@ tags:
   - Screens
   - Troubleshooting
   - Workflows
-
 locale: en-us
 guid: c8999d32-bc1f-4bea-86bf-271b07035672
 app_type: mobile apps, reactive web apps
@@ -42,11 +41,11 @@ The Impact Analysis report includes the following sections:
 
 * **General**: Inconsistencies such as name collisions.
 
-* **Workflows**: Inconsistencies related to workflows that depend on the asset you're deploying because they use one or more public elements.
+* **Workflows**: Inconsistencies related to workflows that depend on the asset you're deploying because they use one or more shareable elements.
 
-* **Producer**: Inconsistencies related to other assets from which the asset you're deploying uses one or more public elements, such as a service action.
+* **Producer**: Inconsistencies related to other assets from which the asset you're deploying uses one or more shareable elements, such as a service action.
 
-* **Consumer**: Inconsistencies related to other assets that depend on your deploying asset because they use one or more public elements, such as an entity.
+* **Consumer**: Inconsistencies related to other assets that depend on your deploying asset because they use one or more shareable elements, such as an entity.
 
 You can also see if the severity of the inconsistency is a blocker or a warning.
 
@@ -54,7 +53,7 @@ You can also see if the severity of the inconsistency is a blocker or a warning.
 
 * **Warnings** are inconsistencies that may cause runtime errors in your assets. Therefore, ODC runtime errors might occur if those parts of your code get used. The deployment might be OK if, for example, you are using feature toggles to hide the code or if the code is a work in progress that you know isn't reachable from your assets. Therefore, ODC doesn't block you from proceeding with the deployment.
 
-To learn more about reusing public elements across your assets, refer to [Reuse elements](../app-architecture/reuse-elements.md)
+To learn more about reusing shareable elements across your assets, refer to [Reuse elements](../app-architecture/reuse-elements.md).
 
 The following are the types of inconsistencies you might encounter. Each message includes a short description and instructions for fixing the inconsistency.
 
@@ -263,7 +262,7 @@ There is another asset deployed in the target stage with the same name as the on
 
 <div class="warning" markdown="1">
 
-This is a blocker for deploying your asset. To learn more about blockers, refer to [Impact analysis](deploy-apps.md#impact-analysis).
+This is a blocker for deploying your asset. To learn more about blockers, refer to [Understanding the impact analysis report](deploy-apps.md#understanding-the-impact-analysis-report).
 
 </div>
 
@@ -278,7 +277,7 @@ A common cause is two apps whose display names normalize to the same internal na
 
 ### Missing app
 
-The consumer asset uses public elements from the producer asset, but the producer asset is either not deployed in the target stage or was deleted from the stage. To fix this, you can either:
+The consumer asset uses shareable elements from the producer asset, but the producer asset is either not deployed in the target stage or was deleted from the stage. To fix this, you can either:
 
-* Remove the public elements from the consumer asset that are dependent on the missing app or library.
-* Add the missing public elements to the producer asset and publish the updates.
+* Remove the shareable elements from the consumer asset that are dependent on the missing app or library.
+* Add the missing shareable elements to the producer asset and publish the updates.

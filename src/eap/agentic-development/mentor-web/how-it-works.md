@@ -33,7 +33,9 @@ Use Mentor Web to turn requirements into a working app. To modify and extend an 
 
 <div class="info" markdown="1">
 
-In a multi-portfolio organization, Mentor generates the app in the portfolio you selected and can reference public elements from apps in that portfolio and libraries from any portfolio. For more information, refer to [Asset portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md).
+In a multi-portfolio organization, Mentor generates the app in the portfolio you selected. The app can use elements from assets in that portfolio and from libraries in any portfolio, when sharing rules allow it. For more information, refer to [Asset portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md).
+
+The generated app is a consumer like any other asset. Mentor references a shareable element only when the sharing rules of its producer let the generated app use it. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 </div>
 

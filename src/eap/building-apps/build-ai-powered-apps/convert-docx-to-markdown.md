@@ -38,9 +38,9 @@ When your app stores or receives files such as Word documents, PDFs, spreadsheet
 
 Before you convert documents, follow these steps:
 
-* Install the [**OmniDoc2MD**](https://www.outsystems.com/forge/component-overview/22443/omnidoc2md-odc) Forge component in your organization. For instructions, refer to [Install or update a Forge asset](../forge/install.md).
-* In ODC Studio, add all the [public elements](../libraries/use-public-elements.md) from **OmniDoc2MD** in the app or library where you implement the conversion.
-* If you plan to process extracted images, also add the **LoadZIP** and **GetFiles** public elements from the **Zip** source.
+* Install the [**OmniDoc2MD**](https://www.outsystems.com/forge/component-overview/22443/omnidoc2md-odc) Forge component in your organization. For instructions, refer to [Install or update a Forge asset](../forge/install.md). If sharing rules block the install, ask someone who holds the **Share elements** permission over the library.
+* In ODC Studio, add all the [shareable elements](../libraries/use-public-elements.md) from **OmniDoc2MD** in the app or library where you implement the conversion.
+* If you plan to process extracted images, also add the **LoadZIP** and **GetFiles** shareable elements from the **Zip** source.
 
 ## Convert a file to Markdown
 

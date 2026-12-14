@@ -132,11 +132,11 @@ For each app, identify:
 
 * Which service actions does it expose, and which apps consume them?
 
-* Which entities does it expose as public, and which apps read them?
+* Which entities does it make shareable, and which apps read them?
 
 * Which libraries does it consume?
 
-If an app consumes service actions or public entities from an app in a different portfolio, refactor the dependency by exposing the shared data or logic through a [REST API](../../integration-with-systems/exposing_rest/intro.md) in the data-owning app. Apps in other portfolios consume the REST API. Because REST APIs aren't authenticated by default, add authentication when exposing them across portfolios. For more information, refer to [Token-based authentication for exposed REST APIs](../../integration-with-systems/exposing_rest/token-based-auth-expose-dev-pattern.md).
+If an app consumes service actions or shareable entities from an app in a different portfolio, refactor the dependency by exposing the shared data or logic through a [REST API](../../integration-with-systems/exposing_rest/intro.md) in the data-owning app. Apps in other portfolios consume the REST API. Because REST APIs aren't authenticated by default, add authentication when exposing them across portfolios. For more information, refer to [Token-based authentication for exposed REST APIs](../../integration-with-systems/exposing_rest/token-based-auth-expose-dev-pattern.md).
 
 ### Library candidates
 
@@ -149,6 +149,8 @@ Based on the dependency audit, functionality that needs to be available across p
 * Validation logic and utility functions
 
 Functionality exposed through service actions in apps is only reusable within the same portfolio. Shared functionality that needs to be available across portfolios belongs in libraries.
+
+Assets in other portfolios can use a library unless its sharing rule doesn't allow them. For more information, refer to [Control element reuse with sharing rules](../sharing-rules/sharing-rules.md).
 
 ### Configuration planning
 
@@ -226,13 +228,15 @@ Before you start using the implementation in the target portfolio for an existin
 
 * Roles include the required portfolio level permissions in the target portfolio.
 
-* Cross-portfolio dependencies use libraries or REST APIs, not service actions or public entities from apps.
+* Cross-portfolio dependencies use libraries or REST APIs, not service actions or shareable entities from apps.
+
+* Each library is shared with the assets in other portfolios that use it.
 
 * Monitoring and code quality access is available for the target portfolio's stages.
 
 After you start using it, confirm the following:
 
-* Apps don't depend on service actions or public entities across portfolios.
+* Apps don't depend on service actions or shareable entities across portfolios.
 
 * Consumers use the intended library versions and REST API endpoints.
 

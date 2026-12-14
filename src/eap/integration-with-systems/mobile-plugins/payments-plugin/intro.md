@@ -24,6 +24,7 @@ coverage-type:
 topic:
   - payments-plugin-setup
   - trigger-payment-flow
+isautopublish: true
 ---
 
 # Payments plugin
@@ -48,7 +49,7 @@ The following is a high-level process describing how to add and configure the Pa
 
 * To prevent your app from crashing, do not use a plugin that's unavailable at runtime.
 
-* To learn how to install and reference a plugin in your OutSystems mobile apps and how to install a demo app, see [Installing a plugin and adding a public element to your app](../intro.md#installing-a-plugin-and-adding-a-public-element-to-your-app).
+* To learn how to install and reference a plugin in your OutSystems mobile apps and how to install a demo app, refer to [Install a plugin and use it in your app](../os-supported-plugins.md#install-a-plugin-and-use-it-in-your-app).
 
 </div>
 
@@ -192,7 +193,7 @@ To process payments with Stripe using an OutSystems implementation, complete the
    ![Screenshot of editing app details and downloading the Payments Plugin configuration as a JSON file](images/edit-app-details-and-download-configuration.png "Editing App Details and Downloading Configuration")
 
 1. In the ODC portal, in your Payments app, add the **PaymentsPluginConfiguration.json** file as a resource of your app.
-To add the file, click the Payments app and navigate to **Mobile distribution > Extensibility settings**. For detailed information about extensibility settings, refer to [Configure extensibility settings](../../../building-apps/mobile/configuring-mobile-apps.md#define-extensibility-settings)
+To add the file, click the Payments app and navigate to **Mobile distribution > Extensibility settings**. For detailed information about extensibility settings, refer to [Configure extensibility settings](../../../building-apps/mobile/configuring-mobile-apps.md#configure-extensibility-settings)
 
    <div class="info" markdown="1">
 

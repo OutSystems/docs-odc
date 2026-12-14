@@ -22,6 +22,7 @@ coverage-type:
   - apply
 topic:
   - translating-apps
+isautopublish: true
 ---
 
 # Translate your app
@@ -88,7 +89,7 @@ A language switcher lets your users change the language of the app. To create a 
 
     <div class="info" markdown="1">
 
-    If you can't find the **SetCurrentLocale** client action, you need to reference it first. Press **Ctrl+Q** to open the **Add public elements** window and search `SetCurrentLocale`. Select the **SetCurrentLocale** client action and click **Add**. You can now use the **SetCurrentLocale** client action in your app logic.
+    If you can't find the **SetCurrentLocale** client action, you need to reference it first. Press **Ctrl+Q** to open the **Add shared elements** window and search `SetCurrentLocale`. Select the **SetCurrentLocale** client action and click **Add**. You can now use the **SetCurrentLocale** client action in your app logic.
 
     ![Screenshot of the SetCurrentLocale client action being selected in the Add public elements window of ODC Studio](images/set-current-locale-add-public-elements-odcs.png "SetCurrentLocale in Add public elements")
 
@@ -137,13 +138,15 @@ Follow these steps to translate the text in Static Entities and show the transla
     <div class="info" markdown="1">
 
     Translations for static entity records are defined in the app or library that holds the static entity
-    records. The static entity records and the translations can then be referenced in other apps.
+    records. Other apps can use the static entity records and the translations when the static entity is shareable and the app or library that holds it is shared with them.
 
     </div>
 
 1. In the logic, to switch the locale, add **Refresh Data** just after the **SetCurrentLocale** action and select the Static Entity.
 
     ![Screenshot showing the refresh of static entity data after changing the locale in ODC Studio](images/static-entity-refresh-ss.png "Refreshing Static Entity Data")
+
+For more information about sharing static entities with other apps, refer to [Control element reuse with sharing rules](../../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 ## Switching back to the default language
 

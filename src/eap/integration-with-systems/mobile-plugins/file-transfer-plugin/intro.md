@@ -33,7 +33,7 @@ The File Transfer plugin lets you download and upload files in your Mobile App o
 
 The File Transfer plugin also has a progress update for transfers that take longer, for example video, music, and large images.
 
-The plugin can currently handle files up to [maximum size](../../../getting-started/system-requirements.md#upload-request-size). Larger files will be rejected with an error.
+The plugin can currently handle files up to [maximum size](../../../getting-started/system-requirements.md#platform-limits). Larger files will be rejected with an error.
 
 <div class="info" markdown="1">
 
@@ -45,7 +45,7 @@ See [Installing plugins](../intro.md) to learn how to install and reference a pl
 
 To add the File Transfer plugin to your app, follow these steps:
 
-1. Install the **FileTransfer** plugin and reference it in your app. For detailed instructions, refer to [Installing a plugin and adding a public element to your app](../intro.md#installing-a-plugin-and-adding-a-public-element-to-your-app).
+1. Install the **FileTransfer** plugin and reference it in your app. For detailed instructions, refer to [Install a plugin and use it in your app](../os-supported-plugins.md#install-a-plugin-and-use-it-in-your-app).
 
 1. Open ODC Studio.
 

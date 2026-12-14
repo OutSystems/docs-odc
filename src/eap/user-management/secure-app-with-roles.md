@@ -48,7 +48,7 @@ This is an overview of how to use roles:
 1. In the ODC Portal, assign end-user roles to users per app and stage (for example, **Development**, **QA** or **Production**).
 1. In ODC Studio, use end-user roles in your logic to control what end-users can do or access. You can also grant and revoke roles programmatically.
 
-![Diagram illustrating the process of using roles in OutSystems Developer Cloud](images/overview-how-to-use-roles-diag.png "How you can use roles")
+![Diagram illustrating the process of using roles in OutSystems Developer Cloud](images/overview-how-to-use-roles-diag.png "End-user role management process")
 
 You can also use the ODC [User management REST APIs](../reference/apis/identity-v1.md) to manage users and access programmatically. For detailed information about how to use these APIs, refer to [Getting started](../reference/apis/public-rest-apis/getting-started.md).
 
@@ -58,10 +58,12 @@ To create end-user roles in ODC Studio, follow these steps:
 
 1. In the **Logic** tab, right-click the **Roles** folder, and select **Add Role**.
 1. In the new role properties, enter **Name** and **Description**.
-1. If you want the role to be available in other apps or libraries, set **Public** to `Yes`. The default is `No`.
+1. If you want other apps or libraries to be able to use the role, set **Shareable** to `Yes`. The default is `No`.
 1. Publish the app so the role appears in the ODC Portal.
 
 When you create a role, ODC Studio creates a set of related actions you can use to [manage roles](#manage-roles-in-app-runtime) during runtime.
+
+A shareable role is a shareable element. A sharing rule decides which assets can use the shareable elements of another asset. For more information, refer to [Control element reuse with sharing rules](../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 ### Assign end-user roles to users
 
@@ -87,7 +89,7 @@ After you assign roles to your end-users, you can:
 * Restrict access to data
 * Restrict logic flows
 
-![Diagram showing how to control access in your app with end-user roles](images/control-access-in-your-app-end-user-roles-diag.png "Control access in your app")
+![Diagram showing how to control access in your app with end-user roles](images/control-access-in-your-app-end-user-roles-diag.png "End-user role access controls")
 
 ### Understanding role updates
 
@@ -110,7 +112,7 @@ Logged-in users need to log out and log back in for changes in their assigned ro
 To allow only users with a certain role to access a screen in ODC Studio, you need to [create the role first](#create-end-user-roles). You can then allow only registered users to access screens in the app, which is a [best practice to protect your screens](../building-apps/ui/creating-screens/best-practices-screens.md#roles).
 
 1. In the **Interface** > **Elements** tabs, select the screen.
-1. From the screen properties, from the **Accessible by** dropdown, select **Authenticated users**. The **Authorization** section lists all roles set as **public** in the apps of your organization.
+1. From the screen properties, from the **Accessible by** dropdown, select **Authenticated users**. The **Authorization** section lists the end-user roles of the app and the shareable roles that other apps share with it.
 1. In the **Authorization** section, select the checkbox of at least one end-user role to grant access to the screen.
 
 ### Restrict logic flows

@@ -280,7 +280,10 @@ Once you have the SOAP zip file, [upload and publish the external logic](intro.m
 
 After uploading the SOAP web service to ODC, create an application called `SOAP Demo` in ODC Studio to test the web service.
 
-1. Click the **Logic tab**, right-click the top Server action, and select the option to **Add a public element**. Then inside **All sources**, search for a dependency called `SOAP` and select the **Add**, **Subtract** actions and the **Numbers** structure.
+1. Click the **Logic tab**, right-click the top Server action, and select **Add shared elements**. Then inside **All sources**, search for a dependency called `SOAP` and select the **Add**, **Subtract** actions and the **Numbers** structure.
+
+    In **Add shared elements**, ODC Studio offers only the elements the asset is allowed to use, so the SOAP Demo app finds the SOAP library unless your organization's sharing rules exclude it.
+
    ![Screenshot showing the process of adding public elements in OutSystems Developer Cloud Studio](images/add-public-elements-odcs.png "Adding Public Elements in ODC Studio")
 
 1. Create a screen and name it `Calculator` with two inputs. Set both local variables as integers, name them `NumA` and `NumB`. Place a plus sign (+) between these two inputs and an equal sign (=) after the last input.

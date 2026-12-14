@@ -35,7 +35,7 @@ isautopublish: true
 ---
 # Publishing your assets
 
-In OutSystems Developer Cloud (ODC), publishing stores a revision of your asset and builds that revision for the Development stage. What happens next depends on the asset type. You deploy apps and workflows to other stages, and you release libraries so that other assets consume them.
+In OutSystems Developer Cloud (ODC), publishing stores a revision of your asset and builds that revision for the Development stage. What happens next depends on the asset type. You deploy apps and workflows to other stages, and you release libraries so that other assets can consume them.
 
 This article defines the lifecycle concepts that apply across all ODC asset types: apps, agentic apps, libraries, and workflows.
 
@@ -75,6 +75,10 @@ Every asset type starts with a publish and a revision. After that, apps and work
 | Agentic app | Same as apps. | Same as apps. | Same release build promotion. Deploy agentic apps before dependent workflows. For more information, refer to [Deployment considerations for agentic apps](../../deploying-apps/deploy-apps.md#deploy-agentic). |
 | Library | Increments on publish. The number is immutable. | Set in the ODC Portal when you release the library. A release also requires release notes. | Inside its consumers. ODC merges the library's package into the container of each asset that consumes it. |
 | Workflow | Multiple revisions run per stage at once. Each instance finishes on the revision that created it. | Set in the ODC Portal when you deploy to Production. | Release build promoted across stages. Multiple revisions coexist on one stage, each with its own version. |
+
+## Publishing and sharing rules
+
+Sharing rules apply when you publish. A change to a rule doesn't affect an app that's already published. For more information, refer to [Sharing rules when you publish, clone, and install](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md).
 
 ## Related pages
 

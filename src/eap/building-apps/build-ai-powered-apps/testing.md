@@ -22,6 +22,7 @@ tags:
 outsystems-tools:
   - odc studio
 helpids:
+isautopublish: true
 ---
 # Test agentic apps
 
@@ -65,6 +66,8 @@ If another app in the same stage already consumes your agent app's service actio
 
 When using your own app, the service action parameters don't need to follow any specific naming convention.
 
+**Test agent** lists only the apps that the agent app is shared with. For more information, refer to [Try Library and Test Agent](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md#try-library).
+
 #### Data safety in testing
 
 Testing occurs within the development environment. ODC Studio doesn't connect to production environments or production data.
@@ -86,11 +89,11 @@ You can include more parameters in your service action as needed.
 
 ## Choose a service action to test
 
-After you select which app to use for testing, ODC determines which public service action to connect to.
+After you select which app to use for testing, ODC determines which shareable service action to connect to.
 
-* **If your agentic app has one public service action**: The selected app launches in a new browser tab, ready to test that action.
+* **If your agentic app has one shareable service action**: The selected app launches in a new browser tab, ready to test that action.
 
-* **If your agentic app has multiple public service actions**: A dialog appears in ODC Studio prompting you to choose one. After your selection, the selected app launches in a new browser tab.
+* **If your agentic app has multiple shareable service actions**: A dialog appears in ODC Studio prompting you to choose one. After your selection, the selected app launches in a new browser tab.
 
 ## Test your changes
 

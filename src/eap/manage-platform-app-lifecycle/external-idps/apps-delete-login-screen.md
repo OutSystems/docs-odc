@@ -80,7 +80,7 @@ If you choose the redirect-to-external-provider scenario, modify the main user l
 
 1. In the branch that redirects to the external provider, add the **GetMyIdentityProvider** server action you created after the **Decision**.
 
-1. Add the **GetExternalLoginURL** [public element](../../building-apps/libraries/use-public-elements.md) after the **GetMyIdentityProvider** server action.
+1. Add the **GetExternalLoginURL** [shared element](../../building-apps/libraries/use-public-elements.md) after the **GetMyIdentityProvider** server action.
 
 1. In the **GetExternalLoginURL** properties, set the **IdentityProvider** to `GetMyIdentityProvider.MyIdentityProvider`.
 
@@ -112,7 +112,7 @@ If you chose the redirect-to-external-provider scenario, to modify the user info
 
 1. Add the **GetMyIdentityProvider** wrapper client action you created after the **LastRequest** element.
 
-1. Add the **GetExternalLoginURL** [public element](../../building-apps/libraries/use-public-elements.md) after the **GetMyIdentityProvider** run client action, and in its properties, set the **IdentityProvider** to `GetMyIdentityProvider.MyIdentityProvider`.
+1. Add the **GetExternalLoginURL** [shared element](../../building-apps/libraries/use-public-elements.md) after the **GetMyIdentityProvider** run client action, and in its properties, set the **IdentityProvider** to `GetMyIdentityProvider.MyIdentityProvider`.
 
 1. Drag a **Destination** element on top of the **End** element, select **RedirectToURL**, and set its **URL** property to `GetExternalLoginURL.ExternalLoginURL`.
 
@@ -130,7 +130,7 @@ If you chose the redirect-to-external-provider scenario, to modify the user info
 
     ![Flow diagram showing the built-in provider logout process.](images/clientlogout-odcs.png "ClientLogout")
 
-1. Add the **GetExternalLogoutURL** [public element](../../building-apps/libraries/use-public-elements.md) after the **Start** element.
+1. Add the **GetExternalLogoutURL** [shared element](../../building-apps/libraries/use-public-elements.md) after the **Start** element.
 
 1. In the **RedirectToURL** **Destination** properties, set the **URL** to `GetExternalLogoutURL.ExternalLogoutURL`. The app redirects the user to this URL to perform the logout.
 

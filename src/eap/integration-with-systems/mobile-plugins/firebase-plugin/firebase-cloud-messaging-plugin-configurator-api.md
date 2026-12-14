@@ -25,6 +25,7 @@ topic:
   - cloud-messaging-actions
   - cloud-messaging-apis
   - cloud-messaging-limitations
+isautopublish: true
 ---
 
 # Firebase Cloud Messaging plugin using configurator APIs
@@ -67,7 +68,7 @@ Following is a high-level process describing how to implement and manage the not
 
 <div class="info" markdown="1">
 
-To learn how to install and reference a plugin in your OutSystems apps, and how to install a sample app, see [Installing a plugin and adding a public element to your app](../intro.md#installing-a-plugin-and-adding-a-public-element-to-your-app). To use this plugin, verify your app meets all the [Firebase prerequisites](intro.md#prerequisites).
+To learn how to install and reference a plugin in your OutSystems apps, and how to install a sample app, refer to [Install a plugin and use it in your app](../os-supported-plugins.md#install-a-plugin-and-use-it-in-your-app). To use this plugin, verify your app meets all the [Firebase prerequisites](intro.md#prerequisites).
 
 </div>
 

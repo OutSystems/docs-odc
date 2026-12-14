@@ -23,7 +23,8 @@ topic:
   - finish-user-registration
   - passwords
   - validate-password-confirmation
-helpids: 
+helpids:
+isautopublish: true
 ---
 
 # Create a verification code and password verification form
@@ -140,7 +141,7 @@ To update the verification form, follow these steps:
 
     1. For the **On Click** event, select **New Client Action** from the dropdown and name it `FinishRegistration`.
 1. In the new **FinishRegistration** action, delete the **If** element. Drag an **Assign** widget after the **Start** element, and assign the `IsExecuting` variable to `True`.
-1. Add the **FinishUserRegistration** [public element](../../libraries/use-public-elements.md) after the **Assign** element, and set the **Email** property to `UserEmail`, the **Password** property to `Password`, and the **VerificationCode** property to `VerificationCode`.
+1. Add the **FinishUserRegistration** [shared element](../../libraries/use-public-elements.md) after the **Assign** element, and set the **Email** property to `UserEmail`, the **Password** property to `Password`, and the **VerificationCode** property to `VerificationCode`.
 
     ![Screenshot depicting the logic creation for finishing the registration flow in ODC Studio](images/finish-registration-odcs.png "Create the Logic to Finish the Registration Flow")
 

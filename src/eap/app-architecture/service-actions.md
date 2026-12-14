@@ -51,19 +51,19 @@ Benefits of using service actions include:
 
 ## Exposing service actions
 
-In ODC, a **service action** is a REST-based remote call to another process. It works similarly to a public server action.
+In ODC, a **service action** is a REST-based remote call to another process. It works similarly to a server action that other assets can use.
 
 Exposing a service action generates a [weak dependency](../building-apps/reuse/intro.md#weak-dependencies) from the consumer to the producer app, in a **loosely-coupled** way.
 
 Each time the implementation of an exposed service action changes, that change takes effect immediately in the consumer apps.
 
-In a multi-portfolio organization, service actions exposed by apps are available only within the same portfolio. To share logic across portfolios, use [libraries](../building-apps/libraries/libraries.md) or expose [REST APIs](../integration-with-systems/exposing_rest/intro.md).
+A service action is always shareable. Assets in the same portfolio as the app can use its service actions when a sharing rule allows it. To share logic across portfolios, use [libraries](../building-apps/libraries/libraries.md) or expose [REST APIs](../integration-with-systems/exposing_rest/intro.md). For more information about sharing rules, refer to [Control element reuse with sharing rules](../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 Service actions mix the advantages of loosely-coupled REST API methods with the Rapid Application Delivery (RAD) capabilities of tightly-coupled Server Actions:
 
-* Findability: When you publish an app with a service action, the service action becomes available to consumers in the internal catalog of reusable elements in the **Add public elements** window. In a multi-portfolio organization, the list includes service actions from apps only in the portfolio of the asset you're editing.
+* Findability: When you publish an app with a service action, consumers find the service action in the internal catalog of reusable elements in the **Add shared elements** window.
 
-* Impact analysis: OutSystems calculates the impact of changing the signature of a service action and shows it in the **Add public elements** window. This helps you decide whether to create a new version of your service or confirm that your changes have no impact on consumers.
+* Impact analysis: OutSystems calculates the impact of changing the signature of a service action and shows it in the **Add shared elements** window. This helps you decide whether to create a new version of your service or confirm that your changes have no impact on consumers.
 
 * Strong typing: Just like Server Actions, service actions are strongly typed logic elements. You can use entities and structures in service action signatures.
 
@@ -94,6 +94,8 @@ Follow these best practices to create efficient, maintainable, and reusable serv
 For more information about reuse approaches and cross-portfolio alternatives to service actions, refer to:
 
 * [Reuse elements across apps](reuse-elements.md)
+
+* [Control element reuse with sharing rules](../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md)
 
 * [Understand strong and weak dependencies](../building-apps/reuse/intro.md)
 

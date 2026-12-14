@@ -166,7 +166,7 @@ If you chose the modify the login screen scenario, to modify the user info bar l
 
 1. Add the **GetMyIdentityProvider** wrapper client action you created after the **LastRequest** **Destination** element.
 
-1. Add the **GetExternalLoginURL** [public element](../../building-apps/libraries/use-public-elements.md) after the **GetMyIdentityProvider** element.
+1. Add the **GetExternalLoginURL** [shared element](../../building-apps/libraries/use-public-elements.md) after the **GetMyIdentityProvider** element.
 
 1. In the **GetExternalLoginURL** properties, set the **IdentityProvider** to `GetMyIdentityProvider.MyIdentityProvider`.
 
@@ -186,7 +186,7 @@ If you chose the modify the login screen scenario, to modify the user info bar l
 
 1. Add an **If** element after the **IsExternalUser** action, and in its properties, set the **Condition** to `IsExternalUser.IsExternalUser=True`.
 
-1. Add the **GetExternalLogoutURL** [public element](../../building-apps/libraries/use-public-elements.md) in the **True** branch, to the right of the **If** element.
+1. Add the **GetExternalLogoutURL** [shared element](../../building-apps/libraries/use-public-elements.md) in the **True** branch, to the right of the **If** element.
 
 1. Add an **Assign** element in the **True** branch, to the right of the **GetExternalLogoutURL** action, and another **Assign** element in the **False** branch, to the right of the **Logout** action.
 

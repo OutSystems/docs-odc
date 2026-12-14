@@ -64,7 +64,7 @@ The following permission categories are portfolio level:
 
 * **Portfolio management** (Manage portfolio, View stage, Manage stage)
 
-* **Asset management** (Open, Create, Debug, Change, Delete)
+* **Asset management** (Open, Create, Debug, Change, Delete, Share elements)
 
 * **Mentor** (Use)
 

@@ -110,7 +110,9 @@ graph TD
 
 All solutions install from Forge in the same way. After installation, the **Solutions console** in the **ODC Portal** groups the solution's components. It shows solution metadata and documentation, and allows tracking components together.
 
-For more information, refer to [Install and manage a solution](install-and-manage-solutions.md).
+After installation, your organization's sharing rules govern components and dependencies like any other asset. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
+
+For more information about installing solutions, refer to [Install and manage a solution](install-and-manage-solutions.md).
 
 ## Agentic industry solutions
 

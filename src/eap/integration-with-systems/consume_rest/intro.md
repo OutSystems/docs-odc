@@ -34,11 +34,11 @@ To use the REST APIs in your app, you must consume the APIs in ODC Studio.
 
 <div class="info" markdown="1">
 
-In a multi-portfolio organization, apps in different portfolios don't share public elements from apps (service actions, entities). REST APIs are a common way to share data across portfolios.
+In a multi-portfolio organization, apps in different portfolios can't use the shareable elements of each other (service actions, entities). REST APIs are a common way to share data across portfolios. Within a portfolio, a sharing rule decides which assets can use the shareable elements of an app.
 
 To adopt a REST API across portfolios for an existing flow, publish the app that exposes the API, update the consuming apps, and validate the flow in each stage before you stop using the previous implementation.
 
-For more information, refer to [Asset portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md#whats-shared-and-portfolio-scoped) and [Portfolio planning and setup](../../manage-platform-app-lifecycle/portfolios/portfolios-plan.md#putting-the-plan-into-action).
+For more information, refer to [Asset portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md#whats-shared-and-portfolio-scoped), [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md), and [Portfolio planning and setup](../../manage-platform-app-lifecycle/portfolios/portfolios-plan.md#putting-the-plan-into-action).
 
 </div>
 

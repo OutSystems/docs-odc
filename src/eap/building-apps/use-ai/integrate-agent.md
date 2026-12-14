@@ -20,6 +20,7 @@ coverage-type:
   - apply
 topic:
   - configure-callagent
+isautopublish: true
 ---
 
 # Integrate agent into your app
@@ -40,8 +41,7 @@ To integrate the agent into your app, follow these steps:
 
 1. Access the app that you want to integrate the agent into.
 
-1. Navigate to the **Add public elements** icon on the top toolbar of ODC Studio or use the **Ctrl+Q** shortcut.
-The public elements page  displays.
+1. Navigate to the **Add shared elements** icon on the top toolbar of ODC Studio or use the **Ctrl+Q** shortcut.
 
 1. Search for **AI Agent Builder** and add the **CallAgent** service action.
 

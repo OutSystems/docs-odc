@@ -142,7 +142,7 @@ For plugin methods that return a complex object, serialize the result to a JSON 
 
 ## Step 4: Use the mobile library in the app
 
-Create an app that uses the **Barcode Plugin**. [Add the mobile library](../../../building-apps/libraries/use-public-elements.md) in the app. In the app, call the client action and display its output.
+Create an app that uses the **Barcode Plugin**. In ODC Studio, use **Add shared elements** to [add the client action from the library](../../../building-apps/libraries/use-public-elements.md) to the app. In the app, call the client action and display its output.
 
 ## Step 5: Create a mobile package
 

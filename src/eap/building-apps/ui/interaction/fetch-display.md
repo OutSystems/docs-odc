@@ -23,6 +23,7 @@ coverage-type:
 topic:
   - fetch-screen-data
   - set-up-list-widget
+isautopublish: true
 ---
 
 # Fetch and display data from the database in OutSystems
@@ -48,7 +49,7 @@ This is an example of getting data with an aggregate to a screen. Both Aggregate
 
     ![Screenshot of the New Screen window in ODC Studio with steps to create an empty screen named Home](images/new-screen-ss.png "Creating a New Screen in ODC Studio")
 
-1. Add data sources to your app by referencing some Entities in the **Public Elements** window (**Ctrl+Q**). Once you reference Entities, they're available in ODC Studio under **Data** > **Entities** > **Database**.
+1. Add data sources to your app by referencing some Entities in the **Add shared elements** window (**Ctrl+Q**). Once you reference Entities, they're available in ODC Studio under **Data** > **Entities** > **Database**.
 
     ![Screenshot showing how to reference Entities in ODC Studio under the Data section](images/database-entities-ss.png "Database Entities in ODC Studio")
 

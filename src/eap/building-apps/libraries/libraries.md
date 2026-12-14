@@ -45,9 +45,7 @@ Common use cases for libraries include:
 
   ![Diagram illustrating the concept of libraries in OutSystems Developer Cloud as repositories of reusable UI and logic elements.](images/libraries-diag.png "ODC Libraries Conceptual Diagram")
 
-In a multi-portfolio organization, libraries are the primary mechanism for sharing logic across portfolios. Unlike public elements from apps (such as service actions and entities), which are available only within the same portfolio, libraries are reusable across all portfolios in your organization. For more information, refer to [Development with multiple portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-develop.md).
-
-<!-- TODO: Add cross-portfolio libraries diagram here showing libraries consumed by apps in different portfolios. -->
+Only libraries can be used across portfolios. Other assets can share their elements only with assets in their own portfolio, so libraries are the primary mechanism for sharing logic across portfolios. A sharing rule decides which assets can use the shareable elements of a library. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md) and [Development with multiple portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-develop.md).
 
 OutSystems Developer Cloud (ODC) elevates the general-purpose library and mobile library to  top-level assets. They exist at the same level as web apps and mobile apps and have an independent lifecycle. For detailed information about how to think about libraries in the context of your app's architecture, refer to [App Architecture](../../app-architecture/intro.md#libraries-in-odc--libraries-).
 
@@ -105,13 +103,13 @@ The concept of versioning is core to the development lifecycle of a library, for
 
 After you publish and test a library in ODC Studio, its revision number automatically increments by one. This number serves as a snapshot of the library's development at a particular point. The number is immutable and works the same way as the revision number of an app. At this point in the lifecycle, any published changes aren't available to other apps and libraries in your organization.
 
-Conversely, you set the version number during a library's release and it represents a stable, consumable state of the library. When you release, the accumulated changes become available to other apps and libraries in your organization. The version number is a stable identifier that persists, marking the mature instances of the library.
+Conversely, you set the version number during a library's release and it represents a stable, consumable state of the library. When you release, the accumulated changes become available to the apps and libraries that can use the library. The version number is a stable identifier that persists, marking the mature instances of the library.
 
 Understanding the distinction and impact of revision and version numbers is key. Proper versioning ensures that changes in a library don't disrupt its consumers, allowing developers to modify libraries without inadvertently affecting dependent apps. Consuming a library at a specific version is important for maintaining app stability and reliability, enabling controlled and gradual adaptations to changes and reducing the risks associated with updates.
 
 ### Test a revision of a library {#test-a-revision-of-a-library}
 
-After creating a library, you can test it by publishing the library. When you publish your library, pop-up dialog displays an option to test a library inside an app. You can create a new app or use an existing app to test the library. All public elements from the library are available in the app. While the test app is opened in ODC Studio, after every new publish of the library, the app is updated to the latest library revision. All public elements are added to the app.
+After creating a library, you can test it by publishing the library. When you publish your library, pop-up dialog displays an option to test a library inside an app. You can create a new app or use an existing app to test the library. The list of existing apps shows only the apps the library is shared with. If the app you want isn't listed, refer to [Try Library and Test Agent](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md#try-library). All shareable elements from the library are available in the test app. While the test app is opened in ODC Studio, after every new publish of the library, the app is updated to the latest library revision. All shareable elements are added to the app.
 
 <div class="info" markdown="1">
 
@@ -139,13 +137,13 @@ To locate your library, go to the ODC Portal and select **Apps** from the Naviga
 
 <div class="info" markdown="1">
 
-You must release the first version of a library for the library's elements to be accessible in all apps or libraries in your organization.
+You must release the first version of a library before other assets can use its shareable elements.
 
 </div>
 
 To update or learn more about a library, locate a library and click the three dots on the top right. You can edit the library in ODC Studio or review the details for this library. When you select **View details**, a screen displays the revision number, the date the library was published, and by whom.
 
-If this library was never released, a message displays informing you the library was never released and that it’s available to release. Releasing a library makes its elements available to other apps and libraries in your organization. Apps and libraries that consume public elements from a given library are referred to as its consumers. New consumers have access to the elements in the library. Existing consumers can update to the new release and access new or changed elements.
+If this library was never released, a message displays informing you the library was never released and that it’s available to release. Releasing a library makes its shareable elements available to the assets that sharing rules allow to use them. Apps and libraries that consume shareable elements from a given library are referred to as its consumers. New consumers that sharing rules allow have access to the elements in the library. Existing consumers can update to the new release and access new or changed elements.
 
 To release the library, click the **Release library** button.
 

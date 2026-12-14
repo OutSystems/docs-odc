@@ -47,9 +47,9 @@ In ODC you can only have weak dependencies between apps. You create weak depende
 
 * Consuming service actions or entities from another app. For example, a service action from another app to read or write data in the database.
 
-* Consuming data from another app using public entities.
+* Consuming data from another app using shareable entities.
 
-In a multi-portfolio organization, you can reuse public elements from apps, such as service actions and entities, only within the same portfolio. Libraries and external libraries are reusable across portfolios.
+A sharing rule decides which assets can use the shareable elements of another asset. For more information, refer to [Control element reuse with sharing rules](../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 When you publish an app, the runtime is packaged into a container.
 
@@ -77,7 +77,9 @@ For a detailed explanation of how to create, configure, and integrate agentic ap
 
 Libraries let you share code between apps. Libraries work similarly to packages such as NuGet in .NET or npm in JavaScript. Libraries keep the elements centralized, reducing maintenance cost and promoting ownership.
 
-In a multi-portfolio organization and you need functionality available across portfolios, implement that functionality in a library. Apps and their public elements (including service actions and entities) are available only within the same portfolio, so cross-portfolio integration requires libraries or external libraries.
+Across portfolios, use libraries for shared logic and REST APIs for shared data.
+
+To limit a library to specific assets, teams, or portfolios, create a sharing rule for it. For more information, refer to [Manage sharing rules](../manage-platform-app-lifecycle/sharing-rules/manage-sharing-rules.md).
 
 ODC supports the following types of libraries:
 
@@ -120,6 +122,8 @@ For more information about designing your architecture and understanding reuse, 
 * [Design a well-architected app](recommended-architecture.md)
 
 * [Reuse elements across apps](reuse-elements.md)
+
+* [Control element reuse with sharing rules](../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md)
 
 * [Understand strong and weak dependencies](../building-apps/reuse/intro.md)
 

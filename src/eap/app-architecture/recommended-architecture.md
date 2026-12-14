@@ -180,7 +180,7 @@ When more than one team works on the same app, teams lose independence and clear
 
 ![Diagram depicting the challenges of having multiple teams working on a single app](images/more-teams-one-app-diag.png "More Teams One App Diagram")
 
-A more distributed approach addresses this scenario by splitting bounded contexts across multiple apps so teams can own and release apps independently. This increases architecture complexity because changes in one app can impact other apps that consume its services. Development best practices help you reduce that impact. In a multi-portfolio organization, refer to [App architecture with multiple portfolios](../manage-platform-app-lifecycle/portfolios/portfolios-app-architecture.md) for guidance on sharing across portfolio boundaries.
+A more distributed approach addresses this scenario by splitting bounded contexts across multiple apps so teams can own and release apps independently. This increases architecture complexity because changes in one app can impact other apps that consume its services. Development best practices help you reduce that impact. To limit which assets can use the shareable elements of an app or library, use sharing rules. For more information, refer to [Control element reuse with sharing rules](../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md). In a multi-portfolio organization, refer to [App architecture with multiple portfolios](../manage-platform-app-lifecycle/portfolios/portfolios-app-architecture.md) for guidance on sharing across portfolio boundaries.
 
 ![Diagram suggesting a distributed approach to app development for independent ownership and release cycles](images/distributed-approach-diag.png "Distributed Approach Diagram")
 
@@ -188,7 +188,7 @@ A more distributed approach addresses this scenario by splitting bounded context
 
 Now that you understand the best practices that support a proper development flow and release cycle, you can assemble your architecture.
 
-Start by mapping your business owners and sponsors to your bounded contexts based on your organizational structure and what you learn from stakeholders. Then map bounded contexts to the apps and libraries that implement them. In a multi-portfolio organization, refer to [App architecture with multiple portfolios](../manage-platform-app-lifecycle/portfolios/portfolios-app-architecture.md) for guidance on mapping bounded contexts to portfolios and designing cross-portfolio reuse.
+Start by mapping your business owners and sponsors to your bounded contexts based on your organizational structure and what you learn from stakeholders. Then map bounded contexts to the apps and libraries that implement them. For each app and library that others reuse, decide which assets can use its shareable elements, and create a sharing rule when reuse must not be open to the whole organization. In a multi-portfolio organization, refer to [App architecture with multiple portfolios](../manage-platform-app-lifecycle/portfolios/portfolios-app-architecture.md) for guidance on mapping bounded contexts to portfolios and designing cross-portfolio reuse.
 
 The goal is to ensure the right balance between cohesion and loose coupling. This helps you reduce development effort and architecture complexity while maintaining development lifecycle independence between apps and teams.
 
@@ -229,6 +229,8 @@ For more information about ODC architecture, reuse, and integrations, refer to:
 * [Libraries](../building-apps/libraries/libraries.md)
 
 * [Integration with external systems](../integration-with-systems/intro.md)
+
+* [Control element reuse with sharing rules](../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md)
 
 * [Asset portfolios](../manage-platform-app-lifecycle/portfolios/portfolios-overview.md)
 

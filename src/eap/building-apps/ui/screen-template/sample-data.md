@@ -23,6 +23,7 @@ topic:
   - import-sample-data
   - reference-sample-data
   - reset-sample-data
+isautopublish: true
 ---
 
 # Sample data
@@ -31,9 +32,9 @@ Sample data consists of example records from various domains. **Screen Templates
 
 ## Referencing sample data in apps
 
-To reference sample data, add the desired public elements from the OutSystems Sample Data app to your app, as described below:
+To reference sample data, add the shareable elements you need from the OutSystems Sample Data app to your app, as described below:
 
-1. Click **Add public elements** icon in the ODC Studio toolbar (or press CTRL+Q) to open the selection window.
+1. Click the **Add shared elements** icon in the ODC Studio toolbar (or press CTRL+Q) to open the selection window.
 
     ![ODC Studio toolbar with the Add public elements icon highlighted.](images/add-public-elements.png "Add Public Elements Icon in ODC Studio")
 
@@ -41,7 +42,7 @@ To reference sample data, add the desired public elements from the OutSystems Sa
 
     ![Selection window showing OutSystems Sample Data with various public elements listed.](images/add-sample-data-public-elements.png "Selection Window for OutSystems Sample Data")
 
-1. You can select all the public elements available or just the ones you want. Then click **Add** to confirm and close the selection window.
+1. You can select all the shareable elements available or just the ones you want. Then click **Add** to confirm and close the selection window.
 
 The Entities are available in the **Data** tab, and the Actions are available in the **Logic** tab in ODC Studio.
 
@@ -49,7 +50,7 @@ The Entities are available in the **Data** tab, and the Actions are available in
 
 The OutSystems Sample Data app provides a collection of public APIs that let you export original data, import your sample data, and reset the sample data.
 
-Sample data entities are public so you can create a custom back office.
+You can use the sample data entities in your own app, for example to create a custom back office.
 
 ### Import your sample data
 

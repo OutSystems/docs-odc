@@ -155,4 +155,4 @@ Deleting a knowledge base permanently removes it from every stage, with its uplo
 
 ## Call a knowledge base from an app
 
-For every knowledge base that you create and publish in the ODC Portal, the platform generates a `SearchKB<KnowledgeBaseName>` server action that you add to your app in ODC Studio. To add and call the action, refer to [Add semantic search to your app](../semantic-search/add-semantic-search.md).
+For every knowledge base that you create and publish in the ODC Portal, the platform generates a `SearchKB<KnowledgeBaseName>` server action that you add to your app in ODC Studio as a shareable element. If an element isn't offered, refer to [Why an element is missing from the Add shared elements window](../../../manage-platform-app-lifecycle/sharing-rules/troubleshoot-sharing-rules.md#missing-element). To add and call the action, refer to [Add semantic search to your app](../semantic-search/add-semantic-search.md).

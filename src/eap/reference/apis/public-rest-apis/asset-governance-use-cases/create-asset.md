@@ -111,6 +111,8 @@ To create an asset based on a template, follow these steps:
 
 To add a new asset to a team, create the asset first, and then add it to the team with the [`PATCH /teams/{key}/assets`](../../identity-v1.md#patch-/teams/-key-/assets) endpoint. An asset belongs to at most one team. If another team already owns the asset, the request fails with a 409 error, so remove the asset from that team first, in a separate call.
 
+A new asset that belongs to no team inherits the base rule of its portfolio, and then the organization base rule. After you add it to a team, it inherits the base rule of the team instead. For more information, refer to [Team and portfolio base rules](../../../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md#team-portfolio-rules).
+
 ## Next steps
 
 * [Manage asset permissions](manage-asset-permissions.md)

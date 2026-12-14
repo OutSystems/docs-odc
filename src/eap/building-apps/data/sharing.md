@@ -67,9 +67,11 @@ To manipulate entity data, you create a server action. You can use a server acti
 
 ## Sharing data between OutSystems apps
 
-You share an entity from your producer app by setting its public flag to **Yes**. You can then use entities for read-only purposes in consumer apps. To write to a shared entity from another app, you create a service action in the producer app.
+You share an entity from your producer app by setting its **Shareable** property to **Yes**. A sharing rule on the producer app then decides which apps can use the entity. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
-In a [multi-portfolio organization](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md), entities and service actions from apps are available only within the same portfolio. To share data across portfolios, expose a [REST API](../../integration-with-systems/exposing_rest/intro.md) from the data-owning app.
+Consumer apps can then use the entities for read-only purposes. To write to a shared entity from another app, you create a service action in the producer app.
+
+In a [multi-portfolio organization](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md), entities and service actions from apps can be shared only with assets in the same portfolio. To share data across portfolios, expose a [REST API](../../integration-with-systems/exposing_rest/intro.md) from the data-owning app.
 
 To manipulate entity data in a consumer app, you create a server action in the producer app. You then wrap the server action in a service action to share it. Developers can then use the service action in a client action or timer in a consumer app. The following diagram shows the action wrap hierarchy.
 
@@ -84,9 +86,9 @@ You share data with external systems by creating and exposing REST services. ODC
 The platform guarantees that the model is valid, and you decide whether the sharing design is correct for your architecture. The following checks are examples, not a complete list.
 
 * **Producer and consumer roles.** The data model and its actions are in a dedicated producer app, unless the app is small and self-contained. Consumer apps reference the shared entities and actions.
-* **Public flag.** An entity that another app reads has its public flag set to **Yes**. A consumer app uses the shared entity for read-only purposes.
+* **Shareable property and sharing rule.** An entity that another app reads has its **Shareable** property set to **Yes**, and a sharing rule on the producer app lets the consumer app use it. If the consumer app can't find the entity, refer to [Why an element is missing from the Add shared elements window](../../manage-platform-app-lifecycle/sharing-rules/troubleshoot-sharing-rules.md#missing-element).
 * **Write access.** A consumer app writes data through a service action. The producer app wraps a server action in the service action, and the server action wraps the entity actions.
-* **Portfolio scope.** In a multi-portfolio organization, entities and service actions are available only within the same portfolio. Data shared across portfolios uses a REST API.
+* **Portfolio scope.** In a multi-portfolio organization, entities and service actions can be shared only with assets in the same portfolio. Data shared across portfolios uses a REST API.
 * **External systems.** Data shared with external systems is exposed through REST methods.
 
 ## Related resources

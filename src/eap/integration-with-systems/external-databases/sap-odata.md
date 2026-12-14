@@ -41,7 +41,7 @@ Navigation properties define the relationships between entities and describe the
 
 </div>
 
-When you add a connection and select entities in the ODC Portal, deep insert actions for these entities become available as public server actions. When building apps, you can use these public actions in ODC Studio to handle deep inserts.
+When you add a connection and select entities in the ODC Portal, deep insert actions for these entities become available as shareable server actions. When building apps, you can use these actions in ODC Studio to handle deep inserts.
 
 For example, consider the following hierarchical data structure:  
 
@@ -60,12 +60,12 @@ To create entity actions for external SAP OData connection, follow these steps:
 
 1. From the ODC Portal navigation menu, go to **Integrate** > **Connections**, and click **Import.**  The  **Add entities connection** screen is displayed.
 1. From the **Entity name** column, select the non-navigation property attributes you want to use.
-1. Go to the ODC Studio and click **Add** **public elements.** <br/> The add public element pop-up is displayed.
-1. Select the external source public element, and click **Add**.
+1. In ODC Studio, click **Add shared elements**.
+1. Select the external source, and click **Add**.
 
 ![Screenshot of inserting entity action as a public element](images/entity-action-public-element-odcs.png "Inserting Entity Action as a Public Element")
 
-Adding the external data source as a public element enables you to use entity actions with the external data source.
+Adding the external data source enables you to use entity actions with the external data source.
 
 ![Screenshot of entity actions in ODC Studio](images/entity-actions-externa-data-odcs.png "Entity Actions in ODC Studio")
 
@@ -77,8 +77,8 @@ To create custom server actions for external SAP OData connection, follow these 
 
 1. From the ODC Portal navigation menu, go to **Integrate** > **Connections**, and click **Import.** **The Add entities connection** screen is displayed.
 1. From the **Entity name** column, select at least one navigation property attribute you want to use.
-1. Go to the ODC Studio and click **Add** **public elements.** The add public element pop-up is displayed.
-1. Select the external source public element, and click **Add**.
+1. In ODC Studio, click **Add shared elements**.
+1. Select the external source, and click **Add**.
 
     ![Screenshot of custom server actions as public elements](images/deep-insert-custom-server-action-odcs.png "Custom Server Actions as Public Elements")
 
@@ -90,6 +90,6 @@ The input parameter record contains all the children's hierarchical attributes y
 
 The deep insert server action returns the ID of the primary record inserted. If the table in SAP has composite primary keys (PKs), the server action provides an output parameter for each PK. These output parameters match the data types and names of the original input structure.  
 
-Since the deep insert action is automatically generated and available as a public element, the Create entity action is unavailable for the external entity in the **Data** tab. You can use the Update and Delete entity actions as long as they are available in SAP for the given entities.
+Since the deep insert action is automatically generated and available as a shareable element, the Create entity action is unavailable for the external entity in the **Data** tab. You can use the Update and Delete entity actions as long as they are available in SAP for the given entities.
 
 For more information about considerations while working with SAP OData, refer to [SAP OData connection considerations](considerations-sap-odata.md).

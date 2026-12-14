@@ -24,7 +24,8 @@ tags:
   - UI
 outsystems-tools:
   - odc studio
-helpids: 
+helpids:
+isautopublish: true
 ---
 
 # Consuming AI agents in apps
@@ -34,6 +35,8 @@ Consumer apps are the user-facing applications that interact with AI agents to p
 <div class="info" markdown="1">
 
 Relationships between agentic, web, mobile apps, and libraries are governed by specific dependency rules to ensure that those apps are loosely coupled. Before adding references, review the architectural guidelines in [Reuse elements across apps](../../app-architecture/reuse-elements.md)
+
+Which elements of other assets an app can reference also depends on sharing rules. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 </div>
 

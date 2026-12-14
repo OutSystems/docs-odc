@@ -74,6 +74,8 @@ Here are some key points regarding ODC events:
 
 * One app can subscribe to multiple events, and multiple apps can subscribe to one event.
 
+* An app can subscribe to an event from another app only when the event is shareable and a sharing rule lets the app use it. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
+
 Here’s an example of pub/sub model. In this diagram:
 
 * App1 creates and handles event A. The app acts as a publisher and a subscriber of the same event.
@@ -111,7 +113,7 @@ If the producer app generates events faster than the consumer app can handle the
 The platform guarantees that the model is valid, and you decide whether the events implement your design. The following checks are examples, not a complete list.
 
 * **Events are in apps.** Apps define the events, because libraries can't define them. Only the app that defines an event triggers it.
-* **Publishers and subscribers match the design.** The publisher app defines and triggers the event. Each subscriber app handles it with an event handler. An event has the **Public** property set to **Yes** when other apps subscribe to it.
+* **Publishers and subscribers match the design.** The publisher app defines and triggers the event. Each subscriber app handles it with an event handler. An event has the **Shareable** property set to **Yes** when other apps subscribe to it, and the producer app is shared with each subscriber app.
 * **Handlers are independent.** Each handler runs asynchronously in the background and doesn't depend on another handler or on the order of delivery.
 * **Handlers finish within the limits.** Handler execution doesn't exceed 2 minutes, and the producer app doesn't generate events faster than the consumers handle them, so the queue stays below 10000 events.
 * **Errors are handled.** The producer and consumer apps handle the exceptions that events raise. For more information, refer to [Error processing in events](implement-events.md#error-processing-in-events).

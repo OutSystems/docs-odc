@@ -23,6 +23,7 @@ coverage-type:
 topic:
   - look-and-feel-overview
   - ui-architecture-overview
+isautopublish: true
 ---
 
 # User interface
@@ -77,7 +78,7 @@ Screen templates are available for all applications. The following is a list of 
 
 Since OutSystems UI is preinstalled, ODC Studio has access to many pre-built patterns for common UI patterns. For example, to use an accordion or gallery pattern, drag it to a screen.
 
-Patterns provide a standardized way to present content. When you use a standard pattern, it speeds up the development of your user interface. Patterns are available for all your apps. If you want to change the look and feel, you can edit the Cascading Style Sheet (CSS).
+Patterns provide a standardized way to present content. When you use a standard pattern, it speeds up the development of your user interface. Patterns are available to every app that the sharing rules of OutSystems UI allow. With the default organization base rule, that's every app. For more information, refer to [Restrict sharing safely](../../manage-platform-app-lifecycle/sharing-rules/restrict-sharing-safely.md). If you want to change the look and feel, you can edit the Cascading Style Sheet (CSS).
 
 Additionally, you can change the structure to display something else or remove unwanted elements. You can even change the code and the pattern behavior by adding swipe gestures or new events.
 

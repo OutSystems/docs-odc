@@ -23,6 +23,7 @@ topic:
   - build-plugin-wrapper
   - customize-plugin-hooks
   - reference-cordova-plugin
+isautopublish: true
 ---
 
 # Using Cordova plugins
@@ -39,7 +40,7 @@ To wrap Apache Cordova plugins into apps, do the following:
 
 1. Clone the [Template Plugin from Forge](<https://www.outsystems.com/forge/component-overview/1676/template-plugin/>) that provides the groundwork for all custom Cordova plugins.
 1. Wrap each plugin in its own dedicated app; if using several plugins, create an app for each, containing a single wrapper app.
-1. Make the relevant actions and entities of the wrapper app public.
+1. Make the relevant actions and entities of the wrapper app shareable.
 1. Provide a meaningful name for the wrapper app. For example, "SamplePlugin".
 
 You can test the functionality of Cordova plugins only in native mobile apps.
@@ -150,7 +151,7 @@ Here is an example:
 
 Each plugin must have a `Check<Capability>Plugin` action (such as "CheckToastyPlugin") with an **IsAvailable** output parameter of type Boolean. This lets you check to verify the plugin is available in the target module.
 
-Create actions, such as **ShowToast**, within the wrapper app and add a JavaScript flow element with the variables. Make the actions public so that they're available in the application. Write descriptions for all public actions, inputs, and outputs. This aids in using the module in the target application.
+Create actions, such as **ShowToast**, within the wrapper app and add a JavaScript flow element with the variables. Make the actions shareable so that apps can use them. Write descriptions for all shareable actions, inputs, and outputs. This aids in using the module in the target application.
 
 ![Actions structure within the plugin extensibility wrapper](images/plugin-exensibility-actions-ss.png "Plugin Extensibility Actions")
 

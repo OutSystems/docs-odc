@@ -34,6 +34,8 @@ In a multi-portfolio organization, a custom app template you create in one portf
 
 </div>
 
+The apps you create from a template reference the same producers as the template, such as libraries. A template that references elements from an app, not from a library, serves only apps in the same portfolio. If the sharing rule of a producer that the template references doesn't allow the app, publishing the app is blocked until the producer shares with it. For more information, refer to [Sharing rules when you publish, clone, and install](../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md).
+
 To create a template for an app, follow these steps:
 
 1. Create a new app and select the app type that this template applies to.
