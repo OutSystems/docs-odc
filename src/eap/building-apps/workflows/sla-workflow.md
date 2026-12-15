@@ -23,8 +23,8 @@ coverage-type:
   - understand
   - evaluate
 topic:
+  - handle-activity-timeout
   - human-activity-sla
-  - add-wait-activity
 ---
 
 # Implementing SLAs in workflows

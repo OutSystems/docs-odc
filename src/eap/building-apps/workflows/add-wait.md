@@ -17,7 +17,7 @@ outsystems-tools:
   - odc studio
   - odc portal
 topic:
-  - add-wait-activity
+  - add-wait-activity-odc
 isautopublish: true
 ---
 
