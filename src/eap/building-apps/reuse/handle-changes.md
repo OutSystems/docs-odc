@@ -22,6 +22,9 @@ coverage-type:
   - remember
   - understand
   - evaluate
+topic:
+  - dependency-strength
+  - producer-runtime-impact
 isautopublish: true
 ---
 

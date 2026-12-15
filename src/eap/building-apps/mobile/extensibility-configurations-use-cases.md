@@ -7,7 +7,7 @@ coverage-type:
   - apply
 topic:
   - app-extensibility-use-cases
-  - plugin-extensibility-use-cases
+  - plugin-config-overview
 app_type: mobile apps
 platform-version: odc
 audience:

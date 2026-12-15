@@ -5,6 +5,10 @@ summary: ODC exception handling in OutSystems Developer Cloud (ODC) covers rollb
 figma:
 coverage-type:
   - understand
+topic:
+  - custom-rest-errors
+  - exception-handling
+  - external-entity-behavior
 app_type: reactive web apps
 platform-version: odc
 audience:

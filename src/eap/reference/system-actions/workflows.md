@@ -15,6 +15,8 @@ audience:
   - Developer
 coverage-type:
   - remember
+topic:
+  - human-activity-states
 outsystems-tools:
   - odc studio
 isautopublish: true

@@ -19,8 +19,7 @@ outsystems-tools:
 coverage-type:
   - apply
 topic:
-  - consume-soap-in-library
-  - legacy-systems-integration
+  - consume-soap-in-library-odc
 isautopublish: true
 ---
 
