@@ -8,7 +8,9 @@ coverage-type:
   - understand
   - apply
 topic:
-  - deployments-api-automation
+  - create-hotfix-branch-api
+  - deploy-hotfix-api
+  - identify-production-revision
 app_type: mobile apps,reactive web apps
 platform-version: odc
 audience:
