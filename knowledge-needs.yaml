@@ -6627,6 +6627,12 @@ knowledge-needs:
       id: human-activity-sla
       description: Wants to configure an SLA for a human activity in an ODC
         workflow so the task must complete within a defined timeframe.
+    - name: Handle activity timeout
+      id: handle-activity-timeout
+      description: Wants to route an ODC workflow based on whether a human or
+        wait activity closed because of a timeout, using its expiration status,
+        so the workflow handles timeout-specific outcomes without referencing
+        unavailable close-event inputs.
     - name: Pause for manual review
       id: pause-for-manual-review
       description: Wants to pause a workflow with a Wait activity until a
