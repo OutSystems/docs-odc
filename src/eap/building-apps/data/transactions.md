@@ -21,7 +21,7 @@ outsystems-tools:
 coverage-type:
   - understand
 topic:
-  - abort-transaction-setting
+  - abort-transaction-behavior
   - request-transaction-scope
   - service-action-rollback
 isautopublish: true

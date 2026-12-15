@@ -21,6 +21,9 @@ coverage-type:
   - understand
   - apply
   - evaluate
+topic:
+  - data-mashup-overview
+  - mashup-query-guidance
 isautopublish: true
 ---
 
