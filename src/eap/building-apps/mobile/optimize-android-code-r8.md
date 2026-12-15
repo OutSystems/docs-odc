@@ -68,16 +68,17 @@ The following table lists the minimum plugin versions for ODC apps.
 | :---- | :---- |
 | Barcode | 2.2.3 |
 | Camera | 2.0.5 |
-| Ciphered Local Storage | 1.2.1 |
+| Ciphered Local Storage | 1.2.3 |
 | Firebase Analytics | 1.7.3 |
-| Firebase Cloud Messaging | 3.3.3 |
-| Firebase Crashlytics | 1.5.4 |
+| Firebase Cloud Messaging | 3.3.5 |
+| Firebase Crashlytics | 1.5.5 |
 | Firebase Performance | 1.4.2 |
-| HealthFitness | 2.0.3 |
-| KeyStore | 1.4.1 |
+| HealthFitness | 2.0.4 |
+| InAppBrowser | 3.1.1 |
+| KeyStore | 1.4.3 |
 | Location | 2.3.4 |
 | OneSignal | 1.2.3 |
-| Payments | 1.2.1 |
+| Payments | 1.2.2 |
 | Touch ID | 1.4.1 |
 
 ## Turn code optimization on or off {#toggle-optimization}
