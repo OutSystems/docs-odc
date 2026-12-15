@@ -33,7 +33,7 @@ When OutSystems receives a REST API request, it checks if the request is valid. 
 
 If the REST API request is valid, OutSystems starts running the action flow of the REST API method. An **unhandled exception** can occur in the REST API method or in a callback such as OnRequest, OnAuthentication, or OnResponse. The built-in error handler catches the exception and does the following:
 
-1. Rolls back any modification made to the database.
+1. Rolls back the changes to the OutSystems database that the request hasn't committed. Changes that the logic committed with **CommitTransaction**, writes to external entities, and changes that service actions committed stay in place.
 1. Sets the HTTP status code of the response to 500 Internal Server Error. If your logic set a different error status code before the exception occurred, OutSystems keeps that status code.
 1. Adds the error message of the exception to the response body.
 1. Sends the response to the caller.

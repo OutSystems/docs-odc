@@ -202,6 +202,7 @@
                 - href: eap/building-apps/data/modeling/relationship/relationship-one-to-many.md
                 - href: eap/building-apps/data/modeling/relationship/relationship-many-to-many.md
         - href: eap/building-apps/data/crud-wrappers.md
+        - href: eap/building-apps/data/transactions.md
         # Fetch data from the database
         - href: eap/building-apps/data/fetch-data/intro.md
         - topics: 

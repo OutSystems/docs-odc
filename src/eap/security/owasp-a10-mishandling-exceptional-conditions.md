@@ -46,9 +46,9 @@ The following error handling applies to every app in cloud stages without any se
 
 ### Rollback of uncaught exceptions {#rollback}
 
-ODC creates a single transaction for the OutSystems database at the start of a request. If an exception isn't caught, ODC rolls back that transaction. The rollback doesn't cover external systems. Each request to an external entity runs in its own transaction. When a service action ends, ODC commits its transaction, and you can't roll it back.
+ODC creates a single transaction for the OutSystems database at the start of a request. If an exception isn't caught, ODC rolls back the changes that the request hasn't committed. The rollback doesn't cover external systems. Each request to an external entity and each call to a service action runs in its own transaction.
 
-For more information, refer to [Transactions in external entities](../building-apps/data/fetch-data/transaction-external-entities.md).
+For more information, refer to [Database transactions in ODC](../building-apps/data/transactions.md).
 
 ### Default handler for unhandled exceptions {#global-exception-handler}
 
@@ -58,7 +58,7 @@ For more information, refer to [Advanced settings](../building-apps/libraries/ap
 
 ### Built-in error handling in exposed REST APIs {#exposed-rest-errors}
 
-An exposed REST API method can raise an exception that you don't handle. In that case, ODC rolls back the database changes and returns the HTTP status code 500. The response body includes the error message of the exception, so the API consumer receives that message. To return a different status code and message, throw a custom error.
+An exposed REST API method can raise an exception that you don't handle. In that case, ODC rolls back the changes to the OutSystems database that the request hasn't committed. ODC returns the HTTP status code 500, unless your logic set a different error status code before the exception. The response body includes the error message of the exception, so the API consumer receives that message. To return a different status code and message, throw a custom error.
 
 For more information, refer to [Built-in error handling](../integration-with-systems/exposing_rest/throw-a-custom-error-in-an-exposed-rest-api.md#built-in-error-handling).
 
@@ -82,19 +82,19 @@ You handle exceptions at the following levels:
 
 When an exception occurs, the flow restarts in the first Exception Handler that handles that exception type. The Global Exception Handler doesn't cover the **OnApplicationReady** event handler, so handle errors in that action itself. In logic that a timer starts, only Exception Handler elements handle exceptions.
 
-For more information, refer to [Exception Handling Mechanism](../building-apps/handling-exceptions/handling-mechanism.md).
+For more information, refer to [Exception handling mechanism](../building-apps/handling-exceptions/handling-mechanism.md).
 
 ### Exception types and logging {#exception-types}
 
-Exception handlers catch the All Exceptions, User, Database, Security, and Communication exception types. If handlers exist for both a parent type and a child type, the handler for the child type runs. The **Log Error** property of an Exception Handler sets whether ODC logs the exception. ODC always logs the exceptions of integrations, whatever the **Log Error** value.
+Exception handlers catch the All Exceptions, User, Database, Security, and Communication exception types. If handlers exist for both a parent type and a child type, the handler for the child type runs. An exception that no handler catches in server-side logic still appears in the logs. For a caught exception, the **Log Error** property of the handler sets whether ODC logs it, although ODC logs some exceptions regardless of that value.
 
-For more information, refer to [Handling exceptions](../building-apps/handling-exceptions/handle-exceptions.md).
+For more information, refer to [Exception logs](../building-apps/handling-exceptions/handle-exceptions.md#exception-logs).
 
 ### Error responses from consumed REST APIs {#consumed-rest-errors}
 
 A consumed REST API can return an HTTP status code of 400 or above. In that case, ODC raises an exception, and you handle it in your logic. To change the error response before ODC raises the exception, use the **OnAfterResponse** callback.
 
-For more information, refer to [Handling REST Errors](../integration-with-systems/consume_rest/handling-rest-errors.md).
+For more information, refer to [Handling REST errors](../integration-with-systems/consume_rest/handling-rest-errors.md).
 
 ## Error handling that remains your responsibility {#your-responsibility}
 

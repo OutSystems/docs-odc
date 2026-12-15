@@ -3,11 +3,11 @@ summary: OutSystems Developer Cloud (ODC) enhances app development with reusable
 tags:
   - Architecture
   - Best Practices
-  - Libraries
   - Logic
   - Performance
   - REST
   - Security
+  - Web services
 locale: en-us
 guid: f540d163-f3b7-41c7-a898-b9f07d3f3b89
 app_type: mobile apps, reactive web apps
@@ -69,7 +69,25 @@ Service actions mix the advantages of loosely-coupled REST API methods with the 
 
 * Security: Service actions are only accessible from the same environment. OutSystems passes the authentication context from the client session when making the call to a service action (UserId and TenantId).
 
-* Exception handling: User Exceptions and Communication Exceptions thrown by a service action can be caught in the consumer apps.
+* Exception handling: Exceptions that a service action doesn't catch reach the consumer app with their message, but some arrive with a more general type. For more information, refer to [Exceptions in service actions](#exceptions-in-service-actions).
+
+## Exceptions in service actions
+
+When a service action ends with an exception that it doesn't catch, ODC rolls back the database changes that the service action hasn't committed. ODC also logs the exception in the producer app. The consumer app then receives an exception with the same message, as follows:
+
+* **User Exceptions**: A User Exception that you create in the producer app arrives as the general User Exception. To handle it in the consumer app, use a **User Exception** or **All Exceptions** handler and check the **ExceptionMessage** property.
+
+* **Database, security, and communication exceptions**: A Database Exception, Security Exception, Invalid Login, Not Registered, or Communication Exception keeps its type. A Role Exception keeps its type when the consumer app references that role.
+
+* **Other exceptions**: Any other exception arrives as an exception that only an **All Exceptions** handler catches.
+
+The consumer app raises a Communication Exception when it can't reach the producer app or when the producer app doesn't have the service action.
+
+When a call to a service action times out, the consumer app receives an exception that isn't a Communication Exception. To handle the timeout, use an **All Exceptions** handler.
+
+The database changes of the consumer app follow the consumer's own transaction. For how ODC commits and rolls back the changes of both apps, including after a timeout, refer to [Service action transactions](../building-apps/data/transactions.md#service-action-transactions).
+
+To let consumers react to specific errors, catch the exceptions inside the service action and return the outcome in output parameters, such as an error code and a message.
 
 ## Best practices for using service actions
 

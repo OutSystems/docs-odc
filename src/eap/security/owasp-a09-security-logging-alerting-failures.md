@@ -1,7 +1,7 @@
 ---
 guid: 347db70f-fd6d-4274-ad86-1a79d3f8ce4d
 locale: en-us
-summary: OWASP A09 in OutSystems Developer Cloud (ODC) explains audit trails, SIEM and APM streaming, app logs, and customer alerting duties.
+summary: OWASP A09 in OutSystems Developer Cloud (ODC) explains audit trails, security information and event management (SIEM) and application performance monitoring (APM) streaming, app logs, and customer alerting duties.
 figma:
 coverage-type:
   - understand
@@ -95,7 +95,7 @@ For more information, refer to [Streaming observability data](../monitor-and-tro
 
 ### Exception logging in your app logic {#exception-logging}
 
-When you handle an exception, the **Log Error** property of the Exception Handler element sets whether ODC logs the exception. ODC always logs exceptions in integrations, whatever the value of **Log Error**.
+ODC logs an exception that an Exception Handler catches when the handler's **Log Error** property is **Yes**. Even when **Log Error** is **No**, ODC logs exceptions from integrations and service actions, and exceptions that reach client logic from the server. ODC also logs every unhandled exception in server-side logic.
 
 For more information, refer to [Exception logs](../building-apps/handling-exceptions/handle-exceptions.md#exception-logs).
 
