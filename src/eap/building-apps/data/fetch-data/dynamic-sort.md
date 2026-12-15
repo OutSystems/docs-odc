@@ -2,7 +2,10 @@
 summary: Dynamic sort with external entities in OutSystems Developer Cloud (ODC) aggregates uses Text values and square brackets for calculated attributes.
 tags:
   - Aggregates
+  - Data
+  - Entities
   - External Databases
+  - Mentor Studio
   - Sorting
 locale: en-us
 guid: a5adf585-f77b-4f1f-bc14-5673ca767fbc
