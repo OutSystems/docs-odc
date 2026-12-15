@@ -187,6 +187,8 @@ To merge the hotfix:
 
 1. In ODC Studio, review the changes compared to the current development revision.
 
+    ![Compare and Merge dialog comparing the development revision and the hotfix revision](images/hotfix-compare-merge-odcs.png "Compare and Merge")
+
 1. Resolve any conflicting elements by selecting the changes you want to keep. For detailed merge conflict resolution steps, refer to [Merge the work](../../building-apps/merge/intro.md).
 
 1. Click **Merge** to apply the selected changes to your local revision.
