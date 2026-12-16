@@ -1,5 +1,5 @@
 ---
-summary: Learn how to implement SLA use cases into your workflows
+summary: OutSystems Developer Cloud (ODC) workflow SLAs use Close after timeout and HasExpired to route timed-out human or wait activities.
 tags:
   - Best Practices
   - Events
@@ -23,8 +23,8 @@ coverage-type:
   - understand
   - evaluate
 topic:
+  - handle-activity-timeout
   - human-activity-sla
-  - add-wait-activity
 ---
 
 # Implementing SLAs in workflows

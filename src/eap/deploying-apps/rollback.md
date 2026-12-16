@@ -2,6 +2,7 @@
 summary: OutSystems Developer Cloud (ODC) rollback lets you restore a previous app revision in ODC Portal when a deployment causes dependency issues.
 tags:
   - Deploy
+  - Development lifecycle
   - Troubleshooting
 guid: 340707ce-9540-4d8e-a025-aba9119da926
 locale: en-us
@@ -65,3 +66,5 @@ To roll an app back, follow these steps:
 1. To roll back the app, select **Deploy Now**.
 
 For more information about deploying assets, refer to [Deploying assets](deploy-apps.md).
+
+If rolling back isn't an option and you need to make a code change to fix the issue, refer to [Production hotfixes](hotfixing/hotfix-overview.md).

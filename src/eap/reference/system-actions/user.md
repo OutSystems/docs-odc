@@ -92,7 +92,7 @@ Finalizes the reset password operation, using a verification code that can be re
 
 <div class="info" markdown="1">
 
-Due to a temporary technical limitation, add this action from the public elements. Navigate to the **Add public elements** icon on the toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
+Due to a temporary technical limitation, add this action from the shared elements. Navigate to the **Add shared elements** icon on the toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
 
 </div>
 
@@ -238,7 +238,7 @@ The user's email cannot be removed from their profile.
 
 <div class="info" markdown="1">
 
-Due to a temporary technical limitation, you must add this action from the public elements. Navigate to the **Add public elements** icon on the toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
+Due to a temporary technical limitation, you must add this action from the shared elements. Navigate to the **Add shared elements** icon on the toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
 
 </div>
 

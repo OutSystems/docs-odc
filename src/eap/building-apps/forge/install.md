@@ -56,6 +56,8 @@ If you are installing an Agentic app, you must have the AI Trial Model used in t
 
 ## Install a Forge asset
 
+Your organization's sharing rules govern the install. The install dialog lists the sharing rules the install creates for the asset's dependencies. If you have the **Share elements** permission, the install creates the listed rules. If you don't, the install is blocked only when it needs a rule for a dependency that isn't shared with the installed asset, and the message names the library. In that case, ask someone who holds the **Share elements** permission over that library. An install that needs no rule works for everyone. For more information, refer to [Forge installs](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md#forge-installs).
+
 Follow these steps to install an asset:
 
 1. Open Forge to display the assets. If you don’t see your asset, you can use Search.
@@ -90,6 +92,8 @@ Occasionally, an asset owner makes updates to an asset that you already installe
 
 1. To use the asset, open it in ODC Studio.
 
+Sharing rules govern an update in the same way as an install. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
+
 ## Modify an installed Forge asset
 
 Although Forge provides reusable assets to help you build your apps, you might want to make changes to an asset. For example, you might want to modify an asset to change a connector that better meets your organization's needs.
@@ -102,7 +106,7 @@ Remember, cloned assets aren't supported. You lose the benefit of being able to 
 
 </div>
 
-When you attempt to open a Forge asset in ODC Studio, a prompt displays asking if you want to create a clone. The clone is a duplicate of the original asset, but it’s no longer related to the original asset. OutSystems recommends using a naming convention that includes the word **clone** and a number such as **clone_#_of_name_of _asset**. You can publish cloned assets in your tenant. Once you publish your app, you can reference it as well.
+When you attempt to open a Forge asset in ODC Studio, a prompt displays asking if you want to create a clone. The clone is a duplicate of the original asset, but it’s no longer related to the original asset. OutSystems recommends using a naming convention that includes the word **clone** and a number such as **clone_#_of_name_of _asset**. When you first publish a clone, ODC Studio creates the sharing rules that let it use the assets it references, if you hold the **Share elements** permission over them. Once you publish your app, you can reference it as well. For more information, refer to [Clones and templates when producers aren't shared](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md#clones-templates).
 
 If a new version of the original asset becomes available and has functionality you want to use and modify, you must copy it to your clone. To identify the differences between clone_1 (your original clone) and the updated Forge asset, you can use OutSystems **Compare and merge with another version** function. To use this function, you must create a clone of the updated asset. Then you can compare clone_1 to clone_2. The result shows where the differences exist. Then, you can make the changes to clone_1.
 

@@ -15,8 +15,11 @@ audience:
   - Developer
 coverage-type:
   - remember
+topic:
+  - human-activity-states
 outsystems-tools:
   - odc studio
+isautopublish: true
 ---
 # Workflows
 
@@ -30,7 +33,7 @@ _Server action_
 
 <div class="info" markdown="1">
 
-You must add the server action as a [public element](../../building-apps/libraries/use-public-elements.md) in the ODC app before using it.
+You must add the server action as a [shareable element](../../building-apps/libraries/use-public-elements.md) in the ODC app before using it.
 
 </div>
 
@@ -59,7 +62,7 @@ _Server action_
 
 <div class="info" markdown="1">
 
-You must add the server action as a [public element](../../building-apps/libraries/use-public-elements.md) in the ODC app before using it.
+You must add the server action as a [shareable element](../../building-apps/libraries/use-public-elements.md) in the ODC app before using it.
 
 </div>
 
@@ -84,7 +87,7 @@ _Server action_
 
 <div class="info" markdown="1">
 
-You must add the server action as a [public element](../../building-apps/libraries/use-public-elements.md) in the ODC app before using it.
+You must add the server action as a [shareable element](../../building-apps/libraries/use-public-elements.md) in the ODC app before using it.
 
 </div>
 
@@ -109,7 +112,7 @@ _Server action_
 
 <div class="info" markdown="1">
 
-You must add the server action as a [public element](../../building-apps/libraries/use-public-elements.md) in the ODC app before using it.
+You must add the server action as a [shareable element](../../building-apps/libraries/use-public-elements.md) in the ODC app before using it.
 
 </div>
 

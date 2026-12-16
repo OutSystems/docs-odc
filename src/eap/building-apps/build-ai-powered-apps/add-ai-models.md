@@ -147,7 +147,7 @@ Follow these steps to add an AI model connection or an ODC trial model in the OD
 
 1. Click **Save** to confirm.
 
-After you complete the steps, ODC redirects you to the main AI models page. To use this model in your app, you must go to ODC Studio and add it as a [public element](../../app-architecture/reuse-elements.md#public-elements). Search for the server action named `Call<ModelName`, where `<ModelName>` is the name you defined in the ODC Portal.
+After you complete the steps, ODC redirects you to the main AI models page. To use this model in your app, you must go to ODC Studio and add its server action as a shareable element. In **Add shared elements**, search for the server action named `Call<ModelName>`, where `<ModelName>` is the name you defined in the ODC Portal. If an element isn't offered, refer to [Why an element is missing from the Add shared elements window](../../manage-platform-app-lifecycle/sharing-rules/troubleshoot-sharing-rules.md#missing-element).
 
 ## AI model parameters {#ai-model-parameters}
 

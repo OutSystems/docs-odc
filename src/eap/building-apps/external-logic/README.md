@@ -167,7 +167,7 @@ External library functions support the **File** data type as input and output pa
 1. Upload the ZIP file to the ODC Portal. For detailed information, refer to [Extend your apps with custom code](intro.md#upload-and-publish-the-external-logic).
 
 Once the external code is published and uploaded in ODC Portal, you must
-create an external ODC library, publish, and release the library. For detailed information, refer to [Upload and publish the external logic](intro.md#upload-and-publish-the-external-logic). Once the external library is [released](intro.md#release-the-library), you can [consume the external logic](intro.md#consume-the-external-logic) across your ODC organization's apps and existing libraries.
+create an external ODC library, publish, and release the library. For detailed information, refer to [Upload and publish the external logic](intro.md#upload-and-publish-the-external-logic). Once the external library is [released](intro.md#release-the-library), you can [consume the external logic](intro.md#consume-the-external-logic) in the apps and libraries that the sharing rules allow.
 
 For detailed information about best practices, refer to [Best practices for using external libraries](best-practices.md).
 
@@ -204,7 +204,7 @@ For detailed information about errors, refer to [External libraries SDK errors](
 1. Upload the generated ZIP file to the ODC Portal. For detailed information, refer to [Extend your apps with custom code](intro.md#upload-and-publish-the-external-logic).
 
 Once the external code is published and uploaded in ODC Portal, you must
-create an external ODC library, publish, and release the library. For detailed information, refer to [Upload and publish the external logic](intro.md#upload-and-publish-the-external-logic). Once the external library is [released](intro.md#release-the-library), you can [consume the external logic](intro.md#consume-the-external-logic) across your ODC organization's apps and existing libraries.
+create an external ODC library, publish, and release the library. For detailed information, refer to [Upload and publish the external logic](intro.md#upload-and-publish-the-external-logic). Once the external library is [released](intro.md#release-the-library), you can [consume the external logic](intro.md#consume-the-external-logic) in the apps and libraries that the sharing rules allow.
 
 For detailed information about best practices, refer to [Best practices for using external libraries](best-practices.md).
 
@@ -244,7 +244,7 @@ For detailed information about errors, refer to [External libraries SDK errors](
 1. Upload the generated ZIP file to the ODC Portal. For detailed information, refer to [Extend your apps with custom code](intro.md#upload-and-publish-the-external-logic).
 
 Once the external code is published and uploaded in ODC Portal, you must
-create an external ODC library, publish, and release the library. For detailed information, refer to [Upload and publish the external logic](intro.md#upload-and-publish-the-external-logic). Once the external library is [released](intro.md#release-the-library), you can [consume the external logic](intro.md#consume-the-external-logic) across your ODC organization's apps and existing libraries.
+create an external ODC library, publish, and release the library. For detailed information, refer to [Upload and publish the external logic](intro.md#upload-and-publish-the-external-logic). Once the external library is [released](intro.md#release-the-library), you can [consume the external logic](intro.md#consume-the-external-logic) in the apps and libraries that the sharing rules allow.
 
 For detailed information about best practices, refer to [Best practices for using external libraries](best-practices.md).
 

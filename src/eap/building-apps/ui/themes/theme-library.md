@@ -28,7 +28,7 @@ isautopublish: true
 
 # Use Theme Library for app branding
 
-When you share a theme you increase consistency among your organization's apps. Using the same theme helps to increase brand awareness. This article provides guidance on how to create a theme library.
+When you share a theme, you increase consistency among your organization's apps. Using the same theme helps to increase brand awareness. A theme library makes the theme shareable, and a sharing rule on the library decides which apps can use it. This article provides guidance on how to create a theme library.
 
 ## Create theme library
 
@@ -44,7 +44,7 @@ To create a theme, go to ODC Studio and from the **Themes** folder, in the **Int
 
 <div class="info" markdown="1">
 
-If the **OutSystems UI** theme is unavailable, add a public element. Search for **OutSystems UI**, select it, and add the element. Then use it as the base theme.
+If the **OutSystems UI** theme is unavailable, add it from the **Add shared elements** window. Search for **OutSystems UI**, select it, and add the element. Then use it as the base theme.
 
 </div>
 
@@ -79,9 +79,11 @@ Select all images that are common between apps.
 
 ![Make theme images public to be used in other applications](images/select-all-images-odcs.png "Make theme images public to be used in other applications")
 
-Select all the items that you want to make public and to be used by other apps.
+Select all the items that you want other apps to use, and set their **Shareable** property to **Yes**.
 
 ![Make all elements public to be used by any application](images/make-elements-public-odcs.png "Make all elements public to be used by any application")
+
+After you publish and release the library, a sharing rule on the library decides which apps can use the theme. To limit the theme to specific apps, create a sharing rule on the library. For more information, refer to [Control element reuse with sharing rules](../../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md) and [Manage sharing rules](../../../manage-platform-app-lifecycle/sharing-rules/manage-sharing-rules.md).
 
 ## Use the theme library in your apps
 
@@ -128,7 +130,7 @@ This script can be converted to a global client action and used in any layout.
 
 </div>
 
-![Global client action available in Theme to clean placeholder-empty class](images/global-client-action-available-odcs.png "Global client action available in Theme to clean PH")
+![Global client action available in Theme to clean placeholder-empty class](images/global-client-action-available-odcs.png "Global client action for placeholder cleanup")
 
 ![How to use the Global client action to clean PH in the layouts](images/how-to-use-global-client-action-odcs.png "How to use the Global client action to clean PH in the layouts")
 

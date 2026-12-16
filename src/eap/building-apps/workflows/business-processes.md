@@ -1,5 +1,5 @@
 ---
-summary: Learn about the benefits of incorporating business processes into your organization
+summary: ODC business processes organize tasks such as expense approval and order processing for consistent, visible workflows.
 tags:
   - Business Processes
   - Workflows

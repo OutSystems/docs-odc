@@ -21,6 +21,7 @@ outsystems-tools:
 coverage-type:
   - understand
 audience:
+  - Architect
   - Developer
   - Platform administrator
 topic:
@@ -71,11 +72,11 @@ This consistency enables collaboration across teams. You can iterate on requirem
 
 Beyond app-level governance, administrators control who can use the Mentor tools. Tenant administrators grant the **Mentor** > **Use** permission through organization roles in the ODC Portal. The built-in **Developer** role includes this permission by default. For custom roles, administrators add the permission explicitly.
 
-<div class="info" markdown="1">
+ODC enforces the **Mentor** > **Use** permission in Mentor Studio, Mentor Web, and OutSystems MCP. Users without the permission see a message in Mentor that asks them to contact their administrator. In OutSystems MCP, the permission applies only to the tools that use Mentor to create or edit apps. Other tools, such as the tools that query tenant information, work without it.
 
-Enabling or disabling this permission has no effect on who can access Mentor. OutSystems is rolling out Mentor access enforcement in phases, starting with this permission so administrators can configure their custom roles ahead of enforcement.
+The **Mentor** > **Use** permission grants access to Mentor. What Mentor can change depends on the user's other permissions. Creating an app requires **Asset management** > **Create**, and editing an app requires **Asset management** > **Open** and **Change**.
 
-</div>
+In an organization with multiple portfolios, **Mentor** > **Use** is a portfolio level permission. Administrators grant it for each portfolio in a role, which limits Mentor to the portfolios they choose. The built-in **Developer** role applies to the main portfolio only. For users who work in other portfolios, administrators assign a custom role that includes the permission for those portfolios, or assign the **Developer** role to those portfolios.
 
 Role changes that grant or revoke the **Mentor** > **Use** permission appear in your organization's audit trail alongside other role changes.
 

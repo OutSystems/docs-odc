@@ -53,7 +53,7 @@ Description pane
 Status
 :     The expression status (5) tells you if the expression you're editing is valid or not.
 
-## Validate an expression
+## Validate an expression {#validate-expression}
 
 The platform guarantees that the model is valid, and you decide whether the expression returns the value you need. Check the following in the expression editor. The checks are examples, not a complete list.
 
@@ -78,8 +78,8 @@ An expression is what you edit in the expression editor. An expression consists 
 
 To quickly display the result of an expression, use the Expression widget.
 
-## Related resources
+## Related resources {#related-resources}
 
-The following resource describes what the platform guarantees and what you check in a Mentor Studio proposal.
+The following resource describes what the platform guarantees and what you check in an AI Mentor Studio proposal.
 
 * For what the platform guarantees and what you validate, refer to [Platform guarantees and AI interpretation](../../../agentic-development/odc-ai-and-platform.md).

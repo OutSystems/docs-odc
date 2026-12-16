@@ -27,6 +27,7 @@ topic:
 outsystems-tools:
   - odc portal
   - forge
+isautopublish: true
 ---
 # OutSystems Data Grid for ODC
 
@@ -59,7 +60,7 @@ To install the OutSystems Data Grid from Forge, follow these steps:
 
 1. Click **Install** and follow the instructions to install the component.
 
-1. Once the installation finishes, add the elements you want to use as public elements in your web app.
+1. Once the installation finishes, use **Add shared elements** in ODC Studio to add the elements you want to use in your web app.
 
 ## See also
 

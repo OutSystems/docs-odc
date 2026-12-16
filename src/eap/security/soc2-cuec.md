@@ -19,8 +19,8 @@ tags:
   - Data
   - Monitoring
   - Roles
-  - Security
   - SSO
+  - Security
 outsystems-tools:
   - none
 helpids:

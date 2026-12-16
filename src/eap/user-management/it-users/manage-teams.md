@@ -32,7 +32,8 @@ isautopublish: true
 
 <div class="info" markdown="1">
 
-To manage teams, you need the **Manage teams** permission in your organization role.
+To manage teams, you need the **Manage teams** permission in your organization role. The **Manage teams** permission applies to every team in the organization. You can't scope it to one team.
+You don't need the **Manage teams** permission to add an asset that you created to a team you belong to. For more information, refer to [Add assets to a team](#add-assets).
 
 </div>
 
@@ -110,7 +111,12 @@ Adding an asset to a team gives every member the team's role on that asset. You 
 
 * Add an existing asset to a team through the **ODC Portal**.
 
-* Add the asset to a team when you create it in **ODC Studio**, such as an app or a library - it also requires the **Manage teams** permission in the organization role.
+* Add the asset to a team when you create it in **ODC Studio**, such as an app or a library.
+
+Your permissions determine which assets you can add to a team:
+
+* With the **Manage teams** permission, you can add any asset to any team.
+* Without the **Manage teams** permission, you can add an asset to a team when you created the asset, the asset doesn't belong to a team yet, and you're a member of the team. In ODC Studio, you can pick only a team that you belong to.
 
 Follow these steps to add an asset to a Team through the **ODC Portal**:
 
@@ -130,7 +136,11 @@ Follow these steps to add an asset to a Team through the **ODC Portal**:
 
     ![Screenshot of the Edit team assets section in ODC Portal, with the Team column showing Unassigned for one asset and that row highlighted.](images/select-asset-pl.png "Add assets to a team in ODC Portal")
 
+Without the **Manage teams** permission, you can't remove assets from the team.
+
 An asset belongs to at most one team. To add an asset that's already owned by another team, [remove it from that team](#remove-asset) first, and then add the asset to the new team.
+
+An asset added to a team, or created in one, inherits the base rule of the team while it uses the inherited rule. If the asset has a rule of its own, the base rule of the team doesn't apply to it. Moving an asset into, out of, or between teams changes the sharing rules it inherits and the permissions granted through team roles. For more information, refer to [Team and portfolio base rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md#team-portfolio-rules).
 
 ## Change the role of a team member {#change-role}
 

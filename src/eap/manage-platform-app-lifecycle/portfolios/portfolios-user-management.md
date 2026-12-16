@@ -6,6 +6,7 @@ tags:
   - Groups
   - IdP
   - IT Roles
+  - IT Users
   - Roles
 locale: en-us
 guid: b5c8d3e1-7f4a-4b2e-a619-8d3f5c1e9a7b
@@ -15,7 +16,6 @@ platform-version: odc
 audience:
   - Platform administrator
   - Architect
-  - Tech lead
 outsystems-tools:
   - odc portal
 coverage-type:
@@ -64,7 +64,9 @@ The following permission categories are portfolio level:
 
 * **Portfolio management** (Manage portfolio, View stage, Manage stage)
 
-* **Asset management** (Open, Create, Debug, Change, Delete)
+* **Asset management** (Open, Create, Debug, Change, Delete, Share elements)
+
+* **Mentor** (Use)
 
 * **Release management** (Release, Deploy assets)
 

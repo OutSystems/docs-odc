@@ -43,11 +43,11 @@ During generation, Mentor Web converts natural language prompts or requirement d
 
 Mentor builds the data model by detecting entities, attributes, and relationships from input. You review and modify the proposed structure before generation, and Mentor handles validation rules automatically.
 
-* **Data integration**. Reference entities from existing Data Fabric connections and public entities with read/write access. Mentor is aware of the public entities available in your ODC tenant, so you can ask about them or reference them by name in prompts. Set up Data Fabric connections in ODC before using Mentor.
+* **Data integration**. Reference entities from existing Data Fabric connections and shareable entities with read/write access. Mentor can reference the shareable entities that the sharing rules of their producers let the generated app use, so you can ask about them or reference them by name in prompts. Set up Data Fabric connections in ODC before using Mentor. For more information about sharing rules, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 * **Data manipulation**. Add, change, or remove entities and attributes before generation.
 * **Static entity detection**. Recognize status and category fields as static entities with predefined records, displayed as tags in the UI.
 * **Data management**. Download existing data or upload new data to replace sample data.
-* **Data source swapping**. Switch entities between local and referenced (from other apps or external connections) directly in the blueprint, so you can iterate on whether to build custom data or reuse existing sources.
+* **Data source swapping**. Switch entities between local and referenced (from other apps or external connections) directly in the blueprint, so you can iterate on whether to build custom data or reuse existing sources. Entities from other apps are available only when the sharing rules of their producers let the generated app use them.
 * **Field-level validation**. Generate client-side validation rules including mandatory fields, date constraints, value ranges, and format validation for email and phone numbers.
 
 <div class="info" markdown="1">

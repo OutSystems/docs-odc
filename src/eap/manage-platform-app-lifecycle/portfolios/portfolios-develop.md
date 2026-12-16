@@ -41,19 +41,21 @@ Developing in a multi-portfolio organization requires ODC Studio version 1.7.13 
 
 Every asset (app, library, workflow, agentic app) belongs to a specific portfolio, selected at creation. ODC doesn't provide a built-in way to move assets between portfolios. Choosing the right portfolio at creation helps you avoid rework.
 
-## Element availability across portfolios
+## Element availability across portfolios {#element-availability}
 
 Which elements you can consume depends on the asset type and the portfolio the asset belongs to:
 
-* **Libraries** are available across all portfolios. You can consume any library in your organization regardless of where it lives.
+* **Libraries** can be used across portfolios.
 
-* **Public elements from apps** (service actions, entities) are only available within the same portfolio.
+* **Shareable elements from apps** (service actions, entities) can be used only within the same portfolio.
+
+A sharing rule decides which assets can use the shareable elements of another asset. For more information, refer to [Control element reuse with sharing rules](../sharing-rules/sharing-rules.md).
 
 Accessing an element in another portfolio requires a [library](../../building-apps/libraries/libraries.md) for shared logic or a [REST API](../../integration-with-systems/exposing_rest/intro.md) for shared data.
 
 ## Libraries for shared logic
 
-[Libraries](../../building-apps/libraries/libraries.md) are the primary way to share logic across portfolios. Common candidates include validation rules, UI components, integration connectors, and utility functions. Any asset in any portfolio can consume a library.
+[Libraries](../../building-apps/libraries/libraries.md) are the primary way to share logic across portfolios. Common candidates include validation rules, UI components, integration connectors, and utility functions. An asset in any portfolio can use a library.
 
 Libraries are stateless. They can't persist data. If you need to share data across portfolios, a REST API is the right approach.
 
@@ -63,7 +65,7 @@ ODC Studio notifies you when an updated library version is available. Reviewing 
 
 To read or write data owned by an app in another portfolio, the data-owning app exposes a [REST API](../../integration-with-systems/exposing_rest/intro.md). You consume it like any external integration.
 
-Unlike libraries, REST APIs aren't discoverable through the public elements mechanism. REST API consumption typically requires coordination with the API owner for the base URL, available methods, and authentication requirements.
+Unlike libraries, REST APIs aren't listed in **Add shared elements**. REST API consumption typically requires coordination with the API owner for the base URL, available methods, and authentication requirements.
 
 ## Breaking changes and cross-portfolio impact
 
@@ -87,10 +89,12 @@ Each portfolio has its own stages and CI/CD delivery process. Deployments and pr
 
 ## Quick reference
 
+The following table shows where you can use each element. Wherever an element is available, a sharing rule decides which assets can use it.
+
 | Element | Within a portfolio | Across portfolios |
 | --- | --- | --- |
-| Service actions | Available | Not available — use libraries or REST APIs |
-| Entities (read-only) | Available | Not available — use REST APIs |
+| Service actions | Available | Not available. Use libraries or REST APIs. |
+| Entities (read-only) | Available | Not available. Use REST APIs. |
 | Libraries | Available | Available |
 | External libraries | Available | Available |
 | Templates | Available | Available (one-time copy at creation) |

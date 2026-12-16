@@ -22,6 +22,10 @@ coverage-type:
   - remember
   - understand
   - evaluate
+topic:
+  - dependency-strength
+  - producer-runtime-impact
+isautopublish: true
 ---
 
 # Handle changes in exposed functionality
@@ -68,8 +72,8 @@ The following examples of changes immediately impact the consumers and eventuall
 | Delete an output parameter | Service Action, Event | The producer does not send the output parameter value; the default value is assumed, which may result in runtime errors. |
 | Change the data type of an attribute<br/>Delete a used attribute | Entity (Database), Static Entity | Some data type changes might be compatible at runtime and not produce an immediate error. For example: changing from Integer to Long Integer or any simple type to Text. |
 | Delete a used record | Static Entity | |
-| Delete a used element | All [public elements](../../app-architecture/reuse-elements.md#public-elements--public-elements-) | |
-| Rename | All [public elements](../../app-architecture/reuse-elements.md#public-elements--public-elements-) | |
+| Delete a used element | All [shareable elements](../../app-architecture/reuse-elements.md#public-elements) | |
+| Rename | All [shareable elements](../../app-architecture/reuse-elements.md#public-elements) | |
 
 ### Non-immediate changes
 
@@ -90,3 +94,9 @@ Examples of changes that produce TrueChange errors:
 | Delete a used record | Static Entity | |
 | Delete a used attribute<br/>Change data type of an attribute | Static Entity, Structure | Some data type changes might be compatible and produce a TrueChange warning instead of an error. For example: changing from Integer to Long Integer or any simple type to Text. |
 | Delete | Client Action, Server Action, Block, Image, Theme, Static Entity, Structure, Script, Event | |
+
+## Changes that remove sharing
+
+Changes to sharing also affect consumers, even when the element itself doesn't change. A consumer loses access to a producer when someone changes or removes a sharing rule of the producer so that it no longer allows the consumer, or when you set the **Shareable** property of a used element to **No**.
+
+Running apps keep working. Publishing a version is blocked when the asset uses an element from a producer that isn't shared with it. To keep the consumer publishing, share the producer with the consumer again. For more information, refer to [Sharing rules when you publish, clone, and install](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md).

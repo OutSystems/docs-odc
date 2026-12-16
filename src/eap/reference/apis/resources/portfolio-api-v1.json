@@ -28,7 +28,7 @@
           "deployed-assets"
         ],
         "summary": "Retrieves a list of deployed assets.",
-        "description": "Retrieves a list of deployed assets containing updated deployment status per environment (stage).\nDeprecated since 2026-07-08. Use GET /portfolios/v2/deployed-assets instead.\nThis endpoint will be removed on or after 2027-01-08.\n\nThe result only shows assets in environments (stages) for which the API Client has **Stage > View stage** permission.",
+        "description": "Retrieves a list of deployed assets containing updated deployment status per environment (stage).\nDeprecated since 2026-07-08. Use GET /portfolios/v2/deployed-assets instead.\nThis endpoint will be removed on or after 2027-01-08.\n\nThe result only shows assets in environments (stages) for which the API Client has **Portfolio management > View stage** permission.",
         "operationId": "DeployedAssets_ListAssets",
         "parameters": [
           {
@@ -50,7 +50,7 @@
           {
             "name": "type",
             "in": "query",
-            "description": "Asset types on which to filter, comma separated. Available values: WebApplication, MobileApplication, Workflow, Agent.",
+            "description": "Asset types on which to filter, comma separated. For example: WebApplication, MobileApplication, Workflow, Agent.\nFor the full list of asset types, see the assetTypes filter of GET /assets in the Asset Repository API.",
             "schema": {
               "type": "array",
               "items": {
@@ -95,15 +95,25 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Sort order of the elements.\n-element1 for descending, element2 for ascending.\nFor nested sorting, the format is element1[key].element2 .\nMultiple orders joined by comma.\nExample: -element1,element2 to sort by element1 descending then by element2 ascending.\nSupported values for first order sorting: deployments (nested).\nFor nested sorting: deploymentDateTime.\nExample: deployments[environmentkey].deploymentDatetime .\nAttention: the sorting only applies to the assets, not to the deployments.\nThe deployments will always be sorted by the DeploymentDatetime, descending.",
+            "description": "Sort order of the elements.\n-element1 for descending, element2 for ascending.\nFor nested sorting, the format is element1[key].element2 .\nMultiple orders joined by comma.\nExample: -element1,element2 to sort by element1 descending then by element2 ascending.\nSupported values for first order sorting: deployments (nested).\nFor nested sorting: name, deploymentDateTime, isOutOfOrder.\nExample: deployments[environmentkey].deploymentDatetime .\nAttention: the sorting only applies to the assets, not to the deployments.\nThe deployments will always be sorted by the DeploymentDatetime, descending.",
             "schema": {
               "type": "string"
             }
           }
         ],
         "responses": {
-          "401": {
-            "description": "Unauthorized",
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeployedAssetPagedListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
             "content": {
               "application/json": {
                 "schema": {
@@ -112,8 +122,8 @@
               }
             }
           },
-          "400": {
-            "description": "Bad Request",
+          "401": {
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -151,20 +161,10 @@
                 }
               }
             }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeployedAssetPagedListResponse"
-                }
-              }
-            }
           }
         },
         "deprecated": true,
-        "x-os-permissions": "The result only shows assets in environments (stages) for which the API Client has **Stage > View stage** permission."
+        "x-os-permissions": "The result only shows assets in environments (stages) for which the API Client has **Portfolio management > View stage** permission."
       }
     },
     "/environments": {
@@ -173,11 +173,21 @@
           "environments"
         ],
         "summary": "Retrieves the list of environments (stages).",
-        "description": "Deprecated since 2026-07-08. Use GET /portfolios/v2/environments instead. Note that V2's\nEnvironmentsController does not use the in-memory response caching this V1 endpoint has.\nThis endpoint will be removed on or after 2027-01-08.\n\nThe result only shows environments (stages) for which the API Client has **Stage > View stage** permission.",
+        "description": "Deprecated since 2026-07-08. Use GET /portfolios/v2/environments instead. Note that V2's\nEnvironmentsController does not use the in-memory response caching this V1 endpoint has.\nThis endpoint will be removed on or after 2027-01-08.\n\nThe result only shows environments (stages) for which the API Client has **Portfolio management > View stage** permission.",
         "operationId": "Environments_ListEnvironments",
         "responses": {
-          "401": {
-            "description": "Unauthorized",
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
             "content": {
               "application/json": {
                 "schema": {
@@ -186,8 +196,8 @@
               }
             }
           },
-          "400": {
-            "description": "Bad Request",
+          "401": {
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -215,20 +225,10 @@
                 }
               }
             }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EnvironmentListResponse"
-                }
-              }
-            }
           }
         },
         "deprecated": true,
-        "x-os-permissions": "The result only shows environments (stages) for which the API Client has **Stage > View stage** permission."
+        "x-os-permissions": "The result only shows environments (stages) for which the API Client has **Portfolio management > View stage** permission."
       }
     }
   },
@@ -242,7 +242,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "description": "The type of asset (WebApplication, MobileApplication, Workflow).",
+            "description": "The asset type, for example WebApplication, MobileApplication, Workflow or Agent.\nFor the full list of asset types, see the assetTypes filter of GET /assets in the Asset Repository API. New asset types may be added without a new API version, so consumers should be prepared to receive them.",
             "nullable": true
           },
           "key": {

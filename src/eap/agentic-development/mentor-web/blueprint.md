@@ -60,7 +60,7 @@ For prompt patterns, refer to [Prompts for Mentor Web](prompts.md).
 
 ## Switch between local and referenced entities
 
-You can switch an entity between local and referenced directly in the blueprint. Local entities are defined within the app. Referenced entities come from other apps or external connections through Data Fabric. Switching between the two lets you iterate faster when deciding whether to build a custom data structure or reuse an existing one from another app or system.
+You can switch an entity between local and referenced directly in the blueprint. Local entities are defined within the app. Referenced entities come from other apps or external connections through Data Fabric. Switching between the two lets you iterate faster when deciding whether to build a custom data structure or reuse an existing one from another app or system. Entities from other apps are available only when the sharing rules of their producers let the generated app use them. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 ## Select a theme {#select-a-theme}
 

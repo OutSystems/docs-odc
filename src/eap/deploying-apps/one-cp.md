@@ -7,7 +7,6 @@ tags:
   - Development lifecycle
   - Libraries
   - Mentor
-  - Mentor Studio
 locale: en-us
 guid: 2c3f88e1-c53a-450d-9e36-ac83a7bf7a5d
 app_type: mobile apps, reactive web apps
@@ -31,6 +30,8 @@ topic:
 # Understanding 1-Click Publish
 
 1-Click Publish (1-CP) builds your app or library for the Development stage. Each publish that changes the asset stores a new revision. You can optionally add a message describing your changes when publishing.
+
+Sharing rules apply when you publish. For more information, refer to [Sharing rules when you publish, clone, and install](../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md).
 
 ## Publishing an app {#publishing-app}
 
@@ -60,7 +61,7 @@ When you click the 1-Click Publish button to publish a library, ODC initiates th
 
 A library reference is a strong reference, so ODC merges the library's package into the container of each asset that consumes it. A library runs inside its consumers, so the consuming asset owns the database scripts that ODC generates. Libraries define static entities that act as enumerations, and data storage and queries stay with the consuming app.
 
-To make a library's elements available to other assets, you release it in the ODC Portal. For more information, refer to [Release a new version of a library](../building-apps/libraries/libraries.md#release-library).
+To let other assets use a library's elements, you release it in the ODC Portal. Sharing rules also decide which assets can use them. For more information, refer to [Release a new version of a library](../building-apps/libraries/libraries.md#release-library).
 
 ## Adding a message when publishing {#adding-message}
 
@@ -98,3 +99,11 @@ In the publish dialog, choose one of the following:
 * Ask Mentor to rewrite the message, then review it again.
 
 Mentor drafts the message, and you decide when to publish. The same character limit and read-only record apply.
+
+## Related resources {#related-resources}
+
+For more information about deploying a published revision, refer to:
+
+* [Deploying assets](deploy-apps.md): deploy your published revision to a stage.
+
+* [Guidance for deployment inconsistencies](deployment-inconsistencies.md): resolve impact analysis warnings and blockers during deployment.

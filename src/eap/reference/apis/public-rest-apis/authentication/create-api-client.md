@@ -85,6 +85,8 @@ To create a new API client, follow these steps:
 
     To call the team endpoints that change teams, the API client needs the **User and access management > Manage teams** permission. These endpoints create, update, and delete a team, change its members, and add or remove its assets. The endpoints that only read teams don't need it.
 
+    To change a sharing policy with the Asset Governance API, the API client needs the **Asset management > Share elements** permission. When the policy belongs to a team, the API client also needs the **User and access management > Manage teams** permission. The endpoints that read sharing policies accept an API client with any permission.
+
     ![Permissions configuration screen for API client in ODC portal, showing various stages and user management options.](images/assign-user-mgmt-permissions-pl.png "Assign Permissions to API Client")
 
     If you do not configure permissions for the API client when created, its status will be set to **Needs attention**. You must [configure the necessary permissions](#edit-permissions-of-api-client) later.

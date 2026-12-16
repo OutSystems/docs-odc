@@ -1,8 +1,12 @@
 ---
 summary: Create Emails in OutSystems Developer Cloud (ODC) with Mentor Studio or in ODC Studio.
 tags:
-  - Screens
+  - AI
+  - CSS
+  - Data
+  - Mentor Studio
   - Themes
+  - UI
   - Widgets
 locale: en-us
 guid: 4DB954E5-AD44-43A3-9FE0-1D29C5FBE109

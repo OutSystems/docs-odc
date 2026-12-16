@@ -66,7 +66,7 @@ Mentor Studio supports a range of development tasks. The following table describ
 | Modernize legacy code | Redesign UI patterns or refactor outdated logic | "Update the CustomerList screen to use the card layout." |
 | Manage technical debt | Identify areas that need improvement | "What technical debt exists in the OrderManagement app?" |
 | Break down complex tasks | Decompose large requirements into smaller steps | "Break down adding user authentication into tasks." |
-| Reuse existing assets | Reference public elements that other apps expose in the tenant | "Use the public Customer entity from the CRM app to build a contacts screen." |
+| Reuse existing assets | Reference shareable elements that other assets expose and that the sharing rules of their producers let your asset use | "Use the shareable Customer entity from the CRM app to build a contacts screen." |
 | Build a data model from a document | Attach an ERD, table definition, or requirement spec, including descriptions and entity relationship diagrams, to generate entities and attributes that reuse your existing data model | "Use the attached DataModel.pdf and create the Order and OrderItem entities it describes, reusing the existing Customer entity." |
 | Generate a screen from a design | Attach a Figma export or mockup to generate a screen with a matching layout, containers, and widgets | "Use the attached OrderDashboard.png and create the OrderDashboard screen it shows." |
 | Debug from a pasted log | Attach an error log to identify the cause of a failure | "Use the attached error-log.txt and explain why the CreateOrder action is failing." |
@@ -75,18 +75,18 @@ Mentor Studio supports a range of development tasks. The following table describ
 | Recreate legacy logic | Attach a Java, Python, or JavaScript source file to recreate its business rules as a server action | "Use the attached CalculateDiscount.java and create a server action that implements the same rules." |
 | Generate or restyle a screen from web files | Attach an HTML or CSS file to generate a screen with a matching structure or to apply its styles | "Use the attached OrderForm.html and create the OrderForm screen it describes." |
 
-## Reuse tenant public elements {#reuse-public-elements}
+## Reuse shareable elements {#reuse-shareable-elements}
 
-Mentor Studio reuses the public elements that other apps expose in your tenant, so you build on existing assets. Reusable public elements include entities, actions, and the actions that call agents from agentic apps, such as a `CallAgent01_Intake` action exposed by a loan origination app.
+Mentor Studio reuses the shareable elements that other assets expose, so you build on existing assets. Reusable shareable elements include entities, actions, and the actions that call agents from agentic apps, such as a `CallAgent01_Intake` action exposed by a loan origination app.
 
 The reliable path is to add the element yourself, then reference it:
 
-1. In ODC Studio, add the public element to your app through the **Add public elements** flow. For the steps, refer to [Use public elements](../../building-apps/libraries/use-public-elements.md).
+1. In ODC Studio, add the shareable element to your app through the **Add shared elements** window. For the steps, refer to [Use shared elements](../../building-apps/libraries/use-public-elements.md).
 1. Reference the element by name in your prompt and ask Mentor to use it, for example "Call the `CallAgent01_Intake` action from a new intake screen."
 
-Mentor can also add a public element for you as a convenience. When you reference an element that Mentor locates in the tenant, Mentor surfaces the matching public elements, asks you to confirm, and adds the one you select. Confirm the producer when several elements share a name, so Mentor consumes the correct one.
+Mentor can also add a shareable element for you as a convenience. When you reference an element that Mentor locates, Mentor surfaces the matching shareable elements, asks you to confirm, and adds the one you select. Confirm the producer when several elements share a name, so Mentor consumes the correct one.
 
-Mentor and the **Add public elements** flow find an element only when the producer set its **Public** property to **Yes** and published it to the Development stage. For background on public elements and producer-consumer dependencies, refer to [Reuse elements across apps](../../app-architecture/reuse-elements.md).
+Mentor and the **Add shared elements** window find an element only when the producer set its **Shareable** property to **Yes**, published it to the Development stage, and the producer's sharing rules let your asset use it. The asset you edit with Mentor is a consumer like any other asset, and Mentor needs no extra configuration. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 ## Scope {#scope}
 

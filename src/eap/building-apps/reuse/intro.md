@@ -31,7 +31,7 @@ Depending on the type of element exposed by a producer, OutSystems generates a *
 
 <div class="info" markdown="1">
 
-In a multi-portfolio organization, public elements from apps, such as service actions and entities, are reusable only within the same portfolio. Libraries and external libraries are reusable across portfolios. This means weak dependencies (app-to-app) only exist within a portfolio, while strong dependencies (via libraries) can span portfolios.
+A sharing rule decides which assets can use the shareable elements of another asset. Only libraries can be used across portfolios, so weak dependencies (app-to-app) only exist within a portfolio, while strong dependencies (via libraries) can span portfolios. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 </div>
 
@@ -56,6 +56,8 @@ In runtime, the consumer only needs to know the **signature** of the element to 
 For more information about reusing elements and managing dependencies, refer to:
 
 * [Reuse elements across apps](../../app-architecture/reuse-elements.md)
+
+* [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md)
 
 * [Libraries](../libraries/libraries.md)
 

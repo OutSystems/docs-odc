@@ -16,6 +16,7 @@ audience:
 tags:
   - CI/CD
   - Deploy
+  - REST
   - Security
 outsystems-tools:
   - odc portal

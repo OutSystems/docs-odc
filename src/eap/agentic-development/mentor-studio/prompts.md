@@ -30,7 +30,7 @@ This cookbook provides prompt examples for modifying apps with Mentor Studio. Ex
 
 ## Before you start {#before-you-start}
 
-Mentor reads the element you select and the view you have open in ODC Studio. Select an element, then refer to it directly, such as "modify this action." To act on a different element, name it in your prompt instead, such as "modify the ValidateEmail action." After you add a public element through **Add public elements**, reference it by name the same way. Mentor also finds and adds a public element when you reference one it locates in the tenant.
+Mentor reads the element you select and the view you have open in ODC Studio. Select an element, then refer to it directly, such as "modify this action." To act on a different element, name it in your prompt instead, such as "modify the ValidateEmail action." After you add a shareable element through **Add shared elements**, reference it by name the same way. Mentor also finds and adds a shareable element when you reference one it locates and the sharing rules of its producer let your asset use it.
 
 ## Logic {#logic}
 
@@ -64,8 +64,8 @@ Use these prompts as starting points to send an email and attach files to it fro
 
 Use these prompts as starting points to create events, handle them, and trigger them from database changes. Replace the element names with the names in your app.
 
-* **Create an event:** Create a public event named `OnPurchaseStarted` with an input parameter `ProductId` of type Product Identifier. Trigger it at the end of the `PlacePurchase` server action, and handle it in this app with a new server action named `UpdateStock`.
-* **Handle an event from another app:** Handle the public `OnPurchaseStarted` event from the `Storefront` app with a new server action named `CheckFraud`, and log any exception with the All Exceptions handler.
+* **Create an event:** Create a shareable event named `OnPurchaseStarted` with an input parameter `ProductId` of type Product Identifier. Trigger it at the end of the `PlacePurchase` server action, and handle it in this app with a new server action named `UpdateStock`.
+* **Handle an event from another app:** Handle the shareable `OnPurchaseStarted` event from the `Storefront` app with a new server action named `CheckFraud`, and log any exception with the All Exceptions handler.
 * **Add a database event:** Add an `OnUpdate` database event to the `Payment` entity that triggers the `PaymentUpdated` event with the `Payment` identifier as its input parameter, and handle `PaymentUpdated` with a new server action named `NotifyAccountOwner`.
 
 ### Server action prompts
@@ -124,14 +124,14 @@ Use these prompts as starting points for specific data modeling tasks. Use ficti
 * **Create a many-to-many relationship:** Create a `Review` entity as a junction between the `User` and `Place` entities in a many-to-many relationship. Add the attributes `Classification` (Integer), `Comments` (Text), and `SubmittedOn` (Date).
 * **Add records:** Add three records to the `Place` entity with fictional names, addresses, and phone numbers.
 
-## Reuse public elements {#reuse-elements}
+## Reuse shareable elements {#reuse-elements}
 
-Use these prompts to reuse public elements that other apps expose in the tenant. Add the element through **Add public elements** first, or let Mentor find and add it for you.
+Use these prompts to reuse shareable elements that other assets expose. Add the element through **Add shared elements** first, or let Mentor find and add it for you. Mentor finds only the elements that the sharing rules of their producers let your asset use. For more information, refer to [Reuse shareable elements](capabilities.md#reuse-shareable-elements).
 
 ### Prompt progression {#reuse-progression}
 
-* Basic: Use the public `CallAgent01_Intake` action to call the intake agent from a new `ProcessIntake` screen.
-* Detailed: List the public elements available in this tenant, then add the `CallAgent01_Intake` action from the `LoanOrigination` app and call it from a new `ProcessIntake` screen that captures applicant documents.
+* Basic: Use the shareable `CallAgent01_Intake` action to call the intake agent from a new `ProcessIntake` screen.
+* Detailed: List the shareable elements that this app can use, then add the `CallAgent01_Intake` action from the `LoanOrigination` app and call it from a new `ProcessIntake` screen that captures applicant documents.
 
 ## Attach a file {#attach-file}
 

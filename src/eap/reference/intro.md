@@ -20,6 +20,9 @@ outsystems-tools:
   - odc studio
 coverage-type:
   - remember
+topic:
+  - authentication-actions
+  - use-system-actions
 isautopublish: true
 ---
 
@@ -27,7 +30,7 @@ isautopublish: true
 
 ## Libraries
 
-Libraries provided by OutSystems that you can use to extend the capabilities of your apps. To learn more about how to use these libraries see [here](../building-apps/libraries/use-public-elements.md).
+Libraries provided by OutSystems that you can use to extend the capabilities of your apps. For more information about adding these libraries to an app, refer to [Use shared elements](../building-apps/libraries/use-public-elements.md).
 
 ### Binary Data
 
@@ -381,7 +384,7 @@ Authentication actions for built-in and/or external identity providers.
 
 <div class="info" markdown="1">
 
-(*) Due to a temporary technical limitation, you must add this action from the public elements. Navigate to the **Add public elements** icon on the top toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
+(*) Due to a temporary technical limitation, you must add this action from the shared elements. Navigate to the **Add shared elements** icon on the top toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
 
 </div>
 
@@ -406,6 +409,6 @@ User actions for built-in and/or external identity providers.
 
 <div class="info" markdown="1">
 
-(*) Due to a temporary technical limitation, you must add this action from the public elements. Navigate to the **Add public elements** icon on the top toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
+(*) Due to a temporary technical limitation, you must add this action from the shared elements. Navigate to the **Add shared elements** icon on the top toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
 
 </div>

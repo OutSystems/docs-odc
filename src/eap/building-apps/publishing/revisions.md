@@ -75,7 +75,7 @@ Library revisions increment the same way app revisions do, and the number is imm
 The release process sets a version number on a particular revision, following this lifecycle:
 
 1. **Develop and test**: Publish revisions iteratively in ODC Studio. You test a library inside one app at a time, and each publish updates that test app to the revision you published.
-1. **Release**: Set a semantic version number (major.minor.patch) and write release notes in the ODC Portal. Release notes are required. Releasing the first version makes the library's elements available to the other assets in your organization.
+1. **Release**: Set a semantic version number (major.minor.patch) and write release notes in the ODC Portal. Release notes are required. Releasing the first version lets other assets use the library's shareable elements, within the limits of the sharing rules.
 1. **Update consumers**: ODC Studio notifies developers that a version is available. Each developer accepts or dismisses the update, which keeps the consuming asset on a version its developer chose.
 
 Each consumer includes the library's package in its own container, so a library version reaches a stage inside the assets that consume it. For more information about library versioning, refer to [Libraries versioning](../libraries/libraries.md#libraries-versioning).

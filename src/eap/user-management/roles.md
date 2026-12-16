@@ -165,6 +165,7 @@ Some permissions are automatically inherited by others to ensure consistent beha
 | Asset management | Debug | Users can view, open and debug assets. | Organization <br/> Team <br/> Asset |
 | Asset management | Change | Users can view, open, debug and publish assets. | Organization <br/> Team <br/> Asset |
 | Asset management | Delete | Users can delete assets. | Organization <br/> Team <br/> Asset |
+| Asset management | **Share elements** | Users can manage the sharing rules over all shareable elements of assets. | Organization <br/> Asset |
 | Mentor | Use | Users can use Mentor to generate or edit assets. | Organization |
 | Portfolio management | Manage portfolio | Users can rename a portfolio and reorder its stages. | Organization |
 | Portfolio management | Manage stage | Users can rename a stage within a portfolio. Necessary to configure self-hosted stages. | Organization |
@@ -213,6 +214,23 @@ Some permissions are automatically inherited by others to ensure consistent beha
 | Subscriptions | View subscription | Users can view the organization's subscription information. | Organization |
 | Maintenance | View platform updates | Users can view the list of asset and platform updates. | Organization <br/> Team <br/> Asset |
 | Maintenance | Manage platform updates | Users can manage the scheduling of updates. | Organization |
+
+### Manage teams permission {#manage-teams}
+
+The **Manage teams** permission applies to every team in the organization. You can't scope it to one team. A team role can't grant **Manage teams**: grant it through an organization role.
+
+You don't need the **Manage teams** permission to add an asset that you created, and that has no team, to a team you belong to. For more information, refer to [Add assets to a team](it-users/manage-teams.md#add-assets).
+
+### Share elements permission {#share-elements}
+
+The **Share elements** permission lets a user manage the sharing rules that decide which assets can use the shareable elements of other assets. The permission works as follows:
+
+* The **Share elements** permission is granted per portfolio, at organization scope (for the portfolios the role covers) or at asset scope (for one asset). Changing the rules of an asset needs it over that asset. Changing the rules of a team, a portfolio, or the organization needs it at organization scope.
+* It doesn't grant **Open**. A user needs the **Open** permission to open an asset.
+* The built-in Administrator role has it.
+* If you remove it from a role, the sharing rules that users already created stay in place.
+
+For more information, refer to [Control element reuse with sharing rules](../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 ## Recommended custom roles for members (IT-users) {#recommended-custom-roles}
 

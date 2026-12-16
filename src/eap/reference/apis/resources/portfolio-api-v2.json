@@ -28,7 +28,7 @@
           "deployed-assets"
         ],
         "summary": "Retrieves a list of deployed assets.",
-        "description": "Retrieves a list of deployed assets containing updated deployment status per environment (stage).\nURLs are constructed using the environment's default domain combined with the entry point URL.\n\nAPI client must have at least one permission. The result only shows assets in environments (stages) for which the API Client has **Stage > View stage** permission.",
+        "description": "Retrieves a list of deployed assets containing updated deployment status per environment (stage).\nURLs are constructed using the environment's default domain combined with the entry point URL.\n\nAPI client must have at least one permission. The result only shows assets in environments (stages) for which the API Client has **Portfolio management > View stage** permission.",
         "operationId": "DeployedAssets_ListAssets",
         "parameters": [
           {
@@ -38,6 +38,14 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "isOutOfOrder",
+            "in": "query",
+            "description": "Filter by out-of-order deployments. Returns only deployments whose out-of-order flag matches.",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -59,7 +67,7 @@
           {
             "name": "type",
             "in": "query",
-            "description": "Asset types on which to filter, comma separated. Available values: WebApplication, MobileApplication, Workflow, Agent.",
+            "description": "Asset types on which to filter, comma separated. For example: WebApplication, MobileApplication, Workflow, Agent.\nFor the full list of asset types, see the assetTypes filter of GET /assets in the Asset Repository API.",
             "schema": {
               "type": "array",
               "items": {
@@ -104,15 +112,25 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Sort order of the elements.\n-element1 for descending, element2 for ascending.\nFor nested sorting, the format is element1[key].element2 .\nMultiple orders joined by comma.\nExample: -element1,element2 to sort by element1 descending then by element2 ascending.\nSupported values for first order sorting: deployments (nested).\nFor nested sorting: deploymentDateTime.\nExample: deployments[environmentkey].deploymentDatetime .\nAttention: the sorting only applies to the assets, not to the deployments.\nThe deployments will always be sorted by the DeploymentDatetime, descending.",
+            "description": "Sort order of the elements.\n-element1 for descending, element2 for ascending.\nFor nested sorting, the format is element1[key].element2 .\nMultiple orders joined by comma.\nExample: -element1,element2 to sort by element1 descending then by element2 ascending.\nSupported values for first order sorting: deployments (nested).\nFor nested sorting: name, deploymentDateTime, isOutOfOrder.\nExample: deployments[environmentkey].deploymentDatetime .\nAttention: the sorting only applies to the assets, not to the deployments.\nThe deployments will always be sorted by the DeploymentDatetime, descending.",
             "schema": {
               "type": "string"
             }
           }
         ],
         "responses": {
-          "401": {
-            "description": "Unauthorized",
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeployedAssetPagedListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
             "content": {
               "application/json": {
                 "schema": {
@@ -121,8 +139,8 @@
               }
             }
           },
-          "400": {
-            "description": "Bad Request",
+          "401": {
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -160,19 +178,9 @@
                 }
               }
             }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeployedAssetPagedListResponse"
-                }
-              }
-            }
           }
         },
-        "x-os-permissions": "API client must have at least one permission. The result only shows assets in environments (stages) for which the API Client has **Stage > View stage** permission."
+        "x-os-permissions": "API client must have at least one permission. The result only shows assets in environments (stages) for which the API Client has **Portfolio management > View stage** permission."
       }
     },
     "/environments": {
@@ -194,6 +202,26 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -214,16 +242,6 @@
               }
             }
           },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
           "429": {
             "description": "Too Many Requests",
             "content": {
@@ -233,20 +251,10 @@
                 }
               }
             }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/EnvironmentListResponse"
-                }
-              }
-            }
           }
         },
-        "x-os-permissions": "The result only shows environments (stages) for which the API Client has **Stage > View stage** permission.",
-        "description": "\n\nThe result only shows environments (stages) for which the API Client has **Stage > View stage** permission."
+        "x-os-permissions": "The result only shows environments (stages) for which the API Client has **Portfolio management > View stage** permission.",
+        "description": "\n\nThe result only shows environments (stages) for which the API Client has **Portfolio management > View stage** permission."
       },
       "patch": {
         "tags": [
@@ -324,8 +332,8 @@
             }
           }
         },
-        "x-os-permissions": "Requires **Portfolio management > Manage stages** permission for environments when changing name only, and **Portfolio management > Manage portfolio** when changing order.",
-        "description": "\n\nRequires **Portfolio management > Manage stages** permission for environments when changing name only, and **Portfolio management > Manage portfolio** when changing order."
+        "x-os-permissions": "Requires **Portfolio management > Manage stage** permission for environments when changing name only, and **Portfolio management > Manage portfolio** when changing order.",
+        "description": "\n\nRequires **Portfolio management > Manage stage** permission for environments when changing name only, and **Portfolio management > Manage portfolio** when changing order."
       }
     },
     "/environments/{environmentKey}": {
@@ -417,8 +425,8 @@
             }
           }
         },
-        "x-os-permissions": "Requires **Portfolio management > Manage stages** permission for environments when changing name only, and **Portfolio management > Manage portfolio** when changing order.",
-        "description": "\n\nRequires **Portfolio management > Manage stages** permission for environments when changing name only, and **Portfolio management > Manage portfolio** when changing order."
+        "x-os-permissions": "Requires **Portfolio management > Manage stage** permission for environments when changing name only, and **Portfolio management > Manage portfolio** when changing order.",
+        "description": "\n\nRequires **Portfolio management > Manage stage** permission for environments when changing name only, and **Portfolio management > Manage portfolio** when changing order."
       }
     },
     "/libraries": {
@@ -517,8 +525,18 @@
           }
         ],
         "responses": {
-          "401": {
-            "description": "Unauthorized",
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibraryPagedListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
             "content": {
               "application/json": {
                 "schema": {
@@ -527,8 +545,8 @@
               }
             }
           },
-          "400": {
-            "description": "Bad Request",
+          "401": {
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -563,16 +581,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LibraryPagedListResponse"
                 }
               }
             }
@@ -620,6 +628,26 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortfolioPagedListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -636,26 +664,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PortfolioPagedListResponse"
                 }
               }
             }
@@ -771,7 +779,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "description": "The type of asset (WebApplication, MobileApplication, Workflow).",
+            "description": "The asset type, for example WebApplication, MobileApplication, Workflow or Agent.\nFor the full list of asset types, see the assetTypes filter of GET /assets in the Asset Repository API. New asset types may be added without a new API version, so consumers should be prepared to receive them.",
             "nullable": true
           },
           "key": {
@@ -910,6 +918,10 @@
             "description": "The portfolio key associated with the environment of the deployment.",
             "format": "uuid",
             "nullable": true
+          },
+          "isOutOfOrder": {
+            "type": "boolean",
+            "description": "Whether the deployment was out-of-order."
           }
         },
         "additionalProperties": false,
@@ -959,7 +971,7 @@
           },
           "hosting": {
             "type": "string",
-            "description": "The hosting type (oscloud, selfhosted).",
+            "description": "The environment hosting type. Possible values: oscloud and selfhosted.\nNew values may be added without a new API version, so consumers should be prepared to receive values not listed here.",
             "nullable": true
           },
           "status": {
@@ -1018,7 +1030,7 @@
           },
           "type": {
             "type": "string",
-            "description": "The type of library (LowCodeLibrary, ExtensionLibrary, ExternalLibrary, WidgetLibrary).",
+            "description": "The library type. Possible values: LowCodeLibrary, ExtensionLibrary, ExternalLibrary, WidgetLibrary and MobileLibrary.\nNew values may be added without a new API version, so consumers should be prepared to receive values not listed here.",
             "nullable": true
           },
           "isBuiltIn": {
@@ -1141,6 +1153,14 @@
         "type": "object",
         "additionalProperties": false
       },
+      "ManagementType": {
+        "enum": [
+          "CustomerManaged",
+          "PartnerManaged"
+        ],
+        "type": "string",
+        "description": "Who manages a Hybrid/SelfHosted portfolio's self-hosted footprint."
+      },
       "PageInfoWithTotals": {
         "type": "object",
         "properties": {
@@ -1230,7 +1250,16 @@
           },
           "type": {
             "type": "string",
-            "description": "The portfolio hosting type.",
+            "description": "The portfolio type. Possible values: Cloud, Hybrid, SelfHosted, O11Cloud, O11Hybrid and O11SelfManaged.\nThe values Cloud, Hybrid and SelfHosted identify ODC portfolios. The values O11Cloud, O11Hybrid and O11SelfManaged identify O11 portfolios.\nNew values may be added without a new API version, so consumers should be prepared to receive values not listed here.",
+            "nullable": true
+          },
+          "managementType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ManagementType"
+              }
+            ],
+            "description": "Who manages the portfolio's self-hosted footprint (CustomerManaged, PartnerManaged).\nNull for portfolios that are not self-hosted-capable (e.g. Cloud) or when the value is unknown.",
             "nullable": true
           },
           "isMainPortfolio": {

@@ -60,7 +60,7 @@ User profile information is synchronized to the [User entity](user.md#user-1) be
 
 <div class="info" markdown="1">
 
-You must first add this action due to a temporary technical limitation. Navigate to the **Add public elements** icon on the top toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
+You must first add this action due to a temporary technical limitation. Navigate to the **Add shared elements** icon on the top toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
 
 </div>
 
@@ -100,7 +100,7 @@ Logs out the user from the built-in identity provider.
 
 <div class="info" markdown="1">
 
-You must first add this action due to a temporary technical limitation. Navigate to the **Add public elements** icon on the top toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
+You must first add this action due to a temporary technical limitation. Navigate to the **Add shared elements** icon on the top toolbar of ODC Studio or use the **Ctrl+Q** shortcut. Search for the action, select it, and click **Add**.
 
 </div>
 

@@ -65,6 +65,8 @@ Cross-portfolio libraries typically sit with a platform group or Center of Excel
 
 A team can own shared libraries regardless of portfolio, so you can track who's responsible for them. For more information, refer to [Teams and asset ownership](../../user-management/it-users/teams.md).
 
+Owning a library through a team doesn't give or block access to it. A sharing rule decides which assets can use its shareable elements, and assets in other portfolios can use it unless the sharing rule of the library doesn't allow them. For more information, refer to [Control element reuse with sharing rules](../sharing-rules/sharing-rules.md).
+
 ### Shared building blocks portfolio
 
 A dedicated portfolio for those libraries gives the platform group its own delivery process and governance while other portfolios consume the libraries.
@@ -92,6 +94,8 @@ The following checks help you confirm the design for each portfolio:
 * All apps that need to share service actions and entities are in the same portfolio.
 
 * Shared functionality is in libraries, not duplicated across portfolios.
+
+* Each library is shared with the assets in other portfolios that use it.
 
 * Cross-portfolio data flows use REST APIs with clear ownership of each endpoint.
 

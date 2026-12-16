@@ -75,7 +75,7 @@ The following is a screenshot showing an expression in the expression editor. Th
 
 ![Screenshot showing an expression in the expression editor](images/operands-ss.png "Expression Editor")
 
-## Correct operand output
+## Correct operand output {#correct-operand-output}
 
 The platform guarantees that the model is valid, and you decide whether the operands express what you need. The following checks are examples, not a complete list.
 
@@ -85,8 +85,8 @@ The platform guarantees that the model is valid, and you decide whether the oper
 * **Functions.** Each function is a built-in function, a user-defined function in the app, or a function that the app consumes from a library.
 * **Smart names.** A value named with a smart name, such as **PurchaseDate**, has the data type that ODC Studio sets from the name.
 
-## Related resources
+## Related resources {#related-resources}
 
-The following resource describes what the platform guarantees and what you check in a Mentor Studio proposal.
+The following resource describes what the platform guarantees and what you check in an AI Mentor Studio proposal.
 
-* For what the platform guarantees and what you validate, refer to [Platform guarantees and AI interpretation](../../../agentic-development/odc-ai-and-platform.md).
+* For more information about what the platform guarantees and what you validate, refer to [Platform guarantees and AI interpretation](../../../agentic-development/odc-ai-and-platform.md).

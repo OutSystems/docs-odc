@@ -46,23 +46,23 @@ For a consumer app, name the producer app and the event.
 
 For example, the following sentences form one prompt:
 
-* "Create a public event named OnPurchaseStarted with an input parameter ProductId of type Product Identifier."
+* "Create a shareable event named OnPurchaseStarted with an input parameter ProductId of type Product Identifier."
 * "Trigger it at the end of the PlacePurchase server action, and handle it in this app with a new server action named UpdateStock."
 
-To handle an event that another app produces, add the event to your app as a public element first, then reference the event by name in your prompt. The producer app must set the **Public** property of the event to **Yes** and be published. For more information, refer to [Reuse tenant public elements](../../agentic-development/mentor-studio/capabilities.md#reuse-tenant-public-elements).
+To handle an event that another app produces, add the event to your app through **Add shared elements** first, then reference the event by name in your prompt. The producer app must set the **Shareable** property of the event to **Yes**, be published, and be shared with your app. For more information about how sharing rules decide this, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md). For more information about reusing elements with Mentor Studio, refer to [Capabilities and patterns for Mentor Studio](../../agentic-development/mentor-studio/capabilities.md).
 
 ### Validate the event
 
 The platform guarantees that the model is valid, and you decide whether the event, its trigger, and its handler implement your requirement. In the **Events** and **Logic** tabs of ODC Studio, check the following:
 
-* The event has the **Public** property set to **Yes** when other apps must handle it.
+* The event has the **Shareable** property set to **Yes** when other apps must handle it.
 * The event input parameters use basic data types. Binaries, structures, lists, and entity records aren't valid, and a Text parameter holds at most 2000 characters. The payload doesn't exceed 10KB.
 * A server action or a service action triggers the event, and the **Trigger Event** element selects the event you expect.
 * When the event data comes from the same transaction, the logic commits the transaction before it triggers the event.
 * The **Handler** property of the event, or of the event added to the consumer app, selects the server action that implements the handling logic.
 * The handler logic doesn't depend on the order of delivery and completes within 2 minutes.
 * The producer and the consumer apps handle the exceptions that events raise with **All Exceptions**. For more information, refer to [Error processing in events](#error-processing-in-events).
-* After you publish the producer app, the consumer app can add the event as a public element.
+* After you publish the producer app, the consumer app can add the event through **Add shared elements** when the producer app is shared with it.
 
 ## Create an event manually in ODC Studio {#create-event}
 
@@ -78,7 +78,7 @@ To create an event in an app, follow these steps:
 
 1. Set the relevant properties for the new event:
 
-   1. If you want other apps to [handle or process](backend-events.md#publishersubscriber-model) the event, you must set the **Public** property to **Yes**.
+   1. If you want other apps to [handle or process](backend-events.md#publishersubscriber-model) the event, you must set the **Shareable** property to **Yes**.
 
    1. If you want to handle the event in the same app, select the **Handler** for the event. The handler can either be a new server action or an existing server action. For detailed information about processing events in a different consumer app, refer to [Handle an event](#handle-an-event).
 
@@ -114,7 +114,7 @@ To trigger an event in the producer app, follow these steps:
 
 1. Publish the app.
 
-Once the producer app is successfully published, the event is now available to be consumed and handled by other consumer apps.
+Once the producer app is successfully published, consumer apps that the producer app is shared with can consume and handle the event.
 
 ## Handle an event manually in ODC Studio {#handle-an-event}
 
@@ -124,17 +124,19 @@ To handle an event in the consumer app, follow these steps.
 
 1. Go to ODC Studio.
 
-1. On the **Events** tab, right-click **Events**, and select **Add public element**. The public element popup displays.
+1. On the **Events** tab, right-click **Events**, and select **Add shared elements**.
 
     ![ODC Studio interface showing the option to add a public element for handling events.](images/add-public-element-odcs.png "Add Public Element in ODC Studio")
 
 1. Select the producer app and choose the event you want to add.
 
-    The selected event and its input parameters are now added to the consumer app.
+    ODC Studio adds the selected event and its input parameters to the consumer app.
 
 1. From the event properties panel, click **Handler** and select the server action that handles the event. The sever action implements the logic to handle the event.
 
     ![ODC Studio interface showing how to select a handler for an event.](images/handle-event-odcs.png "Handle Event in ODC Studio")
+
+In **Add shared elements**, ODC Studio offers only the elements the asset is allowed to use. If the event you expect isn't listed, refer to [Troubleshoot sharing rules](../../manage-platform-app-lifecycle/sharing-rules/troubleshoot-sharing-rules.md).
 
 To handle an event in the producer app, you can select the server action to handle the event at the time the event was created.
 

@@ -6,6 +6,8 @@ tags:
   - Data
   - Indexes
   - Lifecycle
+  - Roles
+  - Settings
 guid: 7dddda4b-4ac3-4cb5-8655-f041749e3bd7
 locale: en-us
 app_type: mobile apps, reactive web apps
@@ -155,4 +157,8 @@ Deleting a knowledge base permanently removes it from every stage, with its uplo
 
 ## Call a knowledge base from an app
 
-For every knowledge base that you create and publish in the ODC Portal, the platform generates a `SearchKB<KnowledgeBaseName>` server action that you add to your app in ODC Studio. To add and call the action, refer to [Add semantic search to your app](../semantic-search/add-semantic-search.md).
+For every knowledge base that you create and publish in the ODC Portal, the platform generates a `SearchKB<KnowledgeBaseName>` server action that you add to your app in ODC Studio as a shareable element. If an element isn't offered, refer to [Why an element is missing from the Add shared elements window](../../../manage-platform-app-lifecycle/sharing-rules/troubleshoot-sharing-rules.md#missing-element). To add and call the action, refer to [Add semantic search to your app](../semantic-search/add-semantic-search.md).
+
+## Manage a knowledge base with the API
+
+Use the Knowledge base API to create knowledge bases, upload files, and check their indexing status without the ODC Portal. The API accepts requests from scripts, CI/CD pipelines, apps, and agents. For more information, refer to [Knowledge base API](../../../reference/apis/knowledge-base-v1.md).

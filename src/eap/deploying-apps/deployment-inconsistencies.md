@@ -2,12 +2,13 @@
 helpids: 30474
 summary: "OutSystems Developer Cloud (ODC) deployment inconsistencies: blockers, warnings, and fixes for entity, parameter, and structure mismatches in Impact Analysis."
 tags:
+  - Blocks
+  - Data Integrity
   - Deploy
   - Entities
   - Screens
   - Troubleshooting
   - Workflows
-
 locale: en-us
 guid: c8999d32-bc1f-4bea-86bf-271b07035672
 app_type: mobile apps, reactive web apps
@@ -16,11 +17,13 @@ figma:
 audience:
   - Developer
   - Front-end developer
+  - Platform administrator
 outsystems-tools:
   - odc studio
   - odc portal
 coverage-type:
   - remember
+  - apply
   - unblock
 topic:
   - fix-deployment-inconsistencies
@@ -42,11 +45,11 @@ The Impact Analysis report includes the following sections:
 
 * **General**: Inconsistencies such as name collisions.
 
-* **Workflows**: Inconsistencies related to workflows that depend on the asset you're deploying because they use one or more public elements.
+* **Workflows**: Inconsistencies related to workflows that depend on the asset you're deploying because they use one or more shareable elements.
 
-* **Producer**: Inconsistencies related to other assets from which the asset you're deploying uses one or more public elements, such as a service action.
+* **Producer**: Inconsistencies related to other assets from which the asset you're deploying uses one or more shareable elements, such as a service action.
 
-* **Consumer**: Inconsistencies related to other assets that depend on your deploying asset because they use one or more public elements, such as an entity.
+* **Consumer**: Inconsistencies related to other assets that depend on your deploying asset because they use one or more shareable elements, such as an entity.
 
 You can also see if the severity of the inconsistency is a blocker or a warning.
 
@@ -54,7 +57,7 @@ You can also see if the severity of the inconsistency is a blocker or a warning.
 
 * **Warnings** are inconsistencies that may cause runtime errors in your assets. Therefore, ODC runtime errors might occur if those parts of your code get used. The deployment might be OK if, for example, you are using feature toggles to hide the code or if the code is a work in progress that you know isn't reachable from your assets. Therefore, ODC doesn't block you from proceeding with the deployment.
 
-To learn more about reusing public elements across your assets, refer to [Reuse elements](../app-architecture/reuse-elements.md)
+To learn more about reusing shareable elements across your assets, refer to [Reuse elements](../app-architecture/reuse-elements.md).
 
 The following are the types of inconsistencies you might encounter. Each message includes a short description and instructions for fixing the inconsistency.
 
@@ -256,14 +259,16 @@ The consumer asset uses a structure that does not exist in the producer asset. T
 
 ### Name collision
 
-There is another asset deployed in the target stage with the same name as the one being deployed. To fix this, you can either:
+There is another asset deployed in the target stage with the same name as the one being deployed.
+
+To fix this, you can either:
 
 * Change the new asset's name.
 * Change the existing asset's name.
 
 <div class="warning" markdown="1">
 
-This is a blocker for deploying your asset. To learn more about blockers, refer to [Impact analysis](deploy-apps.md#impact-analysis).
+This is a blocker for deploying your asset. To learn more about blockers, refer to [Understanding the impact analysis report](deploy-apps.md#understanding-the-impact-analysis-report).
 
 </div>
 
@@ -276,9 +281,59 @@ The currently deployed version of the asset uses the same URL as another asset. 
 
 A common cause is two apps whose display names normalize to the same internal name. To learn how ODC derives the internal name from the display name, refer to [Application naming and URLs](../building-apps/app-naming.md).
 
+### Open branch {#open-branch}
+
+You're about to override a revision from an open branch. The branch's work is kept, but won't be visible on this stage unless you or the team re-deploy the branch.
+
+To fix this, you can:
+
+* Merge the branch to development before deploying to preserve the work in the codebase.
+* After deploying, coordinate with the team to re-deploy the branch if needed.
+
+### Ongoing hotfix {#ongoing-hotfix}
+
+You're about to override a revision from an active hotfix branch. The hotfix's work is kept, but won't be visible on this stage unless you or the team re-deploy the branch.
+
+To prevent overwriting the incident fix, you can:
+
+* **In ODC Portal:** Merge the hotfix in ODC Studio, where you review the changes, then deploy the merged revision to this stage. This action requires **Asset management > Change** permission.
+* **With the API:** Merge the hotfix branch, then deploy the merged revision to this stage.
+* After deploying, coordinate with the team to re-deploy the hotfix branch if needed.
+
+<div class="warning" markdown="1">
+
+If you deploy without merging the hotfix first, the production incident can return for all users in that stage.
+
+</div>
+
+For more information about the hotfix workflow, refer to [Production hotfixes](hotfixing/hotfix-overview.md).
+
+### Revision didn't follow stage order {#stage-order-revision}
+
+A revision deployed to this stage didn't follow the stage order. When it was deployed, it hadn't been deployed to all earlier stages. Deploying your revision overwrites it. Make sure your revision includes those changes, or they won't be visible on this stage.
+
+To prevent losing those fixes, ensure your revision includes the same fixes as the deployed revision. You can:
+
+* In ODC Studio, manually re-implement the changes.
+* With the API, merge the branch, then deploy the merged revision to this stage.
+
+If you roll back to a revision that didn't follow the stage order, it still shows as not following the stage order. The next deployment shows any of the deployment inconsistency warnings.
+
+For more information about deployments that don't follow the stage order, refer to [Hotfix deployments and stage order](hotfixing/hotfix-deployments-and-stage-order.md).
+
 ### Missing app
 
-The consumer asset uses public elements from the producer asset, but the producer asset is either not deployed in the target stage or was deleted from the stage. To fix this, you can either:
+The consumer asset uses shareable elements from the producer asset, but the producer asset is either not deployed in the target stage or was deleted from the stage. To fix this, you can either:
 
-* Remove the public elements from the consumer asset that are dependent on the missing app or library.
-* Add the missing public elements to the producer asset and publish the updates.
+* Remove the shareable elements from the consumer asset that are dependent on the missing app or library.
+* Add the missing shareable elements to the producer asset and publish the updates.
+
+## Related resources {#related-resources}
+
+For more information about deploying assets and resolving deployment issues, refer to:
+
+* [Deploying assets](deploy-apps.md): deploy apps and workflows to stages in your pipeline.
+
+* [Production hotfixes](hotfixing/hotfix-overview.md): fix a production issue when a rollback isn't an option.
+
+* [Rollback apps](rollback.md): revert to a previous app version when issues occur.

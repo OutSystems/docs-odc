@@ -78,6 +78,8 @@ Confirm when the details match what you expect. The agent then starts a Mentor s
 
 The create request can report a timeout even when the app exists. If the agent reports a timeout, ask it to list your apps before it creates the app again.
 
+If the sharing rule of a built-in asset that the template uses doesn't allow the app, publishing the app is blocked. For more information, refer to [Restrict sharing safely](../../manage-platform-app-lifecycle/sharing-rules/restrict-sharing-safely.md).
+
 ## Step 3: Build the data model and sample data
 
 The agent sends phase 1 of the prompt file to Mentor. Mentor builds the Ticket and Comment entities, the ticket status and category lists, and the Employee, IT Agent, and IT Manager roles. It also builds a timer that loads sample tickets.

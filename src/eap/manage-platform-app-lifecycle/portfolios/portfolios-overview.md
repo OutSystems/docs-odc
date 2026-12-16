@@ -118,6 +118,7 @@ Portfolio-scoped permissions determine whether a user can:
 * Access logs and code quality findings.
 * Manage stage-level configurations and connections.
 * Install and update Forge assets.
+* Create and change sharing rules.
 
 For more information about portfolio level permissions, refer to [User management with multiple portfolios](portfolios-user-management.md). For the full permission registry, refer to [Roles and permissions for members (IT-users)](../../user-management/roles.md). For more information about roles that users hold through teams, refer to [Teams and asset ownership](../../user-management/it-users/teams.md).
 
@@ -131,11 +132,11 @@ The following table shows which assets are available across portfolios and which
 | --- | --- | --- |
 | AI models | No | AI models are portfolio-scoped. |
 | Agents | No | Agents are portfolio-scoped. |
-| Apps | No | Apps are portfolio-scoped. Service actions, entities, events, and other public elements are only reusable by other apps in the same portfolio. |
+| Apps | No | Apps are portfolio-scoped. Service actions, entities, events, and other shareable elements are reusable only by assets in the same portfolio. |
 | Connections | No | Connections expose entities and actions that assets in the same portfolio consume. Each portfolio's stages have separate connection configurations. |
 | External libraries | Yes | External libraries are reusable across portfolios. |
-| Libraries | Yes | Libraries expose public elements that you reuse across portfolios. For more information, refer to [Libraries](../../building-apps/libraries/libraries.md). |
-| Templates | Yes | Templates are assets that you create in one portfolio and use to create assets in another portfolio. Templates are reusable across portfolios only when they don't depend on other apps (for example, public elements from apps such as service actions or entities). |
+| Libraries | Yes | Libraries expose shareable elements that you reuse across portfolios. For more information, refer to [Libraries](../../building-apps/libraries/libraries.md). |
+| Templates | Yes | Templates are assets that you create in one portfolio and use to create assets in another portfolio. Templates are reusable across portfolios only when they don't depend on other apps (for example, shareable elements from apps such as service actions or entities). |
 | Workflows | No | Workflows are portfolio-scoped. For more information, refer to [Workflows in ODC](../../building-apps/workflows/workflows-in-odc.md). |
 
 ### Databases and data
@@ -177,7 +178,9 @@ The following table summarizes how common configurations and platform capabiliti
 
 ### Reuse and dependencies
 
-Portfolios create a boundary for reuse. Within a portfolio, apps share public elements, such as service actions and entities. Across portfolios, shared logic is implemented in libraries, and apps integrate using REST APIs.
+Portfolios create a boundary for reuse. Within a portfolio, apps use each other's shareable elements, such as service actions and entities. Across portfolios, shared logic is implemented in libraries, and apps integrate using REST APIs.
+
+A sharing rule decides which assets can use the shareable elements of another asset. For more information, refer to [Control element reuse with sharing rules](../sharing-rules/sharing-rules.md).
 
 The following diagram shows common reuse and communication patterns within and across portfolios.
 
@@ -187,8 +190,8 @@ The following table shows how reuse behaves within a portfolio compared to acros
 
 | Behavior | Within a portfolio | Across portfolios |
 | --- | --- | --- |
-| Public elements from apps (service actions, entities) | Available | Not available |
-| Public elements from libraries | Available | Available |
+| Shareable elements from apps (service actions, entities) | Available | Not available |
+| Shareable elements from libraries | Available | Available |
 | External libraries | Available | Available |
 | Data sharing between apps | Service actions and entities | REST APIs |
 

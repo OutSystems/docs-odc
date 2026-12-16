@@ -17,6 +17,7 @@ outsystems-tools:
   - odc studio
 topic:
   - change-finding-status
+  - fix-code-findings
   - review-code-findings
 ---
 # Getting started with Code quality as a developer

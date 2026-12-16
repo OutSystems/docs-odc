@@ -9,6 +9,7 @@ platform-version: odc
 tags:
   - Data
   - Logic
+  - Mentor Studio
   - Programming Model
   - REST
 audience:

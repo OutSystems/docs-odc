@@ -1,5 +1,5 @@
 ---
-summary: ODC screen blocks reuse across apps by creating a public block in a library and adding it to mobile or web apps in ODC Studio.
+summary: ODC screen blocks reuse across apps by creating a shareable block in a library and adding it to mobile or web apps in ODC Studio.
 tags:
   - Blocks
   - Libraries
@@ -20,6 +20,7 @@ coverage-type:
 topic:
   - blocks-across-apps-odc
   - reuse-ui
+isautopublish: true
 ---
 
 # Create and Reuse Screen Blocks
@@ -35,18 +36,18 @@ With Blocks, you can have part of the UI in one place, so changes to the Blocks 
 Here are notes about reusing Block across **different apps**:
 
 * Reusable blocks can only be created by libraries.
-* Blocks must be public.
+* Blocks must be shareable, and a sharing rule must let the consuming app use the library that holds them.
 * You can reuse Blocks in Web Apps and Mobile Apps.
 
 ## Using Blocks
 
 Here is an example, with two sample apps, of how you can reuse a Block from library in a Mobile App.
 
-**Create a public Block in a library:**
+**Create a shareable Block in a library:**
 
 1. Create a new library.
 1. In the library, go to **Interface** > **UI Flows** > right-click **Add UI Flow** > select **Add Block**. Name the Block **MyBlock**.
-1. Set the **Public** property of Block to **Yes**.
+1. Set the **Shareable** property of Block to **Yes**.
 1. Add some content to the Block. In our example we dragged a Text Widget and entered sample text "Hello from My Reactive App!".
 
     ![Screenshot of the source Web App with a public Block named MyBlock containing the text 'Hello from My Reactive App!'](images/block-reuse-app-odcs.png "Source App with Public Block")
@@ -57,7 +58,7 @@ Here is an example, with two sample apps, of how you can reuse a Block from libr
 
 1. Create a new Mobile App.
 1. Add a Screen to the app.
-1. Open **Manage Dependencies** (CTRL+Q) and search producers for our library. Select the library.
+1. Open **Add shared elements** (CTRL+Q) and search for our library. Select the library.
 1. In left pane navigate to **UI Flows** > **Main Flow** > select **MyBlock**. Click **Apply** to confirm and close.
 
     ![Dialog window showing the Manage Dependencies interface with MyBlock selected from the MyReactiveApp for reuse in a Mobile App](images/block-reuse-app-public-elements.png "Block in Manage Dependencies Dialog")
@@ -68,3 +69,5 @@ Here is an example, with two sample apps, of how you can reuse a Block from libr
     ![Preview of the Mobile App interface showing the reused MyBlock with the text 'Hello from My Reactive App!' on the screen](images/block-reuse-target-app.png "Source Block in Target App Preview")
 
 1. Publish the app.
+
+In **Add shared elements**, ODC Studio offers only the elements the asset is allowed to use, so the library appears only when it's shared with the app. If the library isn't listed, refer to [Troubleshoot sharing rules](../../../manage-platform-app-lifecycle/sharing-rules/troubleshoot-sharing-rules.md). For more information, refer to [Control element reuse with sharing rules](../../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).

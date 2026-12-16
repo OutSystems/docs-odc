@@ -26,10 +26,11 @@ outsystems-tools:
   - odc portal
 topic:
   - remove-unused-action
+isautopublish: true
 ---
 # Unused action in app or library
 
-An action that isn't used in an app or library and is also not exposed to other apps or libraries (non-public action).
+An action that isn't used in an app or library and isn't exposed to other apps or libraries because its **Shareable** property is set to **No**.
 
 ## Impact
 

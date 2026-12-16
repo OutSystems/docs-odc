@@ -34,9 +34,9 @@ If you want to **consume** a REST API, check [Consume REST APIs](../consume_rest
 
 <div class="info" markdown="1">
 
-In a multi-portfolio organization, exposing a REST API is a common way to share data across portfolios. Apps in different portfolios don't share public elements from apps (service actions, entities).
+In a multi-portfolio organization, exposing a REST API is a common way to share data across portfolios. Apps in different portfolios can't use the shareable elements of each other (service actions, entities). Within a portfolio, a sharing rule decides which assets can use the shareable elements of an app.
 
-For more information, refer to [Asset portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md#whats-shared-and-portfolio-scoped).
+For more information, refer to [Asset portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md#whats-shared-and-portfolio-scoped) and [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 </div>
 

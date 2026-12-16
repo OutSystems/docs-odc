@@ -1,0 +1,885 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Asset Governance API",
+    "description": "REST endpoints for managing and checking how assets are shared in your organization.",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "https://ODC_PORTAL_DOMAIN/api/sharing/v1",
+      "description": "Replace ODC_PORTAL_DOMAIN with the domain of your organization."
+    },
+    {
+      "url": "https://{odc-portal-domain}/api/sharing/v1",
+      "description": "Asset Governance API",
+      "variables": {
+        "odc-portal-domain": {
+          "default": "ODC_PORTAL_DOMAIN",
+          "description": "The domain of your organization"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/policies/{scope}/{key}": {
+      "get": {
+        "tags": [
+          "policies"
+        ],
+        "summary": "Returns a source's sharing policy.",
+        "description": "Returns the source's `mode` and how many consumers it names, all kinds together, in\n`consumerRuleCount`.\n            \nA source with no sharing settings of its own returns `Inherit` with 0. The organization is always\n`Private`, `Organization` or `WithinPortfolio`, with 0.\n            \nA portfolio that doesn't exist, or a team that doesn't exist, returns 404. An asset isn't checked: an\nasset with no sharing settings of its own returns `Inherit`, whether or not it exists.\n            \n`assetPortfolioKey` is the portfolio on record for an asset with rules of its own. It's null\nwhen the asset inherits, even if other sources name it as a consumer, and always null for other scopes.\n\nAPI client must have at least one permission.",
+        "operationId": "Policies_Get",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The tier of the source. Allowed: Organization, Portfolio, Team, Asset.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "description": "The portfolio, team or asset key, or the tenant key for the organization.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SharingPolicy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "x-os-permissions": "API client must have at least one permission."
+      },
+      "patch": {
+        "tags": [
+          "policies"
+        ],
+        "summary": "Changes a source's sharing policy.",
+        "description": "The only write for a source's policy. It changes the `mode`, the `consumerRules`, or both, in one atomic\nrequest with no side effects: what's stored afterwards is exactly the policy described, or the request\nfails and nothing changes. Send at least one of `mode` and `consumerRules`.\n            \n`consumerRules` takes `add` and `remove`, which change only the consumers they name, and `clear`, which\nremoves every consumer before `add` is applied. `clear` with `add` sets the whole new list; `clear` with a\nnon-empty `remove` returns `400` (`ConsumerRulesClearWithRemove`). `add` skips consumers already there\nand `remove` skips ones that aren't, and neither shows up in the response. A null `add` or `remove` is\nthe same as an empty one, and `consumerRules` with `clear` false and no consumers listed counts as not\nsent.\n            \nThe result must be a valid policy, so consumers are never dropped or kept silently:\n- From `SpecificConsumerRules` or `InheritAndExtend` to `Inherit`, `Private` or `Organization`, also\n  remove every consumer, for example with `\"consumerRules\": { \"clear\": true }`. Otherwise it returns\n  `400` (`ConsumerRulesNotAllowed`).\n- To `SpecificConsumerRules` or `InheritAndExtend` from a mode without consumers, add at least one with\n  `add`. Otherwise it returns `400` (`ConsumerRulesRequired`).\n- Between `SpecificConsumerRules` and `InheritAndExtend`, send just the `mode`: the consumers are kept.\n- Without a `mode`, consumers can only be added in `SpecificConsumerRules` or `InheritAndExtend`, and\n  removing the last one returns `400` (`ConsumerRulesRequired`).\n            \nSetting `Inherit` removes the source's policy, so it uses its parent's sharing again.\n            \nA source can have at most 1,000 consumer rules, and the organization at most 10,000 rules. A change\nthat goes over either returns `409 Conflict`.\n            \nThe response has the mode before and after, and only the consumer rules that actually changed. To undo\nthe change, send it back swapped: `{ \"mode\": previousMode, \"consumerRules\": { \"add\": removedConsumerRules,\n\"remove\": addedConsumerRules } }`.\n\nAPI Client needs the **Asset management > Share elements** permission for the source, and the **User and access management > Manage teams** permission for a team source.",
+        "operationId": "Policies_Update",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The tier of the source. Allowed: Organization, Portfolio, Team, Asset.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "description": "The portfolio, team or asset key, or the tenant key for the organization.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The mode and consumer rules to set.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PatchSharingPolicyRequest"
+                  }
+                ],
+                "description": "The policy a source should be left with: its mode, its consumer rules, or both. At least one of the two is\nrequired."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PatchSharingPolicyRequest"
+                  }
+                ],
+                "description": "The policy a source should be left with: its mode, its consumer rules, or both. At least one of the two is\nrequired."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchSharingPolicyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "x-os-permissions": "API Client needs the **Asset management > Share elements** permission for the source, and the **User and access management > Manage teams** permission for a team source."
+      }
+    },
+    "/policies/{scope}/{key}/consumer-rules": {
+      "get": {
+        "tags": [
+          "policies"
+        ],
+        "summary": "Lists the consumers a source's policy names.",
+        "description": "Returns every consumer of a `SpecificConsumerRules` or `InheritAndExtend` source, ordered by `scope` and\nthen `key`. This is the only endpoint that lists consumers.\n            \nMode rules (`None`, `Organization`, `InheritAndExtend`, and the organization's keyless `Portfolio`)\nare never returned as consumers. The page is empty for a source whose mode has no consumers, which\nalways includes the organization.\n            \nFilters given together combine with AND, and the values of one filter combine with OR. For example,\n`?targetScopes=Team&targetKeys=k1,k2` returns the consumers that are team k1 or team k2.\n            \n`assetPortfolioKey` is set for an asset consumer and null otherwise.\n            \nA portfolio or team that doesn't exist returns 404.\n\nAPI client must have at least one permission.",
+        "operationId": "Policies_ListConsumerRules",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The tier of the source. Allowed: Organization, Portfolio, Team, Asset.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "description": "The portfolio, team or asset key, or the tenant key for the organization.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "targetScopes",
+            "in": "query",
+            "description": "Only returns consumers at the specified tiers. For more than one scope, separates the scopes with a comma. Allowed: Portfolio, Team, Asset.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PolicyScope"
+              }
+            }
+          },
+          {
+            "name": "targetKeys",
+            "in": "query",
+            "description": "Only returns the specified consumers. For more than one key, separates the keys with a comma. At most 100 keys.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results returned. Allowed values: 1 to 100. Default value: 100.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Offset of the first result returned. Default value: 0.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsumerRulePagedListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "x-os-permissions": "API client must have at least one permission."
+      }
+    },
+    "/policies/{scope}/{key}/producer-rules": {
+      "get": {
+        "tags": [
+          "policies"
+        ],
+        "summary": "Lists the sources whose policy names this source as a consumer.",
+        "description": "Returns every source with a consumer rule naming this one, each with its own `mode`, ordered by `scope`\nand then `key`. Use it to find who shares with a source.\n            \nOnly explicit consumer rules are listed: sharing that reaches the source through inheritance or\n`Organization` isn't. The page is always empty for the organization.\n            \nFilters given together combine with AND, and the values of one filter combine with OR. For example,\n`?sourceScopes=Team&sourceKeys=k1,k2` returns the producers that are team k1 or team k2.\n            \n`assetPortfolioKey` is set for an asset producer and null otherwise.\n            \nA portfolio or team that doesn't exist returns 404.\n\nAPI client must have at least one permission.",
+        "operationId": "Policies_ListProducerRules",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The tier of the source. Allowed: Organization, Portfolio, Team, Asset.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "description": "The portfolio, team or asset key, or the tenant key for the organization.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sourceScopes",
+            "in": "query",
+            "description": "Only returns producers at the specified tiers. For more than one scope, separates the scopes with a comma. Allowed: Portfolio, Team, Asset.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PolicyScope"
+              }
+            }
+          },
+          {
+            "name": "sourceKeys",
+            "in": "query",
+            "description": "Only returns the specified producers. For more than one key, separates the keys with a comma. At most 100 keys.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results returned. Allowed values: 1 to 100. Default value: 100.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Offset of the first result returned. Default value: 0.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProducerRulePagedListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "x-os-permissions": "API client must have at least one permission."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ConsumerRule": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PolicyScope"
+              }
+            ],
+            "description": "The consumer's tier: `Portfolio`, `Team` or `Asset`."
+          },
+          "key": {
+            "type": "string",
+            "description": "The portfolio, team or asset key.",
+            "format": "uuid"
+          },
+          "assetPortfolioKey": {
+            "type": "string",
+            "description": "The portfolio of an `Asset` consumer. A write requires it for an asset and rejects it for the other\ntiers. A listing returns it for an asset and null otherwise.",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One consumer a source shares with: a portfolio, a team or an asset."
+      },
+      "ConsumerRulePagedListResponse": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PageInfoWithTotals"
+              }
+            ],
+            "description": "Page information.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsumerRule"
+            },
+            "description": "List of results.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a response containing a paged set of results."
+      },
+      "ConsumerRulesChange": {
+        "type": "object",
+        "properties": {
+          "clear": {
+            "type": "boolean",
+            "description": "When `true`, removes every consumer the source has before `add` is applied, so `clear` with\n`add` sets the whole list, and `clear` alone removes them all. Defaults to `false`."
+          },
+          "add": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsumerRule"
+            },
+            "description": "Consumers to add. Ones the source already has are skipped.",
+            "nullable": true
+          },
+          "remove": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsumerRule"
+            },
+            "description": "Consumers to remove. Ones the source doesn't have are skipped.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A change to a source's consumers. A null list and an empty one mean the same, and a change with\n`clear` false and no consumers listed counts as not sent. `clear` can't be sent with a non-empty\n`remove`. Each list has at most 1,000 entries."
+      },
+      "PageInfoWithTotals": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Number of results in the current page.",
+            "format": "int32"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Limit of results per page.",
+            "format": "int32"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Offset of the current page of results.",
+            "format": "int32"
+          },
+          "nextPageOffset": {
+            "type": "integer",
+            "description": "Offset of the next page of results. Null when there is no next page.",
+            "format": "int32",
+            "nullable": true
+          },
+          "totalResults": {
+            "type": "integer",
+            "description": "Total of results.",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "Total of result pages.",
+            "format": "int32",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Contains response page information including totals."
+      },
+      "PatchSharingPolicyRequest": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SharingMode"
+              }
+            ],
+            "description": "The new mode. If it's absent or null, the source keeps its current mode. The organization can only be\n`Private`, `Organization` or `WithinPortfolio`, and `WithinPortfolio` is allowed for\nthe organization only.",
+            "nullable": true
+          },
+          "consumerRules": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConsumerRulesChange"
+              }
+            ],
+            "description": "How the consumers change. If it's absent or null, the source keeps its current consumers.",
+            "nullable": true
+          },
+          "assetPortfolioKey": {
+            "type": "string",
+            "description": "The portfolio of the source asset, for the permission check. Required when the source is an asset, and\nnot allowed otherwise.",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The policy a source should be left with: its mode, its consumer rules, or both. At least one of the two is\nrequired."
+      },
+      "PatchSharingPolicyResponse": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "The source's mode after the change. An open list: treat a value you don't recognise as custom sharing.",
+            "nullable": true
+          },
+          "previousMode": {
+            "type": "string",
+            "description": "The source's mode before the change.",
+            "nullable": true
+          },
+          "addedConsumerRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsumerRule"
+            },
+            "description": "The consumers the change added. Empty when none were.",
+            "nullable": true
+          },
+          "removedConsumerRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsumerRule"
+            },
+            "description": "The consumers the change removed. Empty when none were.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a policy change did. Only the consumers that actually changed are listed, so sending the change back\nswapped undoes it: `{ \"mode\": previousMode, \"consumerRules\": { \"add\": removedConsumerRules, \"remove\": addedConsumerRules } }`."
+      },
+      "PolicyScope": {
+        "enum": [
+          "Portfolio",
+          "Team",
+          "Asset"
+        ],
+        "type": "string",
+        "description": "The tier of a consumer a source names, or of a producer naming it. The organization and a mode are never\neither."
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "A URI reference that identifies the problem type.",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status code applicable to the problem.",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation of the error.",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "description": "A URI that identifies the specific occurrence of the problem.",
+            "nullable": true
+          },
+          "traceId": {
+            "type": "string",
+            "description": "This field helps OutSystems support track and investigate specific error occurrences. Providing this identifier when reporting an issue allows for more precise and faster troubleshooting."
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "This error code serves the purpose to communicate with OutSystems Support and help diagnose errors."
+          }
+        },
+        "description": "A standardized error response as per RFC 7807 (Problem Details for HTTP APIs)."
+      },
+      "ProducerRule": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The portfolio, team or asset key.",
+            "format": "uuid"
+          },
+          "scope": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PolicyScope"
+              }
+            ],
+            "description": "The tier the producer belongs to."
+          },
+          "assetPortfolioKey": {
+            "type": "string",
+            "description": "The portfolio the producer asset belongs to. Null unless the scope is `Asset`.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "mode": {
+            "type": "string",
+            "description": "The producer's own mode: `SpecificConsumerRules` or `InheritAndExtend`, the modes that keep\nconsumers. An open list: new values may be added without a new version, so treat a value you don't\nrecognise as custom sharing.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A source whose policy names another source as a consumer."
+      },
+      "ProducerRulePagedListResponse": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PageInfoWithTotals"
+              }
+            ],
+            "description": "Page information.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProducerRule"
+            },
+            "description": "List of results.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a response containing a paged set of results."
+      },
+      "SharingMode": {
+        "enum": [
+          "Private",
+          "Organization",
+          "Inherit",
+          "InheritAndExtend",
+          "SpecificConsumerRules",
+          "WithinPortfolio"
+        ],
+        "type": "string",
+        "description": "The values published for a source's mode. The contract carries the name as a string, so a value added\nlater doesn't break a client that deserializes into a closed enum.\n\nA contract enum of its own rather than the domain's, so renaming a domain value never changes what's\npublished."
+      },
+      "SharingPolicy": {
+        "required": [
+          "mode"
+        ],
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "How the source is shared: `Inherit` (no policy of its own; uses its parent's sharing),\n`InheritAndExtend` (its consumers plus its parent's sharing), `SpecificConsumerRules` (its\nconsumers only), `Private` (shared with no one), `Organization` (shared with the whole\norganization) or `WithinPortfolio` (the organization only: each asset shared within its own\nportfolio). The organization is always `Private`, `Organization` or `WithinPortfolio`.\n\nAn open list: new values may be added without a new version, so treat a value you don't recognise as\ncustom sharing.",
+            "nullable": true
+          },
+          "consumerRuleCount": {
+            "type": "integer",
+            "description": "How many consumers the source names, of every kind together. 0 unless the mode is\n`InheritAndExtend` or `SpecificConsumerRules`.",
+            "format": "int32"
+          },
+          "assetPortfolioKey": {
+            "type": "string",
+            "description": "For an asset with rules of its own, the portfolio on record for it. Null when the asset\ninherits (mode `Inherit`), even if other sources name it as a consumer. Always null for other\nscopes.",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A source's sharing policy: how it is shared and how many consumers it names."
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "description": "Enter your bearer token in the format 'Bearer {token}'",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "internal"
+    },
+    {
+      "name": "consumability-checks"
+    },
+    {
+      "name": "inheritance-checks"
+    },
+    {
+      "name": "public"
+    },
+    {
+      "name": "policies"
+    },
+    {
+      "name": "shared-assets"
+    },
+    {
+      "name": "source-summaries"
+    }
+  ]
+}

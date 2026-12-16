@@ -16,6 +16,7 @@ outsystems-tools:
   - mentor studio
 coverage-type:
   - understand
+  - apply
   - evaluate
 topic:
   - use-expression-editor

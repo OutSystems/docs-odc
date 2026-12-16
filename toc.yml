@@ -202,6 +202,7 @@
                 - href: eap/building-apps/data/modeling/relationship/relationship-one-to-many.md
                 - href: eap/building-apps/data/modeling/relationship/relationship-many-to-many.md
         - href: eap/building-apps/data/crud-wrappers.md
+        - href: eap/building-apps/data/transactions.md
         # Fetch data from the database
         - href: eap/building-apps/data/fetch-data/intro.md
         - topics: 
@@ -690,10 +691,17 @@
 # Deploying apps
 - href: eap/deploying-apps/deploy-apps.md
 - topics:
-    - href: eap/deploying-apps/deployment-inconsistencies.md
+    # One-Click Publish
     - href: eap/deploying-apps/one-cp.md
+    - href: eap/deploying-apps/deployment-inconsistencies.md
     - href: eap/deploying-apps/rollback.md
-    - href: eap/deploying-apps/hotfixing-production-code.md
+    # Hotfixing
+    - href: eap/deploying-apps/hotfixing/hotfix-overview.md
+    - topics:
+        # Apply the hotfix
+        - href: eap/deploying-apps/hotfixing/hotfix-apply.md
+        # Hotfix deployments and the stage order
+        - href: eap/deploying-apps/hotfixing/hotfix-deployments-and-stage-order.md
 
 # Integration with external systems
 - href: eap/integration-with-systems/intro.md
@@ -853,6 +861,12 @@
         - href: eap/manage-platform-app-lifecycle/portfolios/portfolios-forge.md
         - href: eap/manage-platform-app-lifecycle/portfolios/portfolios-deploy-assets.md
         - href: eap/manage-platform-app-lifecycle/portfolios/portfolios-best-practices.md
+    - href: eap/manage-platform-app-lifecycle/sharing-rules/sharing-rules.md
+    - topics:
+        - href: eap/manage-platform-app-lifecycle/sharing-rules/manage-sharing-rules.md
+        - href: eap/manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md
+        - href: eap/manage-platform-app-lifecycle/sharing-rules/restrict-sharing-safely.md
+        - href: eap/manage-platform-app-lifecycle/sharing-rules/troubleshoot-sharing-rules.md
     - href: eap/manage-platform-app-lifecycle/self-hosted/sh-overview.md
     - topics:
         - href: eap/manage-platform-app-lifecycle/self-hosted/sh-install-reqs.md
@@ -1051,10 +1065,12 @@
         - href: eap/reference/apis/dependency-v1.md
         - href: eap/reference/apis/asset-v1.md
         - href: eap/reference/apis/asset-config-v1.md
+        - href: eap/reference/apis/asset-gov-v1.md
         - href: eap/reference/apis/env-config-v1.md
         - href: eap/reference/apis/organization-v1.md
         - href: eap/reference/apis/code-quality-api-v1.md
         - href: eap/reference/apis/external-library-generation-api-v1.md
+        - href: eap/reference/apis/knowledge-base-v1.md
         - href: eap/reference/apis/subscription-v1.md 
 
 - href: eap/reference/apis/public-rest-apis/use-cases.md
@@ -1085,6 +1101,7 @@
         - href: eap/reference/apis/public-rest-apis/ci-cd-apis-use-cases/deploy-asset.md
         - href: eap/reference/apis/public-rest-apis/ci-cd-apis-use-cases/automating-mobile-builds-and-store-upload.md
         - href: eap/reference/apis/public-rest-apis/ci-cd-apis-use-cases/release-library.md
+        - href: eap/reference/apis/public-rest-apis/ci-cd-apis-use-cases/automate-hotfix.md
     - href: eap/reference/apis/public-rest-apis/upload-external-library-api.md
 
 # Reference

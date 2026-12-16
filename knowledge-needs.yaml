@@ -398,6 +398,11 @@ knowledge-needs:
         so that startup logic runs once when the app loads, does not rerun on
         in-app navigation, and reruns on direct reloads or when opening
         another app.
+    - name: On Application Resume
+      id: on-application-resume
+      description: Wants to use the On Application Resume system event in a
+        mobile app, so they can run logic when the app returns from background
+        to foreground and validate its state.
     - name: On Session Start
       id: on-session-start
       description: Wants to understand when the On Session Start system event
@@ -3812,6 +3817,12 @@ knowledge-needs:
       AbortTransaction, and how exceptions affect rollback, so they can control
       transaction outcome correctly.
     subtopics:
+    - name: Request transaction scope
+      id: request-transaction-scope
+      description: Wants to know which server-side operations share a request transaction and which run in separate transactions, so they can predict which database changes are affected by a commit or rollback.
+    - name: Abort transaction behavior
+      id: abort-transaction-behavior
+      description: Wants to know how AbortTransaction and the Abort Transaction property affect uncommitted database changes, so they can control which changes remain after an exception or an explicit rollback.
     - name: Write a record in a parallel transaction
       id: write-record-parallel-transaction
       description: Wants to write a record in a parallel transaction when an app needs an
@@ -4284,6 +4295,9 @@ knowledge-needs:
     - name: Access external data
       id: access-external-data
       description: Wants to understand the main ways to get external data into an OutSystems 11 app, including external databases, systems of record, Excel imports, and custom integrations, so they can choose the right approach and use the data in the app.
+    - name: Graph data integration
+      id: graph-data-integration
+      description: Wants to integrate a graph database with an OutSystems application, so they can use connected data and graph-based analytics when building applications that need relationship-focused analysis.
     - name: MongoDB collection formats
       id: mongodb-collection-formats
       description: Wants to work with MongoDB documents stored in Structure Format or JSON Format by adding, fetching, and listing records, and by serializing or deserializing JSON when the collection stores JSON documents, so they can use the right workflow for each collection format.
@@ -4633,6 +4647,11 @@ knowledge-needs:
         environment or a Platform Server version requirement error in
         LifeTime, so they can fix the connection or version issue and
         continue exposing O11 entities to ODC.
+    - name: Cloud analytics
+      id: cloud-analytics
+      description: Wants to understand how OutSystems applications combine
+        data from cloud services and external analytics platforms, so they can
+        plan an enterprise analytics solution.
     - name: Add SMS communication
       id: add-sms-communication
       description: Wants to integrate an external SMS service into a remote
@@ -5933,6 +5952,12 @@ knowledge-needs:
         REST API based on whether callers are applications, users via an app,
         or users directly, so that authentication matches the caller identity
         model.
+    - name: OAuth on-behalf-of flow
+      id: oauth-on-behalf-of-flow
+      description: Wants to configure delegated OAuth authentication that
+        forwards a signed-in user's identity to downstream APIs through layered
+        services, so each API receives the user's delegated access rather than
+        only the calling service's identity.
     - name: Validate JWT in OnAuthentication
       id: validate-jwt-onauthentication
       description: Wants to implement token validation in an ODC exposed REST
@@ -6557,6 +6582,11 @@ knowledge-needs:
         Workflow editor, configuring it to run a service action without manual
         intervention when the workflow reaches that node, so that the process
         continues automatically.
+    - name: Automatic activity role
+      id: automatic-activity-role-odc
+      description: Wants to know what an Automatic activity does in an ODC
+        workflow, including that it executes a service action without user
+        interaction, so that they can recognize its role in the workflow.
     - name: Call agent from workflow (ODC)
       id: call-agent-from-workflow-odc
       description: Wants to add and configure an Agent activity in an ODC
@@ -6617,6 +6647,12 @@ knowledge-needs:
       id: human-activity-sla
       description: Wants to configure an SLA for a human activity in an ODC
         workflow so the task must complete within a defined timeframe.
+    - name: Handle activity timeout
+      id: handle-activity-timeout
+      description: Wants to route an ODC workflow based on whether a human or
+        wait activity closed because of a timeout, using its expiration status,
+        so the workflow handles timeout-specific outcomes without referencing
+        unavailable close-event inputs.
     - name: Pause for manual review
       id: pause-for-manual-review
       description: Wants to pause a workflow with a Wait activity until a
@@ -6624,7 +6660,7 @@ knowledge-needs:
         a role that closes on another event, in ODC's Workflow editor, so that
         a person can complete a required task before the workflow continues.
     - name: Add wait activity
-      id: add-wait-activity
+      id: add-wait-activity-odc
       description: Wants to add and configure a Wait activity in a workflow,
         including its close event, conditions, and timeout, so the workflow
         pauses until the wait ends.
@@ -7742,6 +7778,11 @@ knowledge-needs:
         inherit common CSS, override base styles when needed, and reuse the same
         visual foundation across apps, so that related apps share a consistent
         look and feel.
+    - name: Recursive theme hierarchy
+      id: recursive-theme-hierarchy
+      description: Wants to resolve a recursive theme hierarchy error by removing
+        circular dependencies between themes, so the module's themes no longer
+        reference each other as base themes.
     - name: Theme libraries
       id: theme-libraries
       description: Wants to use a theme library to centralize and reuse themes,
@@ -8352,6 +8393,9 @@ knowledge-needs:
         the method to a different HTTP method or removing the body input
         parameter, so that the REST API method compiles and publishes
         successfully.'
+    - name: Required input parameter
+      id: required-input-parameter
+      description: Wants to fix the Required Input Parameter error in a REST API method by setting a single input parameter with Send In set to Body or changing the request format, so the method configuration validates.
     - name: Fix multipart invalid HTTP method
       id: fix-multipart-invalid-http-method
       description: 'Wants to fix the "Invalid HTTP Method" error for a
@@ -8775,6 +8819,11 @@ knowledge-needs:
         Process activity in OutSystems 11, so that the runtime creates a
         sub-process instance, pauses the parent until the sub-process terminates,
         and then resumes the parent flow.
+    - name: Add BPT wait activity
+      id: add-wait-activity-o11
+      description: Wants to add and configure a Wait activity in an OutSystems 11
+        BPT process, including its close condition and timeout, so that the
+        process pauses until the condition is met or the timeout expires.
     - name: Design process patterns
       id: design-process-patterns
       description: Wants to apply process design patterns when designing an
@@ -8919,7 +8968,7 @@ knowledge-needs:
         they know when instances suspend and when type-only changes keep
         them running.
     - name: Automatic activity overview
-      id: automatic-activity-overview
+      id: automatic-activity-overview-o11
       description: Wants to understand what an Automatic Activity is in
         OutSystems 11 BPT processes, including how it runs logic without
         human intervention, can start immediately or at a specific date and
@@ -9694,6 +9743,11 @@ knowledge-needs:
         custom application templates, style guide, and applications) and how
         they relate to each other, so they can understand how OutSystems UI
         structures the user interfaces of their applications, in OutSystems 11.
+    - name: Reusable UI architecture
+      id: reusable-ui-architecture
+      description: Wants to compare micro frontends, libraries, and menu
+        architecture in ODC, so they can choose an approach for building
+        scalable, reusable front ends.
     - name: UI framework evolution
       id: ui-framework-evolution
       description: Wants to understand how Silk UI evolved into OutSystems UI
@@ -15937,6 +15991,12 @@ knowledge-needs:
       description: Wants to understand how to design an OutSystems app that uses an AI
         agent to automate a defined business workflow with low-code, so they can
         evaluate whether agentic development fits their organization.
+    - name: Invoice automation
+      id: invoice-automation
+      description: Wants to understand how an OutSystems app uses AI and an external
+        automation service to validate varied business documents and surface results
+        in dashboards, so they can evaluate a similar business-process automation
+        approach.
   - name: Agentic AI strategy
     id: agentic-ai-strategy
     description: Wants to assess an organization's readiness for adopting agentic AI
@@ -16002,6 +16062,17 @@ knowledge-needs:
         is structured by having the Service Studio MCP agent read its data
         model, logic, and screens, so they can take over the module or plan
         changes to it.
+    - name: Change module
+      id: change-module
+      description: Wants to change an open O11 module through Service Studio
+        MCP write capabilities, so they can apply supported edits according to
+        the configured write-review setting.
+    - name: Advanced module reads
+      id: advanced-module-reads
+      description: Wants to inspect an open O11 module with custom structural
+        queries, validation checks, or raw representations when standard reads
+        do not cover the request, so they can investigate cross-cutting or
+        edge-case details.
     - name: Map module dependencies
       id: map-module-dependencies
       description: Wants to map the dependencies of an open O11 module and
@@ -16113,6 +16184,17 @@ knowledge-needs:
       description: Wants to build a context-aware OutSystems assistant that
         retrieves relevant information from a knowledge source to answer user
         questions, so that it can provide grounded responses.
+    - name: Configure grounding data
+      id: configure-grounding-data
+      description: Wants to configure grounding data for an ODC AI agent by
+        supplying relevant application or external data through supported
+        grounding sources, so that the agent receives context for its
+        responses.
+    - name: Optimize grounding data
+      id: optimize-grounding-data
+      description: Wants to optimize grounding data for an ODC AI agent by
+        providing factual, concise, and current information, so that the agent
+        produces accurate and efficient responses.
     - name: Semantic text matching
       id: semantic-text-matching
       description: Wants to replace regex-based text matching with semantic
@@ -16204,6 +16286,11 @@ knowledge-needs:
       description: Wants to configure the Timeout in Seconds property on a
         synchronous Call Agent node in an ODC app, so the app gives a slow agent
         enough time to respond without exceeding the request's limits.
+    - name: Limit agent response
+      id: limit-agent-response
+      description: Wants to keep an AI agent's response within a consuming app's
+        text storage limit, so that the app avoids text-length failures when
+        saving the response.
     - name: Handle agent call results
       id: handle-agent-call-results
       description: Wants to choose and configure the Call Agent execution mode
@@ -16758,6 +16845,9 @@ knowledge-needs:
     - name: Implement semantic search
       id: implement-semantic-search
       description: Wants to implement semantic search in ODC by marking entity attributes as searchable and adding a Semantic Search element to a server action flow, so that the app can retrieve results ranked by meaning rather than exact keywords.
+    - name: Native vector storage
+      id: native-vector-storage
+      description: Wants to build a vector store with native application data entities by storing embeddings and implementing similarity search, so they can support semantic retrieval without relying on an external vector database.
     - name: Configure text attributes
       id: configure-text-attributes
       description: Wants to configure entity text attributes for semantic search in ODC by selecting searchable attributes and chunk methods, so the app retrieves relevant passages from entity records.
@@ -18889,6 +18979,11 @@ knowledge-needs:
       description: Wants to analyze native crash reports and device logs for a
         mobile app, so they can identify the cause of a crash that browser
         inspection cannot explain.
+    - name: Shutdown records
+      id: shutdown-records
+      description: Wants to interpret an unexpected shutdown record from a
+        mobile app, including its limitations and the location of related
+        crash details, when the app stops unexpectedly while in use.
     - name: Diagnose mobile plugin issues
       id: diagnose-mobile-plugin-issues
       description: Wants to inspect native runtime logs and plugin
@@ -19102,6 +19197,76 @@ knowledge-needs:
       id: cloud-messaging-limitations
       description: Wants to identify the known Firebase Cloud Messaging plugin limitations,
         so they can avoid unsupported configurations.
+    - name: FCM registration error
+      id: fcm-registration-error
+      description: Wants to resolve the OS-PLUG-FCMS-0001 "Couldn't register your device." error caused by the Firebase Cloud Messaging plugin failing to register a device, by checking the Firebase configuration, platform setup, network connectivity, and iOS APNs credentials, so that the device can register to receive push notifications.
+    - name: FCM permission error
+      id: fcm-permission-error
+      description: Wants to resolve the OS-PLUG-FCMS-0002 "Couldn't register your device due to lack of permissions." error caused by the Firebase Cloud Messaging plugin failing to request notification permission on iOS, by retrying the registration and opening a support case if the problem persists, so that the device can register to receive push notifications.
+    - name: FCM permission denied
+      id: fcm-permission-denied
+      description: Wants to resolve the OS-PLUG-FCMS-0012 error caused by the user denying notification permission when RegisterDevice requests it on iOS or Android, by explaining why permission was denied and guiding the user to enable notifications in device settings, so that the device can register and receive notifications.
+    - name: Local notification error
+      id: local-notification-error
+      description: Wants to resolve the OS-PLUG-FCMS-0014 "Couldn't send notification." error caused by the Firebase Cloud Messaging plugin failing to send a local notification when SendLocalNotification runs, by validating the action inputs and notification permission, so that the local notification is displayed.
+    - name: FCM empty title error
+      id: fcm-empty-title-error
+      description: Wants to resolve the OS-PLUG-FCMS-0022 error caused by SendLocalNotification receiving an empty NotificationTitle on Android, by passing a non-empty title, so that the local notification is displayed.
+    - name: FCM pending cleanup error
+      id: fcm-pending-cleanup-error
+      description: Wants to resolve the OS-PLUG-FCMS-0015 "Couldn't delete notification." error caused by GetPendingNotifications failing to remove pending silent notifications from the local database on iOS, by retrying the action with ClearFromDatabase set to False and opening a support case if the problem persists.
+    - name: FCM pending fetch error
+      id: fcm-pending-fetch-error
+      description: Wants to resolve the OS-PLUG-FCMS-0016 "Couldn't fetch silent notifications." error caused by the Firebase Cloud Messaging plugin failing to read pending silent notifications from the local database when GetPendingNotifications runs, by retrying the action and opening a support case if the problem persists.
+    - name: FCM iOS delivery metrics error
+      id: fcm-platform-action-ios-error
+      description: Wants to resolve the OS-PLUG-FCMS-0017 error when
+        SetDeliveryMetricsExportToBigQuery fails on iOS by setting its Enable
+        parameter to a Boolean value before calling the action, so that
+        delivery metrics export can be configured successfully.
+    - name: FCM Android clear notifications error
+      id: fcm-platform-action-android-error
+      description: Wants to resolve the OS-PLUG-FCMS-0017 error when
+        ClearNotifications fails on Android by retrying the action, so that
+        notifications are cleared from the device.
+    - name: FCM badge availability
+      id: fcm-badge-availability
+      description: Wants to resolve the OS-PLUG-FCMS-0019 "Couldn't get badge because it's not available on Android." error caused by GetBadgeNumber running on an unsupported platform, by checking the device platform and calling the action only on iOS, so the badge number is retrieved where supported.
+    - name: FCM badge read error
+      id: fcm-badge-read-error
+      description: Wants to resolve the OS-PLUG-FCMS-0023 "Couldn't get badge number." error caused by GetBadgeNumber failing to read the current app icon badge number on iOS, by retrying the action and opening a support case if the problem persists, so that the app can retrieve the badge number.
+    - name: APNs token availability
+      id: apns-token-availability
+      description: Wants to resolve the OS-PLUG-FCMS-0021 "This method is only available on iOS." error caused by GetAPNsToken running on Android, by checking the device platform and calling the action only on iOS, so that the app obtains an APNs token where supported.
+    - name: FCM badge availability
+      id: fcm-set-badge-android
+      description: Wants to resolve the OS-PLUG-FCMS-0018 error caused by
+        SetBadgeNumber being unavailable on Android, by calling SetBadgeNumber
+        only on iOS and using the BadgeNumber input of SendLocalNotification on
+        Android, so that the app sets badge numbers on supported platforms.
+    - name: FCM negative badge error
+      id: fcm-negative-badge-number
+      description: Wants to resolve the OS-PLUG-FCMS-0020 "Couldn't send notification because the badge number can't be negative." error caused by passing a negative BadgeNumber to SendLocalNotification on Android, by passing a BadgeNumber of 0 or greater, so that the local notification is displayed.
+    - name: Badge number error
+      id: fcm-set-badge-ios
+      description: Wants to resolve the OS-PLUG-FCMS-0009 error by setting
+        BadgeNumber to a valid integer before calling SetBadgeNumber on iOS, so
+        that the app icon badge number updates successfully.
+    - name: FCM unregister error
+      id: fcm-unregister-device-error
+      description: Wants to resolve the OS-PLUG-FCMS-0003 "Couldn't unregister your device." error caused by the Firebase Cloud Messaging plugin failing to unregister a device, by restoring network connectivity and retrying the UnregisterDevice action, so that the device is removed from Firebase Cloud Messaging and stops receiving push notifications.
+    - name: FCM token deletion error
+      id: fcm-token-deletion-error
+      description: Wants to resolve the OS-PLUG-FCMS-0004 "Couldn't unregister your device due to an error while deleting the token." error caused by the Firebase Cloud Messaging plugin failing to delete the device's registration token during unregistration, by restoring network connectivity and retrying the UnregisterDevice action, so that the device is unregistered.
+    - name: FCM obtain token error
+      id: fcm-obtain-token-error
+      description: Wants to resolve the OS-PLUG-FCMS-0007 "Couldn't obtain token." error caused by the Firebase Cloud Messaging plugin failing to obtain a device registration token when GetToken or GetAPNsToken runs, by checking Firebase configuration, platform setup, network connectivity, and iOS APNs credentials, so that the app can obtain the token needed for push notifications.
+    - name: FCM topic subscription error
+      id: fcm-subscribe-topic-error
+      description: Wants to resolve the OS-PLUG-FCMS-0005 "Couldn't subscribe to topic." error caused by the Firebase Cloud Messaging plugin failing to subscribe a device to a topic, by validating the topic name and restoring network connectivity, so that the device can subscribe and receive notifications.
+    - name: FCM unsubscribe error
+      id: fcm-unsubscribe-topic-error
+      description: Wants to resolve the OS-PLUG-FCMS-0006 "Couldn't unsubscribe from topic." error caused by the Firebase Cloud Messaging plugin failing to unsubscribe a device from a topic, by validating the topic name and restoring network connectivity, so that the device stops receiving notifications from the topic.
   - name: App distribution
     id: app-distribution
     subtopics:
@@ -19457,6 +19622,10 @@ knowledge-needs:
       description: Wants to determine when to use app extensibility configuration JSON instead
         of Mobile tab settings, so that mobile app options unavailable in the Mobile tab
         can be configured.
+    - name: Plugin config overview
+      id: plugin-config-overview
+      description: Wants to determine which extensibility configuration sections to use
+        when wrapping a mobile plugin, so that the plugin has the required configuration.
     - name: Accessible domains
       id: accessible-domains
       description: 'Wants to configure the `access` extensibility configuration entry for a
@@ -22209,6 +22378,12 @@ knowledge-needs:
       description: Wants to review individual Code Quality findings in the
         Findings tab of the Code Quality dashboard, so they can understand each
         issue before fixing it in ODC Studio.
+    - name: Fix code findings
+      id: fix-code-findings
+      description: Wants to fix a Code Quality finding by locating its source
+        element, opening it in the development environment, publishing the app,
+        and waiting for the next analysis, so that the finding is removed from
+        the next report when resolved.
     - name: Change finding status
       id: change-finding-status
       description: Wants to change a Code Quality finding's status by selecting
@@ -22254,6 +22429,12 @@ knowledge-needs:
       description: Wants to choose the appropriate test type for validating a specific OutSystems application
         behavior, so they can verify that behavior at the right level of the delivery
         lifecycle.
+    - name: Testing team roles
+      id: testing-team-roles
+      description: Wants to identify the testing responsibilities of delivery team roles, so they can coordinate quality activities and acceptance testing.
+    - name: Testing tool options
+      id: testing-tool-options
+      description: Wants to identify external tools and reusable components that support different types of testing in OutSystems, so they can select testing support that fits an application.
   - name: Quality planning
     id: quality-planning
     subtopics:
@@ -27754,6 +27935,11 @@ knowledge-needs:
         architects, and developers on modeling data for OutSystems business
         processes, so they can support platform adoption as their organization
         expands OutSystems use.
+    - name: Continuous team learning
+      id: continuous-team-learning
+      description: Wants to build a continuous learning practice for OutSystems
+        teams, using structured learning and peer collaboration, so that teams
+        develop skills and improve performance.
     - name: 14-day learning challenge
       id: 14-day-learning-challenge
       description: Wants to understand how the 14 Days of OutSystems challenge

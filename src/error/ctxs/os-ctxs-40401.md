@@ -1,8 +1,6 @@
 ---
 summary: OS-CTXS-40401 occurs when the OutSystems Developer Cloud (ODC) Context Service can't find a resource that matches the request. Verify the identifier and retry.
 tags:
-  - Agentic
-  - AI
   - Troubleshooting
 guid: c39d9ba8-a237-4ca0-b25b-1c8000600798
 locale: en-us

@@ -29,7 +29,7 @@ isautopublish: true
 ---
 # OutSystems supported mobile plugins
 
-The OutSystems-supported mobile plugins are mobile libraries that wrap the plugin so that the plugin can be used across apps. Some of them are supported when distributing your app as a progressive web app (PWA).
+The OutSystems-supported mobile plugins are mobile libraries that wrap the plugin so that apps can use the plugin. Some of them are supported when distributing your app as a progressive web app (PWA).
 
 All supported plugins can be used in both Capacitor and Cordova apps.
 
@@ -75,7 +75,9 @@ To install a supported plugin from Forge:
 
 1. Click **Install** and follow the instructions to install the plugin. Optionally, install the demo app that comes with the plugin.
 
-1. Once the installation finishes, add the actions you want to use as public elements in your mobile app.
+1. Once the installation finishes, use **Add shared elements** in ODC Studio to add the actions you want to use in your mobile app.
+
+A Forge install follows your organization's sharing rules, so the install dialog can list the sharing rules that the install creates. For more information, refer to [Sharing rules when you publish, clone, and install](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md#forge-installs).
 
 ## Related resources
 

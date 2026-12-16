@@ -21,6 +21,7 @@ audience:
   - Tech lead
 topic:
   - test-agent-messages
+isautopublish: true
 ---
 # Testing your messages
 
@@ -49,7 +50,7 @@ You can test System messages, User messages, or both in the Test area. To test y
 
 <div class="info" markdown="1">
 
-To [add a new AI model](add-ai-models.md), add it first in the ODC Portal. After, add it as a Public Element in your app.
+To [add a new AI model](add-ai-models.md), add it first in the ODC Portal. After, add it as a shareable element in your app.
 
 </div>
 

@@ -4,6 +4,9 @@ tags:
   - Data
   - Data Model
   - Entities
+  - Indexes
+  - Mentor Studio
+  - Mobile app
   - Table
 locale: en-us
 guid: d8cd27a9-fadb-404c-8998-648f3799934a

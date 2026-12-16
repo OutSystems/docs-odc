@@ -63,17 +63,17 @@ For more information, refer to [Libraries in ODC](../building-apps/libraries/lib
 
 ### Element reuse {#element-reuse}
 
-In ODC apps can reuse elements from other apps and libraries, but the elements that can be made public for each of them are different.
+In ODC apps can reuse elements from other apps and libraries, but the elements that you can mark as shareable differ for each of them.
 
 Key examples of changes to element reuse when compared to O11 include:
 
-* Server actions can only be set to public in libraries.
-* Entities set as public in apps are always read-only.
+* Server actions can only be shareable in libraries.
+* Entities that are shareable in apps are always read-only.
 * Relationships between entities in different apps have the following differences:
     * The delete rule is always set to **ignore**.
     * A database constraint isn't created in the database.
 
-For more information on which elements can be public, see [Reuse elements across apps](../app-architecture/reuse-elements.md).
+For more information about which elements can be shareable, refer to [Reuse elements across apps](../app-architecture/reuse-elements.md).
 
 Also take note that when apps consume a specific a library, you must choose a specific version, which might not always be the latest. For example, app "HR Portal" can consume library "CustomerWidgets" v1 and app "Mobile HR" can consume library "CustomerWidgets" v2. See [Libraries](#libraries) for more.
 

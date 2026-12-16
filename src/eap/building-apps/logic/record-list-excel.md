@@ -2,7 +2,10 @@
 summary: Convert record lists to Excel files using OutSystems Developer Cloud (ODC) by defining the necessary server actions, parameters, and entities for efficient data export.
 tags:
   - Data
+  - Entities
   - Logic
+  - Mentor
+  - Mentor Studio
 guid: 5f26092b-0d42-4e47-8203-1d25e5d775c7
 locale: en-us
 app_type: mobile apps, reactive web apps

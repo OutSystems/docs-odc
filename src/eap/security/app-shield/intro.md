@@ -111,7 +111,7 @@ Note the following:
 
 <div class="info" markdown="1">
 
-For more information about adding mobile plugins to your app, refer to [Adding plugins](../../integration-with-systems/mobile-plugins/intro.md).
+For more information about installing a plugin and adding its elements to your app, refer to [Install a plugin and use it in your app](../../integration-with-systems/mobile-plugins/os-supported-plugins.md#install-a-plugin-and-use-it-in-your-app). A Forge install follows your organization's sharing rules.
 
 </div>
 

@@ -20,7 +20,9 @@ coverage-type:
   - understand
   - evaluate
 topic:
-  - data-relationships
+  - delete-rule-options
+  - relationship-requirements
+  - relationship-types
 isautopublish: true
 ---
 

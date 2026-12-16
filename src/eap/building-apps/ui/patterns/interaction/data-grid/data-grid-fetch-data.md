@@ -25,6 +25,7 @@ topic:
 outsystems-tools:
   - odc studio
   - forge
+isautopublish: true
 ---
 # Fetch data for OutSystems Data Grid
 
@@ -34,11 +35,11 @@ Applies to the OutSystems UI framework only.
 
 </div>
 
-**Prerequisites**
+## Prerequisites
 
 * Install the ODC Data Grid component from Forge.
   
-* In ODC Studio, add the necessary Data Grid public elements to your app.
+* In ODC Studio, use **Add shared elements** to add the necessary Data Grid elements to your app.
 
 ## Fetch data from a database
 

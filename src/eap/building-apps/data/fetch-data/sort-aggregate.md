@@ -95,7 +95,7 @@ In the following Sorting Example, an application displays a list of employees, w
 
 1. Create an empty screen and name it.
 
-1. Go to **Public Elements...** and search for the Sample_Employee entity of the **OutSystems Sample Data** app.
+1. Click **Add shared elements** and search for the Sample_Employee entity of the **OutSystems Sample Data** app.
 
 1. Fetch this entity to be used on the previous screen you created.
 

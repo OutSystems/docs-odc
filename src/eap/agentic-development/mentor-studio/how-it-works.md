@@ -29,13 +29,15 @@ isautopublish: true
 
 Mentor Studio brings conversational AI into ODC Studio. It works across the assets you build there: web apps, libraries, and agentic apps. You describe requirements in natural language, and Mentor Studio generates or modifies the elements each asset supports. The elements available depend on the asset type. For what Mentor Studio edits in each, refer to [Element coverage](capabilities.md#element-coverage).
 
-Mentor analyzes the app model and generates changes that integrate with the existing elements. Mentor also draws on tenant context, so it references and reuses public elements that other apps expose in your tenant. Mentor creates and modifies elements through conversation. Mentor works within your user permissions and applies OutSystems patterns when generating changes.
+Mentor analyzes the app model and generates changes that integrate with the existing elements. Mentor also draws on organization context, so it references and reuses the shareable elements that other assets expose. Mentor creates and modifies elements through conversation. Mentor works within your user permissions and applies OutSystems patterns when generating changes.
+
+The asset you edit with Mentor is a consumer like any other asset. Mentor finds an element only when the producer's sharing rules let the open asset use it, and it needs no extra configuration. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
 
 When you describe a goal, Mentor analyzes the current app model, plans the required changes, and generates modifications that build on existing elements. Mentor processes multi-step tasks and coordinates changes across different parts of the app. Mentor Studio works on the OutSystems app model rather than raw code, apart from elements that contain code, such as CSS or JavaScript. Mentor Studio reads the Enterprise Context Graph for a high-fidelity view of your apps, data, and dependencies. For this architecture, refer to [Architecture](../architecture.md).
 
 <div class="info" markdown="1">
 
-In a multi-portfolio organization, for more information about roles, portfolio-scoped permissions, and development with multiple portfolios, refer to [User management with multiple portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-user-management.md) and [Development with multiple portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-develop.md).
+In a multi-portfolio organization, an asset you edit with Mentor can use elements from assets in its own portfolio and from libraries in any portfolio, when sharing rules allow it. For more information about roles, portfolio-scoped permissions, and development with multiple portfolios, refer to [User management with multiple portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-user-management.md) and [Development with multiple portfolios](../../manage-platform-app-lifecycle/portfolios/portfolios-develop.md).
 
 </div>
 
@@ -107,7 +109,7 @@ Mentor doesn't always reuse an existing entity or attribute when the name in you
 
 </div>
 
-Mentor also can't surface or reuse an element referenced in your document when that element is private to another app outside your ODC Roles. For more information about public elements, refer to [Reuse tenant public elements](capabilities.md#reuse-public-elements).
+Mentor also can't reuse an element referenced in your document when the open asset can't use it, for example because the element isn't shareable or the sharing rules of its producer don't let the asset use it. For more information, refer to [Reuse shareable elements](capabilities.md#reuse-shareable-elements).
 
 The attached file content becomes part of the prompt, so it's subject to the same data-handling guidance as the rest of your prompt. For how ODC logs prompts, including attached file content, refer to [Prompt logging](../security-safeguards.md#prompt-logging).
 

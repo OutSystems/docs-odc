@@ -59,7 +59,7 @@ Install the Firebase Mobile Sample App from the [Forge](https://www.outsystems.c
 
 To add a Firebase plugin to your mobile app, complete the following steps:
 
-1. Install the **Firebase** plugin and reference it in your mobile app. For detailed instructions, refer to [Installing a plugin and adding a public element to your app](../intro.md#installing-a-plugin-and-adding-a-public-element-to-your-app).
+1. Install the **Firebase** plugin and reference it in your mobile app. For detailed instructions, refer to [Install a plugin and use it in your app](../os-supported-plugins.md#install-a-plugin-and-use-it-in-your-app).
 
 1. Add the [Google services configuration file](#adding-google-services-configuration-file) to your mobile app.
 

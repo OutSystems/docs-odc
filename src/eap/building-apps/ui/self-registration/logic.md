@@ -22,6 +22,7 @@ topic:
   - handle-signup-errors
   - register-user-system-actions-odc
   - send-email-logic
+isautopublish: true
 ---
 
 # Create logic to register a user
@@ -64,7 +65,7 @@ Add the beginning logic to the **DoSignup** server action:
 
 1. Double-click the **DoSignup** server action.
 
-1. Add the **StartUserRegistration** [public element](../../libraries/use-public-elements.md) after the **Start** node.
+1. Add the **StartUserRegistration** [shared element](../../libraries/use-public-elements.md) after the **Start** node.
 
 1. Right-click the **DoSignup** server action and select **Add Input Parameter**. Set the name to **User** and the **Data Type** to `UserInfo`.
 

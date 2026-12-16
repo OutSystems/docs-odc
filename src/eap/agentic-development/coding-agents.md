@@ -64,7 +64,7 @@ To read your asset's structure, Mentor queries the model. It renders the underly
 Mentor uses the context of the asset you have open and its relationships to the rest of your tenant. Mentor applies this context to interpret your prompts and to reuse existing elements.
 
 * **The open asset.** Mentor reads the structure, logic, data model, dependencies, and integrations of the asset you're working on.
-* **Referenced assets.** Mentor reads the public elements that other assets expose, such as entities and actions, and reuses them. For background, refer to [Reuse elements across apps](../app-architecture/reuse-elements.md).
+* **Referenced assets.** Mentor reads the shareable elements that other assets expose, such as entities and actions, and reuses them when the sharing rules of their producers let the open asset use them. For background, refer to [Reuse elements across apps](../app-architecture/reuse-elements.md).
 * **Tenant context.** A populated Development stage improves results, because Mentor references existing entities, actions, and patterns when it generates new elements.
 
 A clear, explicit prompt combined with relevant context produces more accurate results than a vague description. For prompting strategies, refer to [Effective prompts for Mentor](effective-prompts.md).

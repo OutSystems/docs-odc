@@ -1,7 +1,6 @@
 ---
 summary: "Mentor Studio in OutSystems Developer Cloud (ODC): use natural language prompts to add a name input and personalize a greeting in an existing app."
 tags:
-  - 1-Click Publish
   - Agentic
   - AI
   - Mentor
@@ -37,7 +36,7 @@ For background on how Mentor Studio works, refer to [AI development in Mentor St
 To complete this tutorial, you need:
 
 * ODC Studio installed and connected to an ODC organization with agentic development enabled.
-* If your organization enforces Mentor access controls, confirm that your role includes the **Mentor** > **Use** permission. For more information, refer to [Roles and permissions for members (IT-users)](../../user-management/roles.md).
+* Confirm your role includes the **Mentor** > **Use** permission. Without it, Mentor shows a message that asks you to contact your administrator. For more information, refer to [Roles and permissions for members (IT-users)](../../user-management/roles.md).
 * The [Hello World app](../../getting-started/hello-world.md). If you haven't created it yet, follow that tutorial first.
 
 ## Use prompts to modify your app

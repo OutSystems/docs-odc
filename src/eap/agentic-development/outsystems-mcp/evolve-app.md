@@ -98,7 +98,7 @@ Ask the agent:
 
 Publishing changes tenant state. The publish tool description instructs the agent to restate the operation and wait for your confirmation before it runs. Your MCP host can also ask you to approve the tool call. Confirm the operation against the app's asset key.
 
-When the publish completes, the agent reports the publication key, status, revision number, and any messages. Confirm that the revision number increased. A failed publish stays failed until you publish again. Read the build messages, fix the cause, then publish.
+When the publish completes, the agent reports the publication key, status, revision number, and any messages. Confirm that the revision number increased. A failed publish stays failed until you publish again. Read the build messages, fix the cause, then publish. Publishing a version is blocked when the asset uses an element from a producer that isn't shared with it. To fix it, ask someone who holds the **Share elements** permission over the producer to share it with the app. For more information, refer to [Troubleshoot sharing rules](../../manage-platform-app-lifecycle/sharing-rules/troubleshoot-sharing-rules.md).
 
 Publish an app again only after its previous publish finishes. Two publishes of the same app that build at the same time can leave the app unable to publish, until you recover it in ODC Studio. When the agent reports a publish result as indeterminate, the publish can still be building. Ask the agent to check the publish status again instead of publishing again. Without changes through Mentor in the session, there's nothing new to publish. In that case, deploy an existing revision directly.
 

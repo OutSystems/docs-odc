@@ -1,7 +1,7 @@
 ---
 guid: d741a43a-8bcd-47e0-a9d5-d7a3da2cf8ea
 locale: en-us
-summary: 'O11 entity consumption best practices for OutSystems Developer Cloud (ODC): SQL syntax, transactions, performance, and Oracle-specific behaviors.'
+summary: OutSystems 11 (O11) entity consumption in ODC covers ANSI-92 SQL, tenant filtering, transactions, performance, and Oracle empty-text behavior.
 figma: https://www.figma.com/design/epaiN2jasbbKgJA0iSYfZn/Extending-with-ODC?node-id=2711-37
 coverage-type:
   - understand

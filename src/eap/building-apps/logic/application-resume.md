@@ -17,7 +17,7 @@ outsystems-tools:
 coverage-type:
   - apply
 topic:
-  - app-lifecycle-transitions
+  - on-application-resume
 isautopublish: true
 ---
 

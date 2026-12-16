@@ -131,7 +131,9 @@ When an app or library that consumes the external library deploys to another sta
 
 ## Consume the external logic {#consume-the-external-logic}
 
-Once the library is successfully published and released, the custom C# code becomes available as a library to be consumed across your ODC organization's apps and existing libraries. For detailed information about how to consume the exposed server actions in your apps and libraries using ODC Studio, refer to [Use public elements](../libraries/use-public-elements.md#libraries).
+Once the library is successfully published and released, the custom C# code becomes available as a library. An external library is a producer, and its server actions and structures are shareable elements. A sharing rule decides which assets can use the shareable elements of another asset, and external libraries can be used across portfolios. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
+
+For detailed information about how to add the exposed server actions to your apps and libraries using ODC Studio, refer to [Use shared elements](../libraries/use-public-elements.md#libraries).
 
 For detailed information about best practices for using the external libraries, refer to [Best practices for using external libraries](best-practices.md).
 
@@ -146,6 +148,8 @@ The server actions and structures exposed through external libraries are read-on
 To share an external library outside your organization, submit it to Forge. For detailed information, refer to [Submit assets to Forge](../forge/submit.md). The submission or update process is the same as for any asset developed in OutSystems.
 
 Users outside your organization can [install](../forge/install.md) an external library from Forge the same way they would install any asset developed in OutSystems. Users inside and outside of your organization can use the library from Forge in their apps but can’t edit its external logic in ODC Studio.
+
+A Forge install follows the sharing rules of the organization that installs the library. For more information, refer to [Sharing rules when you publish, clone, and install](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md#forge-installs).
 
 ## Delete external logic {#delete-external-logic}
 

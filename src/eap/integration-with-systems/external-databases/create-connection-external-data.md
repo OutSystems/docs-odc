@@ -125,7 +125,9 @@ After connecting to an external database, select the entity names and attributes
 1. From the **Entity** name column, select the entities and attributes you want to use.
 1. Click **Save** to confirm.
 
-Selected entities and attributes are now available as [public elements](../../building-apps/libraries/use-public-elements.md). In ODC Studio, developers can rename entities for clearer descriptions. For example, you can rename an entity initially named Product_id_version1 to Product_id.
+Selected entities and attributes are available as shareable elements. A connection only produces shareable elements, and developers add them in ODC Studio as described in [Use shared elements](../../building-apps/libraries/use-public-elements.md). A connection can share its elements only with assets in its own portfolio. A sharing rule decides which assets can use the shareable elements of a connection. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
+
+In ODC Studio, developers can rename entities for clearer descriptions. For example, you can rename an entity initially named Product_id_version1 to Product_id.
 
 <div class="info" markdown="1">
 
