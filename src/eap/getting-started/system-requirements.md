@@ -312,8 +312,8 @@ The semantic search and knowledge base limits are:
 | **Name** | **Limit** | **Type** | **Description** |
 | ---------------------------------------- | :-------: | :--------: | ----------------------------------------------------------------------------------------------------------------------- |
 | Query executions per day | 5 000 | Soft limit | The maximum number of query executions per day. Semantic search over text attributes, semantic search over File attributes, and knowledge bases share this limit. |
-| Indexed storage for semantic search over File attributes (GB) | 5 | Soft limit | The maximum size of the index for semantic search over File attributes. |
-| Indexed storage for knowledge bases (GB) | 5 | Soft limit | The maximum size of the index for knowledge bases. |
+| Indexed storage for semantic search over File attributes (GB) | 50 | Soft limit | The maximum size of the index for semantic search over File attributes. |
+| Indexed storage for knowledge bases (GB) | 50 | Soft limit | The maximum size of the index for knowledge bases. |
 | File size for semantic search over File attributes (MB) | 20 | Hard limit | The maximum size of a file that the platform indexes in a searchable File attribute. The platform skips larger files and writes an entry in the app logs. |
 | Knowledge base file size (MB) | 20 | Hard limit | The maximum size of a file that you upload to a knowledge base. |
 
