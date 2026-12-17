@@ -32,6 +32,8 @@ In a multi-portfolio organization, installing and updating Forge assets is portf
 
 In a multi-portfolio organization, you choose the portfolio that owns the asset during installation. The asset follows that portfolio's stages, configurations, and access controls.
 
+When you install an asset through OutSystems MCP, OutSystems MCP installs it in the main portfolio unless you ask the agent to use another portfolio. The install or update fails when the asset, or an app or connection it depends on, is already installed in a portfolio other than the target portfolio. A library dependency is the exception, because Package Manager builds the library in the portfolio where it's already installed. For more information, refer to [Platform services](../../agentic-development/outsystems-mcp/tool-reference.md#platform-services).
+
 Forge installs each asset in one portfolio in your organization.
 
 You can't move an asset to a different portfolio after installation.

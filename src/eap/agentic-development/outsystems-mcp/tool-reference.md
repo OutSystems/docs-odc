@@ -1,5 +1,5 @@
 ---
-summary: A workflow-oriented index of the tools the agent in your MCP host uses with OutSystems, grouped by task and cross-linked to the relevant concepts and tutorials.
+summary: OutSystems MCP tools reference groups Context, Mentor, and Platform services for app lookups, app changes, deployments, and monitoring.
 tags:
   - Agentic
   - AI
@@ -17,6 +17,7 @@ outsystems-tools:
   - claude code
 coverage-type:
   - remember
+  - understand
 content-type:
   - reference
 audience:
@@ -41,7 +42,7 @@ The OutSystems MCP server publishes the authoritative tool catalog, and your MCP
 
 ## Operations that change tenant state
 
-The OutSystems tool descriptions instruct the agent to restate the operation and wait for your confirmation before it publishes, deploys, or rolls back. Reads, searches, and edits within a Mentor session run immediately. For more information about how confirmation works and why you confirm against a canonical identifier, refer to [Governance in OutSystems MCP](governance.md#confirming-state-changing-operations).
+The OutSystems tool descriptions instruct the agent to restate the operation and wait for your confirmation before it publishes, deploys, rolls back, or installs a Forge asset. Reads, searches, and edits within a Mentor session run immediately. For more information about how confirmation works and why you confirm against a canonical identifier, refer to [Governance in OutSystems MCP](governance.md#confirming-state-changing-operations).
 
 ## Context services
 
@@ -62,15 +63,19 @@ Use these tools to delegate work to Mentor, which creates and edits app models o
 
 A session holds the model of each app that Mentor works on in it, and runs one turn at a time. For more information about delegation and sessions, refer to [Delegation to Mentor](mentor-delegation.md).
 
-## Platform services
+## Platform services {#platform-services}
 
-Use these tools to publish, deploy, manage, and monitor assets. These operations run under the same role permissions as ODC Portal.
+Use these tools to publish, deploy, install, manage, and monitor assets. These operations run under the same role permissions as ODC Portal.
 
 * **Publish:** Track a publish's status and read its build messages. A publish starts from a Mentor session. For more information, refer to [Delegation to Mentor](mentor-delegation.md).
 * **Deploy:** Promote a build across stages, roll back, list deployments, and read a deployment's status and messages. Run a deployment-impact analysis and track it.
 * **External libraries:** Upload, publish, and delete a .NET library, inspect its contents, read its status and logs, and download its source.
 * **Environments:** List your tenant's stages and their keys, and read one stage's details and its deployed apps.
 * **Observability:** Read an app's runtime logs and traces, read health metrics for one or more apps, and read one stage's health rollup. Health reads require the stage key, which the tools call `env_key`.
+* **Forge:** Find Forge assets, install or update them, and track the installations.
+    * **Catalog:** Search Forge for assets, get recommendations for a need you describe, and read an asset's details and versions. The search is the same search that Forge in ODC Portal uses.
+    * **Install and update:** Install or update an asset and its Forge dependencies at the version you choose. OutSystems MCP installs the asset in your organization's [main portfolio](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md) unless you name another portfolio in your request. To update an asset that's installed in another portfolio, name that portfolio. The installation fails when the asset, or an app or connection it depends on, is already installed in a portfolio other than the target portfolio. A library dependency is the exception, because Package Manager builds the library in the portfolio where it's already installed. Installing requires the **Forge** > **Install/Update assets** permission on the target portfolio. For install errors, refer to [Package Manager Service](../../../error/pkgs/intro.md).
+    * **Installations:** Check an installation's status and list recent installations. The list covers the portfolios where you have the **Forge** > **Install/Update assets** permission, and includes installations that anyone started, from an MCP host or from ODC Portal.
 
 For the full publish and deploy workflow, refer to [Evolve an existing app](evolve-app.md). For external libraries, refer to [Extend an app with custom C# code](extend-with-csharp.md). For monitoring in ODC Portal, refer to [Monitoring and troubleshooting apps](../../monitor-and-troubleshoot/monitor-apps.md).
 

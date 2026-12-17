@@ -1,7 +1,9 @@
 ---
-summary: "Forge assets in OutSystems Developer Cloud (ODC): install from ODC Portal, update to the latest version, or clone assets to customize them."
+summary: "Install Forge assets in OutSystems Developer Cloud (ODC) from ODC Portal or OutSystems MCP, update them, or clone them to customize them."
 tags:
+  - Agentic
   - Forge
+  - Lifecycle
 helpids: 30477
 locale: en-us
 guid: 515576a8-5acd-449b-af7c-d2c0670056dd
@@ -11,6 +13,7 @@ figma:
 audience:
   - Developer
   - Front-end developer
+  - Platform administrator
 outsystems-tools:
   - forge
   - odc studio
@@ -93,6 +96,14 @@ Occasionally, an asset owner makes updates to an asset that you already installe
 1. To use the asset, open it in ODC Studio.
 
 Sharing rules govern an update in the same way as an install. For more information, refer to [Control element reuse with sharing rules](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules.md).
+
+## Install or update a Forge asset with OutSystems MCP {#install-outsystems-mcp}
+
+An MCP host is the AI application you connect to OutSystems MCP, such as Claude Code or Cursor. From an MCP host, you can ask the agent to find, install, or update a Forge asset. The agent installs the asset and its Forge dependencies in your organization's [main portfolio](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md) unless you name another portfolio in your request. In an organization with multiple portfolios, the install or update fails when the asset is already installed in a portfolio other than the target portfolio. To update an asset that's installed in another portfolio, ask the agent to use that portfolio.
+
+To install through OutSystems MCP, you need the **Forge** > **Install/Update assets** permission on the target portfolio. Before an install, the tool description instructs the agent to confirm the asset, the version, and the target portfolio with you.
+
+For more information, refer to [Platform services](../../agentic-development/outsystems-mcp/tool-reference.md#platform-services).
 
 ## Modify an installed Forge asset
 

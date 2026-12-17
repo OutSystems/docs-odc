@@ -1,5 +1,5 @@
 ---
-summary: How OutSystems governs OutSystems MCP operations from your MCP host, covering per-request identity and permissions, confirmation before state changes, and data residency.
+summary: OutSystems MCP governance in OutSystems Developer Cloud (ODC) covers identity-based permissions, state-change confirmation, and data residency.
 tags:
   - Agentic
   - Authentication
@@ -42,7 +42,7 @@ An operation requires the same permissions as the equivalent action in ODC Porta
 
 Confirmation before a change is an instruction that the agent follows. OutSystems enforces your roles on the operation itself, and the confirmation step depends on the agent and your MCP host. The instructions come from the following sources:
 
-* **OutSystems tool descriptions:** The descriptions of the publish, deploy, and rollback tools instruct the agent to restate the operation and wait for your confirmation. Every agent connected to the OutSystems MCP server receives these descriptions.
+* **OutSystems tool descriptions:** The descriptions of the tools that publish, deploy, roll back, and install Forge assets instruct the agent to restate the operation and wait for your confirmation. Every agent connected to the OutSystems MCP server receives these descriptions.
 * **OutSystems skill:** The skill extends the confirmation to a Mentor turn that creates an app, and to uploading, publishing, or deleting an external library. It also sets the order of operations, such as publishing a data model before building screens. The agent receives these instructions only when your MCP host loads the OutSystems skill. For installation steps, refer to [Connect MCP hosts to OutSystems MCP](connect-mcp-hosts.md).
 * **MCP host permission settings:** Your MCP host can ask you to approve a tool call before it runs, whatever the agent's instructions say.
 

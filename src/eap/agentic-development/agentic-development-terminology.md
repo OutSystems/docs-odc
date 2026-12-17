@@ -1,8 +1,8 @@
 ---
 summary: Definitions of the terms used across agentic development in ODC, including Mentor, OutSystems MCP, MCP host, agent, and the OutSystems skill.
 tags:
-  - Agentic
   - AI
+  - Agentic
   - Mentor
   - Mentor Studio
   - Mentor Web
@@ -76,7 +76,7 @@ The following terms follow the Model Context Protocol (MCP) specification, which
 | OutSystems Power | The package that delivers the OutSystems skill to Kiro. You install a Power from the Kiro Powers panel. Refer to [Connect MCP hosts to OutSystems MCP](outsystems-mcp/connect-mcp-hosts.md). |
 | OutSystems skill | The instructions that tell the agent how to use the OutSystems tools, such as when to confirm an operation and how to sequence a Mentor session. OutSystems packages the skill in the Agent Skills format, as a `SKILL.md` file. Refer to [Connect MCP hosts to OutSystems MCP](outsystems-mcp/connect-mcp-hosts.md). |
 | Tool | A function that an MCP server exposes for the agent to call, such as a context lookup, a Mentor prompt, or a deploy. The OutSystems MCP server groups its tools into Context Services, Mentor Services, and Platform Services. Refer to [Tool reference](outsystems-mcp/tool-reference.md). |
-| Tool description | The text that an MCP server publishes with each tool to tell the agent what the tool does and how to use it. OutSystems tool descriptions instruct the agent to restate publish, deploy, and rollback operations and wait for your confirmation. Refer to [Governance in OutSystems MCP](outsystems-mcp/governance.md). |
+| Tool description | The text that an MCP server publishes with each tool to tell the agent what the tool does and how to use it. OutSystems tool descriptions instruct the agent to restate publish, deploy, rollback, and Forge install operations and wait for your confirmation. Refer to [Governance in OutSystems MCP](outsystems-mcp/governance.md). |
 
 ## AI in the apps you build
 
