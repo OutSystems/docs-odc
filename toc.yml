@@ -895,6 +895,9 @@
         - topics:
             - href: eap/manage-platform-app-lifecycle/domains/default-app-for-domain.md
     - href: eap/manage-platform-app-lifecycle/private-gateway.md
+    - href: eap/manage-platform-app-lifecycle/custom-certificates.md
+    - topics:
+        - href: eap/manage-platform-app-lifecycle/manage-custom-certificates.md
     - href: eap/manage-platform-app-lifecycle/odc-public-ips.md
     - href: eap/manage-platform-app-lifecycle/configure-emails.md
     - href: eap/manage-platform-app-lifecycle/sso.md

@@ -3,8 +3,8 @@ summary: Upload private CA or self-signed certificates in ODC Portal so external
 tags:
   - Data
   - External Databases
-  - SQL
   - Security
+  - SQL
   - Troubleshooting
 guid: 45e1a707-813e-4651-87ee-2141f62cec76
 locale: en-us
@@ -89,4 +89,5 @@ Self-hosted stages support custom certificates in the same way as ODC cloud stag
 
 ## Related resources
 
-For more information about creating the connections that use these certificates, refer to [Create connections to external data sources](create-connection-external-data.md).
+* For more information about creating the connections that use these certificates, refer to [Create connections to external data sources](create-connection-external-data.md).
+* Custom certificates also apply to REST Consume and Send Email. For more information, refer to [Custom certificates in ODC](../../manage-platform-app-lifecycle/custom-certificates.md).

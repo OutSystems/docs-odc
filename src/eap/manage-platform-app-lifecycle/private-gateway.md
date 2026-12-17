@@ -1,7 +1,8 @@
 ---
-summary: OutSystems Developer Cloud (ODC) features Private Gateways, a secure solution for connecting apps to private network endpoints.
+summary: OutSystems Developer Cloud (ODC) Private Gateway connects apps to private REST APIs through Cloud Connector tunnels and TLS host handling.
 tags:
   - Infrastructure
+  - Multi-Tenant
   - Private Gateway
   - REST
   - Security
@@ -11,6 +12,7 @@ app_type: mobile apps, reactive web apps
 figma: https://www.figma.com/file/AOyPMm22N6JFaAYeejDoge/Configuration-management?type=design&node-id=3001%3A1059&t=hXGTDybYCg38Lul5-1
 platform-version: odc
 audience:
+  - Architect
   - Developer
   - Platform administrator
 outsystems-tools:
@@ -112,10 +114,12 @@ The `OnBeforeRequest` callback rewrites only the `Host` header at the HTTP layer
 
 <div class="info" markdown="1">
 
-ODC only supports connections that have Valid SSL Certificates, valid certificates are:
+When an endpoint uses TLS/SSL, ODC validates its certificate. A certificate is valid when it meets both of the following conditions:
 
-1. Not Expired.
-1. Signed by a trusted Certificate Authority (CA).
+* It isn't expired.
+* A trusted certificate authority (CA) signed it. A private CA is trusted when you upload its certificate to the stage.
+
+For more information about managing certificates from private CA, refer to [Custom certificates in ODC](custom-certificates.md).
 
 </div>
 

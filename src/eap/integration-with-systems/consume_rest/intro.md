@@ -7,6 +7,7 @@ tags:
   - OAuth
   - REST
   - Security
+  - Web services
 locale: en-us
 guid: b7e2daa5-b34c-4907-885b-56574bf14295
 app_type: mobile apps, reactive web apps
@@ -81,9 +82,9 @@ ODC has built-in support for REST APIs that support **basic authentication**. Fo
 
 To use other token-based authentication methods, refer to [Configure token-based authentication](#configure-token-based-authentication).
 
-<div class="warning" markdown=1>
+<div class="info" markdown="1">
 
-OutSystems does not support self-signed certificates. The REST API must have a valid public certificate with a public certificate authority to ensure the request is accepted, either at the client or server side.
+If the REST API uses a certificate issued by a private certificate authority (CA) or a self-signed certificate, upload the certificate to the stage in ODC Portal. For more information, refer to [Custom certificates in ODC](../../manage-platform-app-lifecycle/custom-certificates.md).
 
 </div>
 
