@@ -24,8 +24,9 @@ coverage-type:
   - understand
   - unblock
 topic:
-  - custom-certificates
-  - trust-private-systems
+  - custom-certificate-admin
+  - custom-certificate-files
+  - custom-certificate-scope
 isautopublish: true
 ---
 

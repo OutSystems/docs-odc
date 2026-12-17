@@ -22,7 +22,9 @@ coverage-type:
   - apply
   - unblock
 topic:
-  - manage-certificates
+  - certificate-expiry-status
+  - custom-certificate-admin
+  - custom-certificate-files
 isautopublish: true
 ---
 
