@@ -1,5 +1,5 @@
 ---
-summary: OutSystems Developer Cloud (ODC) aggregates fetch entity data with optimized queries; create and configure them in Screens, Blocks, or Actions.
+summary: ODC aggregates fetch entity data with optimized queries; create and configure them in Screens, Blocks, or Actions.
 tags:
   - Aggregates
   - Blocks
@@ -146,6 +146,7 @@ The platform guarantees that the model is valid, and you decide whether the aggr
 * **Attributes.** The aggregate fetches only the attributes that the screen or action uses.
 * **Location.** A screen or block aggregate is client-side and loads data when the screen or block loads. An aggregate in the logic flow is server-side. An action doesn't have an aggregate inside a cycle, and doesn't isolate a single aggregate in its own action.
 * **Max. Records.** A screen aggregate that must fetch all records has **Max. Records** higher than the number of records you expect. A data action that must fetch all records leaves **Max. Records** empty.
+* **Filters.** Filters compare attributes with variables or input parameters, not with personal data typed into the filter, such as a name or an email address. Typed values are part of your app's code and can reach AI tools and their AI providers. For more information, refer to [Keep personal data out of queries](../../ui/creating-screens/best-practices-fetch-display-data.md#personal-data-queries).
 * **Result.** The records the aggregate returns match your requirement. Test Query and runtime results can differ, so confirm the result in the published app.
 
 To review an existing aggregate, ask Mentor Studio to explain it, for example "Explain what the GetOrdersByStatus Aggregate is doing, specifically the 'Only With' join between Order and ShippingStatus." For more prompt examples, refer to the explain code section of [Prompts for Mentor Studio](../../../agentic-development/mentor-studio/prompts.md#explain-code).

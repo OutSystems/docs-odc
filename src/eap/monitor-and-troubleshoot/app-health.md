@@ -43,7 +43,7 @@ OutSystems Developer Cloud (ODC) provides an analytics dashboard that monitors a
 
 The dashboard shows the following key metrics:
 
-* Health score: How your apps perform, considering response times, successful requests, errors, and etc.
+* Health score: How your apps perform, considering response times, successful requests, and errors.
 * Top apps by usage: A list of apps with the most users and requests per day.
 * Requests: The total usage of your apps in the number of requests and their rates.
 * Errors: The amount of errors and the error rate for all requests.
@@ -193,6 +193,10 @@ Requests are the number of app interactions done using screens, APIs, or timers.
 
 * Total requests: The total number of requests made to an app.
 * Request rate: The rate at which the requests are sent to an app.
+
+## Database performance {#database-performance}
+
+The **Database** tab shows database load and capacity for the stage, and the queries that generate the most load. For more information, refer to [Database performance monitoring](database-performance/database-performance-overview.md).
 
 ## AI model metrics
 

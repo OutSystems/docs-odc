@@ -12,12 +12,10 @@ audience:
   - Developer
   - Tech lead
 tags:
-  - Aggregates
   - Best Practices
   - Entities
   - External Databases
   - Performance
-  - Security
   - SQL
 outsystems-tools:
   - odc studio
@@ -87,6 +85,8 @@ While Aggregates are suitable for most data operations, SQL nodes are preferable
 To ensure maintainability and performance when using SQL nodes:
 
 * **Use parameters:** Incorporate input parameters to pass values into your SQL queries, enhancing security and preventing SQL injection vulnerabilities.
+
+* [**Keep personal data out of queries**](../../../ui/creating-screens/best-practices-fetch-display-data.md#personal-data-queries): Don't hard-code personal data, such as names, email addresses, or IDs, in the SQL statement. Pass it through a query parameter instead. Values written into the statement are part of your app's code, and can reach Mentor, AI tools you connect through OutSystems MCP, and their AI providers.
 
 * [**Limit data retrieval**](../../../../monitor-and-troubleshoot/manage-technical-debt/performance/unlimited-records-in-sql-query.md): Use the LIMIT clause or equivalent to restrict the number of records fetched, preventing performance issues associated with retrieving excessive data.
 

@@ -1,13 +1,14 @@
 ---
 summary: Streamed metrics data attributes from OutSystems Developer Cloud (ODC) to APM tools include status, tenant key, and various app and agent details.
 tags:
+  - Data
   - Monitoring
   - Performance
 guid: 53d9c0ea-11bd-41d9-b4e2-74eb5c3076b8
 locale: en-us
 app_type: mobile apps,reactive web apps
 platform-version: odc
-figma: 
+figma:
 api-render: false
 outsystems-tools:
   - odc portal
@@ -16,12 +17,13 @@ coverage-type:
   - understand
 topic:
   - streamed-metrics-data
-content-type: 
+content-type:
 audience:
   - Platform administrator
   - Tech lead
   - Architect
-helpids: 
+helpids:
+isautopublish: true
 ---
 
 # Streamed metrics data
@@ -52,6 +54,18 @@ The following table outlines the metrics streamed from your ODC app to APM tools
 | `outsystems_request_duration_millis` | `Histogram` | Number of requests made to any asset, originating from elements such as `SCREEN`, `REST_EXPOSE_ACTION`, `SERVICE_ACTION`, `TIMER`, `GLOBAL_EVENT_HANDLER` distributed into millisecond buckets. |
 | `outsystems_total_invocations` | `Counter` | Number of invocations of  elements such as `REST_CONSUME_ACTION, SERVICE_ACTION_CALL, SCREEN_SERVICE_AGGREGATE, SCREEN_SERVICE_DATA_ACTION, SERVER_QUERY_AGGREGATE, SERVER_QUERY_SQL, SERVER_ENTITY_ACTION, SERVER_QUERY_EXTERNAL_ACTION, EXTERNAL_LIBRARY_ACTION, SEND_EMAIL, GLOBAL_EVENT_TRIGGER` |
 | `outsystems_invocation_duration_millis` | `Histogram` | Number of invocations elements such as `REST_CONSUME_ACTION, SERVICE_ACTION_CALL, SCREEN_SERVICE_AGGREGATE, SCREEN_SERVICE_DATA_ACTION, SERVER_QUERY_AGGREGATE, SERVER_QUERY_SQL, SERVER_ENTITY_ACTION, SERVER_QUERY_EXTERNAL_ACTION, EXTERNAL_LIBRARY_ACTION, SEND_EMAIL, GLOBAL_EVENT_TRIGGER` distributed into millisecond buckets. |
+
+## Database metrics {#database-metrics}
+
+When streaming [database performance monitoring](../database-performance/database-performance-overview.md), ODC also streams the following gauges, one per environment, every 10 minutes, for the writer instance only. ODC doesn't stream these metrics for Personal Edition. A missing value means no data for that window. ODC never sends a missing value as 0.
+
+| Metric name | Type | Description |
+| --- | --- | --- |
+| `outsystems_database_capacity_acu` | `Gauge` | 10-minute average ACU in use on the writer instance. |
+| `outsystems_database_capacity_max_acu` | `Gauge` | Highest 1-minute average ACU in the 10-minute window. |
+| `outsystems_database_capacity_limit_acu` | `Gauge` | The stage's configured maximum ACU. Divide `outsystems_database_capacity_acu` by this value to get the percentage shown in the ODC Portal. |
+| `outsystems_database_load_aas` | `Gauge` | 10-minute average database load, in active sessions per processor, on the writer instance. |
+| `outsystems_database_load_max_aas` | `Gauge` | Highest 1-minute average load per processor in the 10-minute window. |
 
 ## Request attributes
 

@@ -12,8 +12,8 @@ app_type: mobile apps, reactive web apps
 platform-version: odc
 figma: https://www.figma.com/design/IStE4rx9SlrBLEK5OXk4nm/Monitor-and-troubleshoot-apps?node-id=2449-32709&t=EnvgiDeMCyCzCWPm-1
 audience:
-  - Developer
   - Platform administrator
+  - Developer
 outsystems-tools:
   - odc portal
 coverage-type:
@@ -79,6 +79,8 @@ When an app makes a request using a server-side element, it generates a trace. A
 * Understand the performance of each span in the app and dependent apps.
 
 For example, you could quickly identify that the issue with a Service Action request as an SQL query (a span of the trace) has invalid syntax.
+
+When traces reveal that database queries are slow, refer to [Database performance monitoring](database-performance/database-performance-overview.md) to analyze query load, duration, and frequency to prioritize optimization work.
 
 <div class="info" markdown="1">
 

@@ -945,7 +945,13 @@
 # Monitoring and troubleshooting
 - href: eap/monitor-and-troubleshoot/monitor-apps.md
 - topics:
-    - href: eap/monitor-and-troubleshoot/app-health.md 
+    - href: eap/monitor-and-troubleshoot/app-health.md
+    # Database performance monitoring
+    - href: eap/monitor-and-troubleshoot/database-performance/database-performance-overview.md
+    - topics:
+        - href: eap/monitor-and-troubleshoot/database-performance/database-performance-plan.md
+        - href: eap/monitor-and-troubleshoot/database-performance/database-performance-metrics.md
+        - href: eap/monitor-and-troubleshoot/database-performance/database-performance-identify.md
     # Analytics stream
     - href: eap/monitor-and-troubleshoot/stream-app-analytics/stream-app-analytics-overview.md
     - topics:
