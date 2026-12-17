@@ -33,12 +33,6 @@ isautopublish: true
 
 ODC database monitoring provides key metrics that signal database health and resource consumption. You can then diagnose whether slowness originates from query efficiency, database load, or capacity limits.
 
-<div class="info" markdown="1">
-
-For apps published before December 17, 2026, the top queries list doesn't show the element name. Load, capacity, and the top queries still show for all apps. To view the element name, republish your app.
-
-</div>
-
 To view your database metrics, in the ODC Portal, go to **Monitor** > **Analytics** > **Database** tab.
 
 ![The Analytics menu and the Database tab in the ODC Portal.](images/database-tab-pl.png)

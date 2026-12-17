@@ -1,5 +1,5 @@
 ---
-summary: ODC database performance monitoring helps you use ACU, AAS, and ranked queries to diagnose app slowness and plan capacity.
+summary: OutSystems Developer Cloud (ODC) monitoring helps you diagnose app slowness with database load, capacity, and top-query analysis.
 tags:
   - Debugging
   - Monitoring
@@ -29,12 +29,6 @@ isautopublish: true
 # Database performance monitoring
 
 Database performance monitoring gives you visibility into how the database that a stage's apps share performs. Use it to diagnose whether app slowness comes from query efficiency, request volume, or the database reaching its capacity limit. Database performance monitoring only reads data. It doesn't change the database.
-
-<div class="info" markdown="1">
-
-For apps published before December 17, 2026, the top queries list doesn't show the element name. Load, capacity, and the top queries still show for all apps. To view the element name, republish your app.
-
-</div>
 
 <div class="info" markdown="1">
 

@@ -38,12 +38,6 @@ isautopublish: true
 
 The top queries by load list in the ODC Portal ranks the 20 queries that contribute the most load to the stage's database. Use it to find the queries that drive database load and decide which ones to investigate first.
 
-<div class="info" markdown="1">
-
-For apps published before December 17, 2026, the top queries list doesn't show the element name. Load, capacity, and the top queries still show for all apps. To view the element name, republish your app.
-
-</div>
-
 ## Permissions for database data {#permissions-database-data}
 
 You need the **Access asset logs, traces and analytics** permission to open the **Database** tab and see the ranked queries list.
@@ -71,6 +65,12 @@ Each query has the following measures:
 * **Avg execution duration:** The average time the query takes to run.
 
 * **Requests/sec:** The number of times that the query runs per second.
+
+<div class="info" markdown="1">
+
+For apps published before December 17, 2026, the top queries list doesn't show the element name. Load, capacity, and the top queries still show for all apps. To view the element name, republish your app.
+
+</div>
 
 ## Priority by load and frequency {#priority-load-frequency}
 
