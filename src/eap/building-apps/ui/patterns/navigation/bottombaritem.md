@@ -22,7 +22,7 @@ coverage-type:
   - apply
   - remember
 topic:
-  - add-widget-ui-pattern
+  - use-bottom-bar-item
 ---
 
 # Bottom Bar Item
