@@ -71,20 +71,29 @@ Use these tools to publish, deploy, install, manage, and monitor assets. These o
 * **Deploy:** Promote a build across stages, roll back, list deployments, and read a deployment's status and messages. Run a deployment-impact analysis and track it.
 * **External libraries:** Upload, publish, and delete a .NET library, inspect its contents, read its status and logs, and download its source.
 * **Environments:** List your tenant's stages and their keys, and read one stage's details and its deployed apps.
-* **Observability:** Read an app's runtime logs and traces, read health metrics for one or more apps, read one stage's health rollup, and read a stage's database metrics and top queries by load. Health and database reads require the stage key, which the tools call `env_key`.
+* **Observability:** Read an app's runtime logs and traces, read health metrics for one or more apps, and read one stage's health rollup. Health reads require the stage key, which the tools call `env_key`.
 * **Code quality:** Start a code quality analysis of one revision of an app or library, read the analysis status with its quality score and findings, and read what a finding's pattern checks and how to fix it. Starting an analysis requires the **Manage code quality findings** permission. Your organization can start up to 10 analyses per minute, across all users.
 * **Forge:** Find Forge assets, install or update them, and track the installations.
     * **Catalog:** Search Forge for assets, get recommendations for a need you describe, and read an asset's details and versions. The search is the same search that Forge in ODC Portal uses.
     * **Install and update:** Install or update an asset and its Forge dependencies at the version you choose. OutSystems MCP installs the asset in your organization's [main portfolio](../../manage-platform-app-lifecycle/portfolios/portfolios-overview.md) unless you name another portfolio in your request. To update an asset that's installed in another portfolio, name that portfolio. The installation fails when the asset, or an app or connection it depends on, is already installed in a portfolio other than the target portfolio. A library dependency is the exception, because Package Manager builds the library in the portfolio where it's already installed. Installing requires the **Forge** > **Install/Update assets** permission on the target portfolio. For install errors, refer to [Package Manager Service](../../../error/pkgs/intro.md).
     * **Installations:** Check an installation's status and list recent installations. The list covers the portfolios where you have the **Forge** > **Install/Update assets** permission, and includes installations that anyone started, from an MCP host or from ODC Portal.
 
+For the full publish and deploy workflow, refer to [Evolve an existing app](evolve-app.md). For external libraries, refer to [Extend an app with custom C# code](extend-with-csharp.md). For monitoring in ODC Portal, refer to [Monitoring and troubleshooting apps](../../monitor-and-troubleshoot/monitor-apps.md). For code quality, refer to [Manage technical debt in ODC](../../monitor-and-troubleshoot/manage-technical-debt/managing-tech-debt.md).
+
+## Database performance {#database-performance}
+
+Use these tools to ask about a stage's database load, capacity, and most expensive queries. For an overview of database performance monitoring in ODC Portal, refer to [Database performance monitoring](../../monitor-and-troubleshoot/database-performance/database-performance-overview.md). For how to read the results, refer to [Database health metrics](../../monitor-and-troubleshoot/database-performance/database-performance-metrics.md) and [Identify the highest-load queries](../../monitor-and-troubleshoot/database-performance/database-performance-identify.md).
+
+* **`db_metrics`:** Database load and capacity over time for a stage, over the last 7 days.
+* **`db_top_queries`:** The top 20 queries by load for a stage, over a window from 1 hour to 7 days, with the app or element that ran each one.
+
+Database reads require the stage key, which the tools call `env_key`.
+
 <div class="warning" markdown="1">
 
 The top queries by load include each query's SQL statement text. A value written directly into a query, including personal data, can appear in that text, and the agent sends it to the AI provider of your MCP host. To keep personal data out of queries, refer to [Keep personal data out of queries](../../building-apps/ui/creating-screens/best-practices-fetch-display-data.md#personal-data-queries).
 
 </div>
-
-For the full publish and deploy workflow, refer to [Evolve an existing app](evolve-app.md). For external libraries, refer to [Extend an app with custom C# code](extend-with-csharp.md). For monitoring in ODC Portal, refer to [Monitoring and troubleshooting apps](../../monitor-and-troubleshoot/monitor-apps.md). For database monitoring, refer to [Database performance monitoring](../../monitor-and-troubleshoot/database-performance/database-performance-overview.md). For code quality, refer to [Manage technical debt in ODC](../../monitor-and-troubleshoot/manage-technical-debt/managing-tech-debt.md).
 
 ## Legacy modernization tools
 

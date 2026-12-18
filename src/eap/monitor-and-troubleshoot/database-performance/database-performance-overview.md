@@ -81,3 +81,5 @@ For more information about database performance monitoring in the ODC Portal, re
 * [Identify the highest-load queries](database-performance-identify.md)
 
 * [Streaming observability data](../stream-app-analytics/stream-app-analytics-overview.md)
+
+* [Tool reference](../../agentic-development/outsystems-mcp/tool-reference.md#database-performance)
