@@ -1032,6 +1032,8 @@
             - href: eap/monitor-and-troubleshoot/manage-technical-debt/security/visible-disabled-button.md
             - href: eap/monitor-and-troubleshoot/manage-technical-debt/security/server-call-exposed-on-anonymous-screen.md
             - href: eap/monitor-and-troubleshoot/manage-technical-debt/security/database-operation-in-client-side.md
+            - href: eap/monitor-and-troubleshoot/manage-technical-debt/security/role-specific-data-not-protected-on-server.md
+            - href: eap/monitor-and-troubleshoot/manage-technical-debt/security/sensitive-system-action-reachable-from-client.md
 
     - href: eap/monitor-and-troubleshoot/traces/intro.md
     - topics: 
