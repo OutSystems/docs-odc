@@ -21,6 +21,7 @@ tags:
   - Authorization
   - Infrastructure
   - Security
+  - Settings
 outsystems-tools:
   - self hosted configurator
 helpids:

@@ -2,6 +2,8 @@
 summary: Access, search, and resume your past Mentor Studio conversations in ODC Studio, and learn how app permissions affect your history.
 tags:
   - AI
+  - Agentic
+  - Authorization
   - Mentor
   - Mentor Studio
 guid: be36a94e-97a9-4466-a324-b8c10ad4b76b

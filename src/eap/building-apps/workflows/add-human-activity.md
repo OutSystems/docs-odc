@@ -3,7 +3,7 @@ summary: OutSystems Developer Cloud (ODC) human activity workflows with custom n
 tags:
   - Business Processes
   - Events
-  - Taskbox
+  - Triggers
   - Workflows
 locale: en-us
 guid: 9b6fcc2b-f38c-4225-b5a0-4989655f9545
