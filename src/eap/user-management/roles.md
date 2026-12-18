@@ -8,7 +8,6 @@ figma: https://www.figma.com/design/KpEoUxciqaFLGLlZxo7Hiu/User-management?node-
 platform-version: odc
 tags:
   - Authorization
-  - End-users
   - IT Roles
   - IT Teams
   - IT Users
@@ -181,7 +180,7 @@ Some permissions are automatically inherited by others to ensure consistent beha
 | Analyze | View evaluations | Users can view runs, results, and reports for evaluations in the Development stage. | Organization |
 | Analyze | Manage evaluations | Users can create, configure, and run evaluations in the Development stage. | Organization |
 | Configuration management | View configurations | Users can view all configurations listed below in this table for selected stages. | Organization <br/> Team <br/> Asset |
-| Configuration management | Edit asset configurations | Users can change app or library configurations in a given stage. | Organization <br/> Team <br/> Asset |
+| Configuration management | Edit asset configurations | Users can change app, library, or knowledge base configurations in a given stage. | Organization <br/> Team <br/> Asset |
 | Configuration management | Configure connections | Users can edit connection and AI models configurations in a given stage. | Organization |
 | Configuration management | Manage domains | Users can create, edit, and delete stage level domains for end-user access. | Organization |
 | Configuration management | Manage email configurations | Users can create, edit, and delete SMTP emails. | Organization |
