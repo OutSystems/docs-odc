@@ -20,7 +20,8 @@ coverage-type:
 audience:
   - Developer
   - Front-end developer
-helpids: 
+helpids:
+isautopublish: true
 ---
 
 # Build AI-powered apps

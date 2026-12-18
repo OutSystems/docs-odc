@@ -20,6 +20,7 @@ tags:
 outsystems-tools:
   - odc studio
 helpids: 30583
+isautopublish: true
 ---
 
 # Understand ANSI-92 syntax in SQL nodes
@@ -132,7 +133,7 @@ Only the data types that have a mapping at [External data type mapping](../../..
 
 </div>
 
-Null value handling can be configured in ODC Portal as explained [here](../../../../integration-with-systems/external-databases/handle-null-values.md).
+To configure null value handling in ODC Portal, refer to [Handle null values](../../../../integration-with-systems/external-databases/handle-null-values.md).
 
 For details on supported types and platform-specific differences, see the [data types reference](ansi-92-data-types.md).
 

@@ -21,6 +21,7 @@ coverage-type:
   - apply
 topic:
   - null-values
+isautopublish: true
 ---
 
 # Handle null values

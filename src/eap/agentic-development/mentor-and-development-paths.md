@@ -50,7 +50,7 @@ The following parts are the same whichever path you use:
 
 * **The OutSystems Model:** Mentor changes the same OutSystems Model that ODC Studio and ODC Portal work on. Assets that Mentor creates or changes are standard OutSystems assets, and the OutSystems compiler turns the model into deployable code when you publish.
 * **Platform standards and governance:** The compiler applies the same security, performance, and architecture standards to the app model, whichever path produced it. The same governance policies and roles apply to every path.
-* **Tenant context:** Mentor reads the [Enterprise Context Graph](context-graph.md), an index of your tenant's apps, entities, actions, screens, and dependencies. Mentor uses it to reuse the public elements that other apps expose.
+* **Tenant context:** Mentor reads the [Enterprise Context Graph](../enterprise-context/context-graph.md), an index of your tenant's apps, entities, actions, screens, and dependencies. Mentor uses it to reuse the public elements that other apps expose.
 * **Probabilistic interpretation:** Mentor's interpretation of a request is probabilistic, so the same prompt can produce different results on repeated runs. You review what Mentor produces in every path.
 
 For what the platform guarantees and what you review, refer to [Platform guarantees and AI interpretation](odc-ai-and-platform.md).

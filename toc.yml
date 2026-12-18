@@ -23,7 +23,6 @@
     - topics:
         - href: eap/agentic-development/mentor-and-development-paths.md
         - href: eap/agentic-development/architecture.md
-        - href: eap/agentic-development/context-graph.md
         - href: eap/agentic-development/odc-ai-and-platform.md
     # Modify apps (Mentor Studio)
     - href: eap/agentic-development/mentor-studio/how-it-works.md
@@ -86,6 +85,42 @@
     # Reference
     - href: eap/agentic-development/agentic-development-terminology.md
 
+# Enterprise context
+- href: eap/enterprise-context/enterprise-context-overview.md
+- topics:
+    - href: eap/enterprise-context/context-agents-read.md
+    - href: eap/enterprise-context/context-engineering.md
+    - href: eap/enterprise-context/context-graph.md
+    - href: eap/enterprise-context/platform-context-layer.md
+    - href: eap/enterprise-context/context-lifecycle.md
+    # Knowledge bases
+    - href: eap/building-apps/build-ai-powered-apps/knowledge-base/knowledge-bases-overview.md
+    - topics:
+        - href: eap/building-apps/build-ai-powered-apps/knowledge-base/create-manage-knowledge-base.md
+    # Integrate with external data sources using Data Fabric
+    - href: eap/integration-with-systems/external-databases/intro.md
+    - topics:
+        - href: eap/integration-with-systems/external-databases/create-connection-external-data.md
+        - topics:
+            - href: eap/integration-with-systems/external-databases/considerations-azure-sql.md
+            - href: eap/integration-with-systems/external-databases/considerations-mysql.md
+            - href: eap/integration-with-systems/external-databases/considerations-oracle.md
+            - href: eap/integration-with-systems/external-databases/considerations-postgresql.md
+            - href: eap/integration-with-systems/external-databases/considerations-salesforce.md
+            - href: eap/integration-with-systems/external-databases/considerations-sap-odata.md
+            - href: eap/integration-with-systems/external-databases/considerations-sql-server.md
+        - href: eap/integration-with-systems/external-databases/custom-certificates.md
+        - href: eap/integration-with-systems/external-databases/handle-null-values.md
+        - href: eap/integration-with-systems/external-databases/sap-odata.md
+        - href: eap/integration-with-systems/external-databases/external-data-type.md
+        - href: eap/integration-with-systems/external-databases/snowflake.md
+    # MCPs and other tools
+    - href: eap/building-apps/build-ai-powered-apps/tools/intro.md
+    - topics:
+        - href: eap/building-apps/build-ai-powered-apps/tools/mcp-connectors.md
+        - href: eap/building-apps/build-ai-powered-apps/tools/prebuilt-connectors.md
+        - href: eap/building-apps/build-ai-powered-apps/tools/unsupported-structures.md
+
 # Building apps
 - href: eap/building-apps/intro.md
 - topics:
@@ -132,21 +167,12 @@
             - href: eap/building-apps/build-ai-powered-apps/agent-2-agent/agent-2-agent.md
             - topics:
                 - href: eap/building-apps/build-ai-powered-apps/agent-2-agent/using-agent-2-agent.md
-            # MCPs and other tools
-            - href: eap/building-apps/build-ai-powered-apps/tools/intro.md
-            - topics:
-                - href: eap/building-apps/build-ai-powered-apps/tools/mcp-connectors.md
-                - href: eap/building-apps/build-ai-powered-apps/tools/prebuilt-connectors.md
-                - href: eap/building-apps/build-ai-powered-apps/tools/unsupported-structures.md
     - topics:
         - href: eap/building-apps/build-ai-powered-apps/semantic-search/semantic-search-overview.md
         - topics:
             - href: eap/building-apps/build-ai-powered-apps/semantic-search/search-over-text-attributes.md
             - href: eap/building-apps/build-ai-powered-apps/semantic-search/search-over-files.md
             - href: eap/building-apps/build-ai-powered-apps/semantic-search/chunk-methods.md
-            - href: eap/building-apps/build-ai-powered-apps/knowledge-base/knowledge-bases-overview.md
-            - topics:
-                - href: eap/building-apps/build-ai-powered-apps/knowledge-base/create-manage-knowledge-base.md
             - href: eap/building-apps/build-ai-powered-apps/semantic-search/implementing-semantic-search.md
             - topics:
                 - href: eap/building-apps/build-ai-powered-apps/semantic-search/make-attributes-searchable.md
@@ -708,24 +734,7 @@
 - topics:
     # AI integration
     - href: eap/integration-with-systems/ai-integration.md
-    # Integrate with external data sources using Data Fabric
-    - href: eap/integration-with-systems/external-databases/intro.md
-    - topics: 
-        - href: eap/integration-with-systems/external-databases/create-connection-external-data.md
-        - topics:
-            - href: eap/integration-with-systems/external-databases/considerations-azure-sql.md
-            - href: eap/integration-with-systems/external-databases/considerations-mysql.md
-            - href: eap/integration-with-systems/external-databases/considerations-oracle.md
-            - href: eap/integration-with-systems/external-databases/considerations-postgresql.md
-            - href: eap/integration-with-systems/external-databases/considerations-salesforce.md
-            - href: eap/integration-with-systems/external-databases/considerations-sap-odata.md
-            - href: eap/integration-with-systems/external-databases/considerations-sql-server.md
-        - href: eap/integration-with-systems/external-databases/custom-certificates.md
-        - href: eap/integration-with-systems/external-databases/handle-null-values.md
-        - href: eap/integration-with-systems/external-databases/sap-odata.md
-        - href: eap/integration-with-systems/external-databases/external-data-type.md
-        - href: eap/integration-with-systems/external-databases/snowflake.md
-    #Consume REST API 
+    #Consume REST API
     - href: eap/integration-with-systems/consume_rest/intro.md
     - topics:
         - href: eap/integration-with-systems/consume_rest/consume-a-rest-api.md

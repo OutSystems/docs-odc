@@ -58,7 +58,7 @@ Ask the agent:
 
 * "Describe the `APP_NAME` app: its entities, screens, and actions."
 
-The agent reads the context graph and reports the structure, including the app's asset key. Confirm that the entity you plan to change exists, and use the asset key for subsequent operations, because names can be edited and can collide across the tenant. If the context lookups return empty results, the index doesn't include the app yet. This is expected for newly published or rarely accessed apps. For more information about object types, scoping, and pagination, refer to [Inspect apps and their dependencies](introspect-app.md).
+The agent reads the Enterprise Context Graph and reports the structure, including the app's asset key. Confirm that the entity you plan to change exists, and use the asset key for subsequent operations, because names can be edited and can collide across the tenant. If the context lookups return empty results, the index has no published revision of the app. The index holds the published revisions of apps and the released versions of libraries. For more information about object types, scoping, and pagination, refer to [Inspect apps and their dependencies](introspect-app.md).
 
 ## Delegate the change to Mentor
 

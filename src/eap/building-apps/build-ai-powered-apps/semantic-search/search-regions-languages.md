@@ -12,6 +12,8 @@ figma:
 coverage-type:
   - remember
   - understand
+content-type:
+  - reference
 topic:
   - semantic-search-language-support
   - semantic-search-regions
@@ -28,7 +30,7 @@ isautopublish: true
 
 # Regions and languages for semantic search
 
-The runtime region of each stage determines which semantic search options are available in that stage and where the platform processes the requests. The language of your content determines how accurate the results are. This page lists the regional availability and the language support of semantic search over text attributes, semantic search over File attributes, and knowledge bases.
+The runtime region of each stage determines which semantic search options are available in that stage and where the platform processes the requests. The language of your content determines how accurate the results are.
 
 ## Find the runtime region of a stage
 
@@ -36,7 +38,7 @@ Semantic search runs in the runtime region of the stage where your app runs, so 
 
 ## Regional availability for semantic search
 
-The runtime region determines where the platform runs the two components that semantic search depends on:
+The runtime region determines where the platform runs the components that semantic search depends on:
 
 * **Embedding model**: Generates an embedding for each chunk during indexing and for each query during search.
 * **Vector store**: Stores the embeddings of File attributes and knowledge bases. Text attributes store their embeddings in the app database, so they don't depend on the vector store.
@@ -58,12 +60,12 @@ If your data must stay in one region during processing, use semantic search in a
 
 ## Language support for semantic search
 
-The language of your content determines how accurate the results are. File attributes and knowledge bases extract the text of files in the same way, so they share the same language support. A scanned PDF contains images of pages instead of selectable text. The following table compares the language support of each search option.
+The language support of semantic search differs between text attributes and files. File attributes and knowledge bases extract the text of files in the same way, so they share the same language support. A scanned PDF contains images of pages instead of selectable text. The following table compares the language support of each search option.
 
 | Aspect | Text attributes | File attributes and knowledge bases |
 | --- | --- | --- |
 | Indexed languages | Most languages | Any language, when the file has a supported type and selectable text |
-| Most accurate results | The languages with dictionaries, listed in the following section | English |
+| Most accurate results | The languages in [Language dictionaries for text attributes](#language-dictionaries-for-text-attributes) | English |
 | Text extraction from images in PDF files that also have selectable text | Not applicable | English, Chinese, and languages that use the Latin script |
 | Text extraction from scanned PDFs | Not applicable | English and Chinese. For text in other scripts, the extracted text can be empty or unreadable. |
 

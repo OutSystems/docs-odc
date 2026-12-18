@@ -2,7 +2,7 @@
 guid: 9d6173ce-58d4-4682-80f1-972f848456a2
 locale: en-us
 summary: OutSystems Developer Cloud (ODC) maps internal SQL types to external systems and supports type conversion with CAST expressions.
-figma: 
+figma:
 coverage-type:
   - remember
   - understand
@@ -20,6 +20,7 @@ tags:
 outsystems-tools:
   - odc portal
   - odc studio
+isautopublish: true
 ---
 
 # Data types in SQL with external entities
@@ -28,7 +29,7 @@ ODC has an internal SQL type system with mappings to/from attribute data types i
 
 ODC will automatically map value and attribute types as outlined in [External data type mapping](../../../../integration-with-systems/external-databases/external-data-type.md) however it is also possible to `CAST` expressions and attributes to convert them to a different type, refer to [Type conversion](ansi-92-operators.md#type-conversion) for more information.
 
-Null value handling can be configured in ODC Portal as explained [here](../../../../integration-with-systems/external-databases/handle-null-values.md).
+To configure null value handling in ODC Portal, refer to [Handle null values](../../../../integration-with-systems/external-databases/handle-null-values.md).
 
 ## SQL types { #sql-types }
 

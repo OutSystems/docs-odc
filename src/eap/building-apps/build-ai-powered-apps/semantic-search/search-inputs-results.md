@@ -13,6 +13,8 @@ platform-version: odc
 figma:
 coverage-type:
   - remember
+content-type:
+  - reference
 topic:
   - configure-search-inputs
   - interpret-search-results
@@ -27,17 +29,17 @@ isautopublish: true
 
 # Semantic search inputs and results
 
-Use this reference when you configure the Semantic Search node to search entity attributes, or when you call the `SearchKB<KnowledgeBaseName>` action to search a knowledge base. It lists the inputs that each one accepts and the results that each one returns. To add either element to a server action, refer to [Add semantic search to your app](add-semantic-search.md).
+A server action runs a semantic search with the Semantic Search node, over the searchable attributes of an entity, or with the `SearchKB<KnowledgeBaseName>` action, over a knowledge base. Each one takes the query text and optional inputs that limit the results, and each one returns the matching chunks with a relevance score. To add either element to a server action, refer to [Add semantic search to your app](add-semantic-search.md).
 
 ## Semantic search node properties
 
-The Semantic Search node queries the searchable attributes of an entity. A node targets either text attributes or File attributes, so an entity with both kinds needs a separate node for each. The following table lists the properties of the node. **Filters**, **Page Size**, **Page Number**, and **Minimum Score** are optional.
+The Semantic Search node queries the searchable attributes of an entity. The following table lists the properties of the node. **Filters**, **Page Size**, **Page Number**, and **Minimum Score** are optional.
 
 | Property | Description |
 | --- | --- |
 | **Search Query** | The text to search for. |
 | **Source** | The entity that holds the searchable attributes. |
-| **Searchable attributes** | The attributes to search. A node targets either text attributes or File attributes. |
+| **Searchable attributes** | The attributes to search. A node targets either text attributes or File attributes, so an entity with both kinds needs a separate node for each. |
 | **Filters** | A condition on the attributes of the source entity, written the same way as an Aggregate filter. The search returns only the chunks from the records that meet the condition. The condition can use the variables and input parameters of the server action. |
 | **Page Size** | Sets the number of results on each page. The default is 50. |
 | **Page Number** | Sets the page of results that the node returns. |
@@ -45,7 +47,7 @@ The Semantic Search node queries the searchable attributes of an entity. A node 
 
 <div class="warning" markdown="1">
 
-The Semantic Search node doesn't check whether the end user can access a record or a file. To limit the results to the records that a user can access, set **Filters**.
+The Semantic Search node doesn't check whether the end user can access a record or a file. Before you show the results to users or expose the search to an agent, set **Filters** on the node to return only the records that the user can access.
 
 </div>
 
@@ -76,11 +78,11 @@ For each knowledge base, the platform generates a server action named `SearchKB<
 | `Query` | The text to search for, up to 8192 characters. |
 | `TopK` | Sets the maximum number of results, from 1 to 50. The default is 5. |
 | `MinimumScore` | Excludes the results with a score below the value, from 0 to 1. The default is 0. The action applies the minimum score to the `TopK` results, so a search can return fewer results than `TopK`. |
-| `Filters` | A list of `Name` and `Value` pairs that limits the search to the chunks whose metadata matches every pair. The following section describes the filters. |
+| `Filters` | A list of `Name` and `Value` pairs that limits the search to the chunks whose metadata matches every pair. For the filter names, refer to [Knowledge base search filters](#knowledge-base-search-filters). |
 
 ## Knowledge base search filters
 
-When your app or agent already knows which document holds the answer, a filter limits the search to the chunks of that document. For example, an app limits the search to the manual of the product that a user selects.
+When your app or agent already knows which document holds the answer, a filter in the `Filters` field of the `SearchKB<KnowledgeBaseName>` request limits the search to the chunks of that document. For example, an app limits the search to the manual of the product that a user selects.
 
 Each item in `Filters` is a `Name` and `Value` pair. `Name` is the name of a metadata field of the chunks, and `Value` is the value that the field must equal exactly, including letter case. When `Filters` has several items, a chunk must match all of them.
 

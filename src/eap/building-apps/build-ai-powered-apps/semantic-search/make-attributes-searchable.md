@@ -5,6 +5,8 @@ summary: Make text and File attributes searchable in ODC Studio, choose a chunk 
 figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id=11021-30
 coverage-type:
   - apply
+content-type:
+  - procedure
 topic:
   - choose-chunking-strategy
   - implement-semantic-search
@@ -40,7 +42,7 @@ Confirm the following before you make attributes searchable:
 
 ## Choose a chunk method for each attribute
 
-The chunk method sets how the platform splits the content of an attribute into the passages that a search returns. **Smart (Default)** applies to text and File attributes, and it fits content with mixed or inconsistent structure. Choose another method when each result must follow the structure of the content. For example, **By section-header** creates one chunk for each section of a report with headings, and **By page** creates one chunk for each slide of a presentation. For all methods and their parameters, refer to [Chunk methods in ODC](chunk-methods.md).
+You set a chunk method for each searchable attribute, so the attributes of one entity can split their content in different ways. **Smart (Default)** applies to text and File attributes, and it fits content with mixed or inconsistent structure. Choose another method when each result must follow the structure of the content. For example, **By section-header** creates one chunk for each section of a report with headings, and **By page** creates one chunk for each slide of a presentation. For all methods and their parameters, refer to [Chunk methods in ODC](chunk-methods.md).
 
 ## Select the searchable attributes
 
@@ -71,11 +73,13 @@ Publishing the app applies the semantic search configuration, and the platform s
 1. To check the indexing of text attributes, in the ODC Portal, go to **Monitor** > **Logs**.
 1. In the search box, enter `Embedding sync`.
 
-The completed log shows the number of records and the time the sync took.
+When the full reindex finishes, the `Embedding sync completed` entry shows the number of indexed records and the duration of the sync.
+
+File attributes have no indexing status. To confirm that the platform indexed a file, run a search for content in the file. For more information, refer to [Test the semantic search](add-semantic-search.md#test-the-search).
 
 **Result**: Searchable attributes, which the platform indexes in the background. You can add the search to your app while the indexing runs.
 
-## Change the chunk method
+## Change the chunk method of an attribute {#change-the-chunk-method}
 
 If search results miss expected passages or include unrelated content, change the chunk method of the attribute and publish the app again.
 
@@ -83,4 +87,4 @@ If search results miss expected passages or include unrelated content, change th
 1. Select the attribute, and then change the method in **Chunking Method** or the values of its parameters.
 1. Click **Close**, and then publish the app.
 
-The change reindexes every existing record in the entity. The search results reflect the new chunks after the reindex finishes.
+After you publish, the platform reindexes the attribute in every existing record of the entity. The search results reflect the new chunks after the reindex finishes.

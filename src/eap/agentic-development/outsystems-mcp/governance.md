@@ -48,7 +48,7 @@ Confirmation before a change is an instruction that the agent follows. OutSystem
 
 Install the OutSystems skill with the OutSystems MCP server, so the agent receives the full set of instructions. To require a confirmation that doesn't depend on the agent, set your MCP host to ask you before it runs the OutSystems tools that change your tenant.
 
-Inspecting an app, searching the context graph, and editing within a Mentor session run immediately. A Mentor turn can also create or publish an app, so your MCP host can ask you to approve each Mentor turn, including a turn that only edits. A deployment-impact analysis leaves your apps unchanged, and your MCP host or the agent can still ask you to confirm before the analysis starts. A general "go ahead" earlier in a session applies only to that point in the conversation. Confirm each new operation against its canonical identifier, which is an asset key, a stage key, or an operation key. Names are editable and can collide.
+Inspecting an app, searching the Enterprise Context Graph, and editing within a Mentor session run immediately. A Mentor turn can also create or publish an app, so your MCP host can ask you to approve each Mentor turn, including a turn that only edits. A deployment-impact analysis leaves your apps unchanged, and your MCP host or the agent can still ask you to confirm before the analysis starts. A general "go ahead" earlier in a session applies only to that point in the conversation. Confirm each new operation against its canonical identifier, which is an asset key, a stage key, or an operation key. Names are editable and can collide.
 
 ## Data residency
 

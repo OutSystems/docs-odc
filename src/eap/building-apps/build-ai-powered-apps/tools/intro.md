@@ -18,6 +18,7 @@ audience:
 outsystems-tools:
   - odc portal
   - odc studio
+isautopublish: true
 ---
 
 # Tools and connectors

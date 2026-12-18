@@ -31,7 +31,7 @@ isautopublish: true
 
 This tutorial shows you how to use OutSystems MCP to find apps across your tenant from your MCP host and read one app's full structure. It also shows you how to map what the app depends on and what depends on it. Understanding an app before you change it helps you write accurate prompts and find problems before you deploy.
 
-Most of these lookups read the Enterprise Context Graph. For more information about how the index works and its freshness limits, refer to [Enterprise Context Graph](../context-graph.md).
+Most of these lookups read the Enterprise Context Graph. For more information about what the index holds and when it updates, refer to [Enterprise Context Graph](../../enterprise-context/context-graph.md).
 
 This tutorial uses these placeholders. Replace the following:
 
@@ -43,7 +43,7 @@ This tutorial uses these placeholders. Replace the following:
 You need the following before you start:
 
 * An MCP host connected to your tenant. Refer to [Get started with OutSystems MCP](get-started.md).
-* An app that has been published at least once, so the context graph has indexed it.
+* An app that has been published at least once, so the Enterprise Context Graph has indexed it.
 
 ## Step 1: Find apps and elements in the tenant
 
@@ -53,7 +53,7 @@ For example, ask the agent:
 
 * "Find the apps and elements in my tenant that handle orders."
 
-The search reads the context graph, so an empty result means nothing in the index matches your terms. Try a different term, or the exact name of an element. Pick the app you want to inspect, and note its asset key.
+The search reads the Enterprise Context Graph, so an empty result means nothing in the index matches your terms. Try a different term, or the exact name of an element. Pick the app you want to inspect, and note its asset key.
 
 ## Step 2: Read the app details
 
@@ -85,7 +85,7 @@ The response includes inherited entities, each tagged with the name of the libra
 
 ## Step 4: Query logic, UI, and security
 
-The same query pattern from Step 3 applies to every object type the context graph indexes.
+The same query pattern from Step 3 applies to every object type the Enterprise Context Graph indexes.
 
 The following table lists the object types you can query and what each returns.
 
@@ -127,7 +127,7 @@ For dependencies, ask the agent:
 
 * "What does `APP_NAME` depend on?"
 
-The response lists the modules and libraries the app uses, read from the context graph. Each reference includes the name and key of the artifact that provides it. When the graph has no data for the app, the lookup returns the dependencies the app declares instead, and the response names the source it used. To list the AI model connections an app uses, query connections for the app, as in Step 4.
+The response lists the modules and libraries the app uses, read from the Enterprise Context Graph. Each reference includes the name and key of the artifact that provides it. When the Enterprise Context Graph has no data for the app, the lookup returns the dependencies the app declares instead, and the response names the source it used. To list the AI model connections an app uses, query connections for the app, as in Step 4.
 
 For dependents, ask the agent:
 
@@ -143,13 +143,13 @@ Ask the agent:
 
 * "Summarize the structure of `APP_NAME`."
 
-Confirm the summary covers entities, screens, actions, roles, and dependencies. If a lookup returned empty results, the index doesn't include the app's latest changes yet. For more information, refer to [Freshness after a change](../context-graph.md#freshness-after-a-change). When the graph has no data for the app, the dependency list from Step 6 falls back to the dependencies the app declares.
+Confirm the summary covers entities, screens, actions, roles, and dependencies. If a lookup returned empty results for objects that you added, publish the app, because the index holds published revisions. For more information, refer to [Index updates after a publish](../../enterprise-context/context-graph.md#index-updates-after-a-publish). When the Enterprise Context Graph has no data for the app, the dependency list from Step 6 falls back to the dependencies the app declares.
 
 ## Related tasks and index coverage
 
 A few related tasks fall outside this tutorial:
 
-* These queries return the object types the context graph indexes. For more information about what the index covers, refer to [Enterprise Context Graph](../context-graph.md).
+* These queries return the object types the context graph indexes. For more information about what the index covers, refer to [Enterprise Context Graph](../../enterprise-context/context-graph.md).
 * This tutorial reads apps. To change one, refer to [Evolve an existing app](evolve-app.md).
 * ODC Portal shows app health across all stages in the tenant. Refer to [Monitoring and troubleshooting apps](../../monitor-and-troubleshoot/monitor-apps.md).
 
@@ -157,6 +157,6 @@ A few related tasks fall outside this tutorial:
 
 The following pages provide additional context for this workflow:
 
-* [Enterprise Context Graph](../context-graph.md): how the index works and its freshness limits.
+* [Enterprise Context Graph](../../enterprise-context/context-graph.md): what the index holds and when it updates.
 * [Evolve an existing app](evolve-app.md): change, publish, and deploy an app.
 * [Tool reference](tool-reference.md): the context lookup tools, under Context Services.

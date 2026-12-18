@@ -48,7 +48,7 @@ For most requests, you interact with Mentor through a single conversation. Direc
 
 Mentor processes a request in four steps: gather context, plan, act, and verify. It applies these steps to most requests. For a self-contained change, it sometimes skips explicit context-gathering or planning. Knowing these steps shows you where your prompt influences the outcome.
 
-1. **Gather context.** Mentor reads the OutSystems Model of the asset you're working on. It also reads its logic, data model, dependencies, and integrations, using the Enterprise Context Graph, which indexes your tenant's estate, including public elements from other assets. For the graph, refer to [Enterprise Context Graph](context-graph.md). For the components involved, refer to [Architecture](architecture.md).
+1. **Gather context.** Mentor reads the OutSystems Model of the asset you're working on. It also reads its logic, data model, dependencies, and integrations, using the Enterprise Context Graph, which indexes your tenant's estate, including public elements from other assets. For more information about the index, refer to [Enterprise Context Graph](../enterprise-context/context-graph.md). For the components involved, refer to [Architecture](architecture.md).
 1. **Plan.** Mentor interprets your intent and selects an approach. For a complex change, Mentor proposes a plan for you to review before it does the work. For a straightforward change, it proceeds directly.
 1. **Act.** Mentor applies the changes to the model and displays what changed.
 1. **Verify.** You review what changed, and the OutSystems compiler enforces the same standards applied to every OutSystems asset when it's published. For the checks you apply when you review, refer to [Review checks](odc-ai-and-platform.md#review-checks).
@@ -98,7 +98,7 @@ Mentor Web supports common app patterns. Mentor Studio works in the full develop
 
 Mentor supports development across the lifecycle. The following resources cover the architecture, the workflows, and the prompting techniques that work with Mentor.
 
-* For the components that underpin agentic development, including the OutSystems Model, refer to [Architecture](architecture.md). For the tenant index Mentor reads, refer to [Enterprise Context Graph](context-graph.md).
+* For the components that underpin agentic development, including the OutSystems Model, refer to [Architecture](architecture.md). For the tenant index Mentor reads, refer to [Enterprise Context Graph](../enterprise-context/context-graph.md).
 * For creating apps in Mentor Web, refer to [AI app generation in Mentor Web](mentor-web/how-it-works.md).
 * For modifying assets in Mentor Studio, refer to [AI development in Mentor Studio](mentor-studio/how-it-works.md).
 * For building and changing apps from your MCP host, refer to [OutSystems MCP](outsystems-mcp/outsystems-mcp-overview.md).

@@ -5,6 +5,8 @@ summary: Add a semantic search to a server action in ODC Studio over searchable 
 figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id=11021-31
 coverage-type:
   - apply
+content-type:
+  - procedure
 topic:
   - implement-semantic-search
 app_type: mobile apps,reactive web apps
@@ -34,7 +36,7 @@ To let users and agents find content by meaning, add a semantic search to a serv
 A search returns only indexed content, and the search elements need a minimum ODC Studio version. Confirm the following before you add the search:
 
 * For entity attributes, the attributes are searchable, and the app that holds the entity is published. For more information, refer to [Make entity attributes searchable](make-attributes-searchable.md).
-* For a knowledge base, the status of the knowledge base is **Ready**, and the files to search have the **Indexed** status in the stage where your app runs. The knowledge base definition is shared by all stages, but each stage has its own files. For more information, refer to [Create and manage a knowledge base in the ODC Portal](../knowledge-base/create-manage-knowledge-base.md).
+* For a knowledge base, the status of the knowledge base is **Ready**, and the files to search have the **Indexed** status in the stage where your app runs. The search in each stage returns only the files indexed in that stage. For more information, refer to [View knowledge base details](../knowledge-base/create-manage-knowledge-base.md#view-knowledge-base-details).
 * You use ODC Studio 1.7.15 or later for knowledge bases and text attributes, or ODC Studio 1.7.20 or later for File attributes.
 
 ## Search entity attributes
@@ -68,9 +70,9 @@ To return the results from the server action, add an output parameter with the s
 
 To search a knowledge base, add the search action that the platform generates for the knowledge base to your app, then call the action in a server action. The action takes a `Request` structure that holds the query, and it returns the matching chunks in the `Documents` output.
 
-### Add the search action
+### Add the knowledge base search action {#add-the-search-action}
 
-For each knowledge base, the platform generates a server action named `SearchKB<KnowledgeBaseName>`. The **Element** field on the details page of the knowledge base in the ODC Portal shows the exact name of the action.
+For each knowledge base, the platform generates a server action named `SearchKB<KnowledgeBaseName>`. To find the exact name, check the **Element** field on the details page of the knowledge base in the ODC Portal.
 
 1. In the app tree, right-click and select **Add public element**.
 1. In the **All sources** drop-down, filter by the name of the knowledge base.
@@ -81,9 +83,9 @@ For each knowledge base, the platform generates a server action named `SearchKB<
 
 The server action references the knowledge base by its identifier, so renaming the knowledge base in the ODC Portal keeps your app working. The action name changes to match the new name of the knowledge base, and your app shows the new name the next time you publish it. If an administrator deletes the knowledge base and creates one with the same name, the new knowledge base has a different identifier. Add the server action of the new knowledge base to your app again.
 
-### Call the search action
+### Call the knowledge base search action {#call-the-search-action}
 
-Call the action in a server action, and pass the text to search for in the `Query` field of the `Request` input.
+Call the `SearchKB<KnowledgeBaseName>` action in a server action, and pass the text to search for in the `Query` field of the `Request` input.
 
 1. In ODC Studio, create a server action for the search, or open an existing server action.
 1. Drag the `SearchKB<KnowledgeBaseName>` action from the **Logic** tab to the flow of the server action.
@@ -101,9 +103,9 @@ Call the action in a server action, and pass the text to search for in the `Quer
 
 The action returns the results as a list of documents.
 
-## Use the results
+## Use the semantic search results {#use-the-results}
 
-Both search elements return a list of results ranked by score. Each result carries a chunk of content, so your app can display the chunks on a screen or pass them to an AI model as grounding data. To keep the results relevant, set a minimum score and filters on the search. For the properties and results of each element, refer to [Semantic search inputs and results](search-inputs-results.md).
+The Semantic Search node and the `SearchKB<KnowledgeBaseName>` action return a list of results ranked by score. Each result carries a chunk of content, so your app can display the chunks on a screen or pass them to an AI model as grounding data. To keep the results relevant, set a minimum score and filters on the search. For the properties and results of each element, refer to [Semantic search inputs and results](search-inputs-results.md).
 
 To let an agent run the search, expose the server action to the agent as an agent action. For more information, refer to [AI agent actions](../function-calling.md).
 
@@ -113,7 +115,7 @@ The Semantic Search node doesn't check whether the end user can access a record 
 
 </div>
 
-## Test the search
+## Test the semantic search {#test-the-search}
 
 A search returns only the content that the platform has indexed, so confirm the indexing status before you run a test query. Each search option reports its status in a different place:
 
@@ -125,7 +127,7 @@ To test the search, do the following:
 
 1. Publish the app.
 1. Add content that matches your test query: a record with text, a file in a File attribute, or a file in the knowledge base. For a knowledge base, add the file in the stage where your app runs, because each stage has its own files.
-1. For text attributes and knowledge bases, wait until the status shows that the platform finished indexing the content. File attributes have no status indicator, so if the results of the next step omit the file, wait and run the search again.
+1. Wait until the platform indexes the content. For a knowledge base, wait until the file has the **Indexed** status. A record or a file that you add to an entity has no status indicator, so if the results of the next step omit the content, wait and run the search again.
 1. Run the server action with a query that matches the meaning of the content.
 1. Confirm that the results include the content.
 

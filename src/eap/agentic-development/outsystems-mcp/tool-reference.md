@@ -51,7 +51,7 @@ Use these read-only tools to query your application estate before you change any
 * **App lookups:** List the tenant's assets, read one app's details, list an app's references to other modules and libraries, and read an app's revision history.
 * **Context lookups:** Typed reads over the Enterprise Context Graph, one per object kind, for entities, actions, screens, structures, roles, themes, connections, and AI agents. A cross-type search spans object kinds in one query.
 
-For more information about how the graph is built and its freshness limits, refer to [Enterprise Context Graph](../context-graph.md). For the app introspection workflow, refer to [Inspect apps and their dependencies](introspect-app.md).
+For more information about what the Enterprise Context Graph indexes and when it updates, refer to [Enterprise Context Graph](../../enterprise-context/context-graph.md). For the app introspection workflow, refer to [Inspect apps and their dependencies](introspect-app.md).
 
 ## Mentor services
 

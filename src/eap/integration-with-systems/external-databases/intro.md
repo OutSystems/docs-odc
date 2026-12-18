@@ -23,6 +23,7 @@ coverage-type:
   - remember
 topic:
   - query-external-data
+isautopublish: true
 ---
 
 # Integrate with external data sources using Data Fabric

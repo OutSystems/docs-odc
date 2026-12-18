@@ -31,7 +31,7 @@ isautopublish: true
 
 # Architecture
 
-Agentic development in OutSystems combines three components to turn natural language into app structures. This architecture applies to every path. Mentor Web and Mentor Studio send your prompts to Mentor directly. With OutSystems MCP, the agent in your MCP host, such as Claude Code or Cursor, reaches Mentor through the OutSystems MCP server. For that request path, refer to [OutSystems MCP request architecture](outsystems-mcp/architecture.md). Together with tenant context, these components form the OutSystems Enterprise Context Graph. For what the graph indexes and how it stays current, refer to [Enterprise Context Graph](context-graph.md).
+Agentic development in OutSystems combines three components to turn natural language into app structures. This architecture applies to every path. Mentor Web and Mentor Studio send your prompts to Mentor directly. With OutSystems MCP, the agent in your MCP host, such as Claude Code or Cursor, reaches Mentor through the OutSystems MCP server. For that request path, refer to [OutSystems MCP request architecture](outsystems-mcp/architecture.md). Mentor also reads tenant context, including the Enterprise Context Graph. For what the Enterprise Context Graph indexes and when it updates, refer to [Enterprise Context Graph](../enterprise-context/context-graph.md).
 
 * **Mentor** interprets natural language and maps it to OutSystems development patterns.
 * **OutSystems Model** represents the app's structure, data, logic, and UI at a high level of abstraction, distinct from the AI model that interprets your prompts.
@@ -45,7 +45,7 @@ Mentor is the interpretation component. It combines general-purpose Large Langua
 
 ## Tenant context
 
-Mentor reads context from your tenant to produce more relevant results, for new apps and for changes to existing apps. This context includes your existing entities, the public elements other apps expose, Data Fabric connections, and app metadata. A populated Development stage improves results, because Mentor references what already exists when it generates new elements. For what this context holds and how it stays current, refer to [Enterprise Context Graph](context-graph.md).
+Mentor reads context from your tenant to produce more relevant results, for new apps and for changes to existing apps. This context includes your existing entities, the public elements other apps expose, Data Fabric connections, and app metadata. A populated Development stage improves results, because Mentor references what already exists when it generates new elements. For what this context holds and how it stays current, refer to [Enterprise Context Graph](../enterprise-context/context-graph.md).
 
 ## OutSystems Model
 

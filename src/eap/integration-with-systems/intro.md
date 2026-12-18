@@ -21,6 +21,7 @@ coverage-type:
   - evaluate
 topic:
   - odc-integration-options
+isautopublish: true
 ---
 
 # Integration with external systems
