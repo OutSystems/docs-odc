@@ -63,7 +63,7 @@ Returns the host part of the current HTTP request as seen by the browser.
 
 Examples:
 
-When the browser uses the address "<http://support.domain.com/site/welcome.aspx?id=12345>", Request_GetDomain() = "support.domain.com".
+When the browser uses the address `http://support.domain.com/site/welcome.aspx?id=12345`, Request_GetDomain() = `support.domain.com`.
 
 #### Outputs
 
