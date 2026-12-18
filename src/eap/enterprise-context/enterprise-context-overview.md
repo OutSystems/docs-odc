@@ -24,6 +24,8 @@ audience:
   - Tech lead
   - Platform administrator
 topic:
+  - context-kinds
+  - ecg-definition
 isautopublish: true
 ---
 

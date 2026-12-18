@@ -25,6 +25,9 @@ audience:
   - Tech lead
   - Platform administrator
 topic:
+  - choose-context-capability
+  - context-boundaries
+  - context-per-agent
 isautopublish: true
 ---
 

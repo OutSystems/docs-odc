@@ -19,6 +19,7 @@ audience:
   - Developer
 topic:
   - creating-apps
+  - send-mcp-feedback
 isautopublish: true
 ---
 

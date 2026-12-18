@@ -26,7 +26,7 @@ audience:
   - Developer
 topic:
   - mentor-studio-prompt-best-practices
-  - ui-pattern-prompts
+  - mentor-web-ui-pattern-prompts
 isautopublish: true
 ---
 

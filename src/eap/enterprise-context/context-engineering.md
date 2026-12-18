@@ -21,6 +21,9 @@ audience:
   - Architect
   - Tech lead
 topic:
+  - context-engineering
+  - context-for-ai-models
+  - context-management
 isautopublish: true
 ---
 
