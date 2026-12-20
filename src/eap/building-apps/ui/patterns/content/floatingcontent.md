@@ -4,7 +4,7 @@ tags:
   - Screens
   - UI Patterns
   - Widgets
-summary: OutSystems Developer Cloud (ODC) supports the Floating Content UI Pattern for overlaying content on screen elements.
+summary: ODC Floating Content UI Pattern overlays content on screen elements, with Position, size, and margin properties.
 locale: en-us
 guid: 12a78364-ee4e-4528-a0f7-239c9b0e31f9
 app_type: mobile apps, reactive web apps
