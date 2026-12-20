@@ -22,7 +22,7 @@ coverage-type:
   - apply
   - understand
 topic:
-  - data-relationships
+  - one-to-many-relationship
 isautopublish: true
 ---
 
