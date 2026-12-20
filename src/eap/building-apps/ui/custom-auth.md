@@ -20,6 +20,7 @@ outsystems-tools:
   - odc studio
 coverage-type:
   - remember
+  - apply
 topic:
   - custom-auth-screens
 ---
