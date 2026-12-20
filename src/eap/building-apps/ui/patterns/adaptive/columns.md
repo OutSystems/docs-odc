@@ -3,6 +3,7 @@ summary: OutSystems Developer Cloud (ODC) offers a Columns UI Pattern to enhance
 tags:
   - Front-End
   - Layouts
+  - Mobile app
   - OutSystems UI
   - UI
   - UI Patterns

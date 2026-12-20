@@ -4,7 +4,6 @@ tags:
   - Front-End
   - Layouts
   - Mobile app
-  - OutSystems UI
   - UI
   - UI Patterns
   - UX

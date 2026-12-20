@@ -5,6 +5,7 @@ tags:
   - Cordova
   - iOS
   - Mobile app
+  - Native App
   - Plugins
   - Settings
 guid: 61a1d08c-3607-4d70-8dcd-5b2e1f7da8a7

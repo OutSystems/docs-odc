@@ -1,5 +1,6 @@
 ---
 tags:
+  - CSS
   - Front-End
   - Layouts
   - OutSystems UI
