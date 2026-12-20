@@ -1,5 +1,6 @@
 ---
 tags:
+  - Front-End
   - Mobile app
   - UI
   - UI Patterns

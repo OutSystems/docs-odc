@@ -19,7 +19,6 @@ tags:
   - Extensions
   - iOS
   - Mobile app
-  - Native App
 outsystems-tools:
   - odc studio
 helpids:
