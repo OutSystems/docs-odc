@@ -16,6 +16,7 @@ outsystems-tools:
 coverage-type:
   - apply
 topic:
+  - add-azure-openai-model
   - manage-ai-model-connections
 ---
 

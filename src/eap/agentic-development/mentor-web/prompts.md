@@ -26,8 +26,8 @@ audience:
 isautopublish: true
 topic:
   - mentor-web-data-model-prompts
+  - mentor-web-ui-pattern-prompts
   - theme-prompts
-  - ui-pattern-prompts
 ---
 
 # Prompts for Mentor Web
