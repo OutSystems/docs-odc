@@ -9,7 +9,7 @@ coverage-type:
 content-type:
   - procedure
 topic:
-  - customize-mobile-apps
+  - configure-splash-screens
 app_type: mobile apps
 platform-version: odc
 audience:

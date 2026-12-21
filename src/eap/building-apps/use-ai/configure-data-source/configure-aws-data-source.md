@@ -17,7 +17,7 @@ outsystems-tools:
 coverage-type:
   - apply
 topic:
-  - add-amazon-kendra-data-source
+  - configure-amazon-kendra
 ---
 
 # Set up Amazon Kendra with a data source

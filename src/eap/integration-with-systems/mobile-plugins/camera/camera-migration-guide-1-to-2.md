@@ -18,8 +18,9 @@ coverage-type:
   - remember
   - apply
 topic:
-  - using-cordova-plugins
-  - using-capacitor-plugins
+  - handle-takephoto-migration-errors
+  - migrate-camera-actions-blocks
+  - update-camera-error-codes
 isautopublish: true
 ---
 
