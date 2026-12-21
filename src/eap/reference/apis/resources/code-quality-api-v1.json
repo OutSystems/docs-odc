@@ -238,16 +238,6 @@
             "example": "12345678-1234-1234-1234-123456789abc,87654321-4321-4321-4321-cba987654321"
           },
           {
-            "name": "IsLatest",
-            "in": "query",
-            "description": "Filter to return only findings from the most recent analysis snapshot.",
-            "schema": {
-              "type": "boolean",
-              "example": true
-            },
-            "example": true
-          },
-          {
             "name": "Sort",
             "in": "query",
             "description": "Sort results by specified fields.",
