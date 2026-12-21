@@ -1,5 +1,5 @@
 ---
-summary: Explore how OutSystems Developer Cloud (ODC) enhances mobile and reactive web apps through its comprehensive JavaScript API for custom user experiences.
+summary: OutSystems Developer Cloud (ODC) JavaScript API reference covers $public modules for navigation, lifecycle events, device access, and validation.
 tags:
   - Events
   - Extensions
