@@ -910,7 +910,15 @@
     - href: eap/manage-platform-app-lifecycle/odc-public-ips.md
     - href: eap/manage-platform-app-lifecycle/configure-emails.md
     - href: eap/manage-platform-app-lifecycle/sso.md
-    - href: eap/manage-platform-app-lifecycle/filter-ip.md
+    - href: eap/manage-platform-app-lifecycle/ip-access-control/overview-ip-restrictions.md
+    - topics:
+        - href: eap/manage-platform-app-lifecycle/ip-access-control/understand-ip-restrictions.md
+        - href: eap/manage-platform-app-lifecycle/ip-access-control/plan-ip-restrictions.md
+        - topics:
+            - href: eap/manage-platform-app-lifecycle/ip-access-control/restrict-ip-restrictions.md
+            - href: eap/manage-platform-app-lifecycle/ip-access-control/filter-ip.md
+            - href: eap/manage-platform-app-lifecycle/ip-access-control/reference-ip-restrictions.md
+            - href: eap/manage-platform-app-lifecycle/ip-access-control/troubleshoot-ip-restrictions.md
     - href: eap/manage-platform-app-lifecycle/subscription-console.md
     - href: eap/manage-platform-app-lifecycle/manage-agentic-apps.md
     - href: eap/getting-started/capacity-limits.md

@@ -92,7 +92,7 @@ IP filters restrict network access to your apps. You create IP filter groups and
 
 IP filters are available only for stages in the OutSystems Cloud. For self-hosted stages, you apply equivalent network controls in your own infrastructure.
 
-For more information, refer to [Manage IP filters](../manage-platform-app-lifecycle/filter-ip.md) and [Sentry for ODC](sentry.md).
+For more information, refer to [Manage IP filters](../manage-platform-app-lifecycle/ip-access-control/filter-ip.md) and [Sentry for ODC](sentry.md).
 
 ## Access control work that remains your responsibility {#your-responsibility}
 

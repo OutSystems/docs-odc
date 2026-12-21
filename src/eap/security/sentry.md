@@ -1,7 +1,7 @@
 ---
 guid: 0fb1e2f0-a05d-46c8-b70f-930add9672b8
 locale: en-us
-summary: Sentry for ODC adds IP filtering, audit trail streaming, intrusion detection, and malware scanning to ODC security.
+summary: Sentry for ODC adds IP restrictions, audit trail streaming, intrusion detection, and malware scanning.
 figma:
 coverage-type:
   - understand
@@ -35,7 +35,7 @@ Sentry for ODC includes the following capabilities:
 
 * **Compliance certifications**: Attestation and documentation for regulatory standards including HIPAA and PCI DSS. For more information, refer to [HIPAA compliance with ODC](hipaa.md) and [PCI compliance with ODC](pci.md). For SOC 2 customer responsibilities, refer to [SOC 2 customer responsibilities in ODC](soc2-cuec.md). For a current list of all certifications and attestations, refer to [OutSystems ODC with Sentry security](https://security.outsystems.com/?product=odcwithsentry).
 
-* **IP filtering**: Restrict access to your apps based on IP addresses. Create rules at the app level, within app groups, or by stage to control which traffic reaches your deployed assets. For more information, refer to [Manage IP filters](../manage-platform-app-lifecycle/filter-ip.md).
+* **IP restrictions**: Restrict access by IP address. Platform-level IP restrictions control who can access the ODC Portal, ODC Studio, and Platform APIs. Application-level IP filters control who can access your deployed apps. Create application-level rules at the app level, within app groups, or by stage to control which traffic reaches your deployed assets. For more information, refer to [IP restrictions](../manage-platform-app-lifecycle/ip-access-control/overview-ip-restrictions.md) and [Manage IP filters](../manage-platform-app-lifecycle/ip-access-control/filter-ip.md).
 
 * **Audit trail streaming**: Stream platform audit logs to your preferred security information and event management (SIEM) tool for real-time threat detection, centralized security operations, and extended log retention. For more information, refer to [Stream audit trail logs](../monitor-and-troubleshoot/audit-trail/audit-trail-streaming.md).
 
