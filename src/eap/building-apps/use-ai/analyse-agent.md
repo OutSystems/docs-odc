@@ -1,5 +1,5 @@
 ---
-summary: Explore how to create and customize AI agents using OutSystems Developer Cloud (ODC) and AI Agent Builder.
+summary: AI Agent Builder analytics in ODC tracks agent costs, model performance, usage, and troubleshooting logs.
 tags:
   - Agentic
   - AI

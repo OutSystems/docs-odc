@@ -1,5 +1,5 @@
 ---
-summary: Display a custom 404 error page when a specific URL can't be found.
+summary: Custom 404 pages in OutSystems Developer Cloud (ODC) use an Nginx reverse proxy and static HTML resource to serve error pages for missing URLs.
 tags:
   - Front-End
   - Infrastructure
