@@ -10,6 +10,7 @@ topic:
 app_type: mobile apps,reactive web apps
 platform-version: odc
 audience:
+  - Architect
   - Developer
 tags:
   - Architecture

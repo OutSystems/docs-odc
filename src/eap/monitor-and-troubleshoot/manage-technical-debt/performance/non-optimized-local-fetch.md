@@ -16,6 +16,7 @@ coverage-type:
   - remember
 audience:
   - Developer
+  - Front-end developer
 outsystems-tools:
   - odc studio
   - odc portal
