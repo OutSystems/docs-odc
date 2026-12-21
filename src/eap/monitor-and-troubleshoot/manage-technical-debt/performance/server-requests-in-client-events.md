@@ -2,6 +2,7 @@
 summary: ODC server requests in client events serialize lifecycle events and slow screen render time. Move server calls to screen actions or business events.
 tags:
   - Events
+  - Front-End
   - Mobile app
   - Optimization
   - Performance
