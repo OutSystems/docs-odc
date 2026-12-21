@@ -21,7 +21,7 @@ coverage-type:
   - apply
   - remember
 topic:
-  - add-widget-ui-pattern
+  - use-date-picker-range
 ---
 
 # Date Picker Range

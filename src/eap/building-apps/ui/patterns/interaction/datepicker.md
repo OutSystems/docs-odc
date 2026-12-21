@@ -20,7 +20,7 @@ coverage-type:
   - apply
   - remember
 topic:
-  - add-widget-ui-pattern
+  - use-date-picker
 ---
 
 # Date Picker

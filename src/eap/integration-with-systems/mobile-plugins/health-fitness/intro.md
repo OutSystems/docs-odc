@@ -24,6 +24,9 @@ coverage-type:
   - apply
   - remember
 topic:
+  - configure-health-connect
+  - health-fitness-permissions-availability
+  - health-fitness-query-data
   - using-cordova-plugins
 ---
 

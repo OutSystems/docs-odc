@@ -22,8 +22,9 @@ coverage-type:
   - apply
   - understand
 topic:
-  - local-storage
-  - offline-synch
+  - create-local-storage
+  - offline-sync-overview
+  - sync-conflict-avoidance
 ---
 
 # Offline data synchronization in mobile apps
