@@ -14,6 +14,7 @@ figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id
 platform-version: odc
 audience:
   - Developer
+  - Front-end developer
 outsystems-tools:
   - odc studio
 coverage-type:
