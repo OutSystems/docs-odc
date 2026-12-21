@@ -22,236 +22,17 @@
     }
   ],
   "paths": {
-    "/builtin-domains/availability": {
-      "post": {
-        "tags": [
-          "Built-In Domains"
-        ],
-        "summary": "Checks if the given built-in domain prefix is available for the organization (platform).",
-        "description": "Used to validate prefixes before creating a built-in domain.\n\nAPI client must have at least one permission.",
-        "operationId": "Organization_CheckBuiltinDomainAvailability",
-        "requestBody": {
-          "description": "The request containing the built-in domain prefix to check.",
-          "content": {
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/BuiltinDomainAvailabilityRequest"
-                  }
-                ]
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/BuiltinDomainAvailabilityRequest"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AvailabilityResponse"
-                }
-              }
-            }
-          }
-        },
-        "x-os-permissions": "API client must have at least one permission."
-      }
-    },
-    "/builtin-domains/{builtinDomainPrefix}": {
+    "/ip-filter-group": {
       "delete": {
         "tags": [
-          "Built-In Domains"
+          "Organization IP Filters"
         ],
-        "summary": "Removes a built-in domain prefix from the organization.",
-        "description": "The primary prefix cannot be removed.\n\nAPI Client needs the **Organization management > Manage Organization** permission for the target environment (stage).",
-        "operationId": "Organization_Delete",
-        "parameters": [
-          {
-            "name": "builtinDomainPrefix",
-            "in": "path",
-            "description": "The built-in domain prefix to remove.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
+        "summary": "Deletes the tenant's Organization IP Filters configuration.",
+        "description": "Reverts the tenant to the default allow-all state. Idempotent - returns 204 even when nothing was configured.\n\nThe organization must also have the `ipFilters` entitlement. Without the entitlement, the service rejects the call.\n\nAPI Client needs the **Organization management > Manage organization** permission for the target environment (stage).",
+        "operationId": "Organization_DeletePlatformIpFilterGroup",
         "responses": {
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
           "204": {
             "description": "No Content"
-          }
-        },
-        "x-os-permissions": "API Client needs the **Organization management > Manage Organization** permission for the target environment (stage)."
-      },
-      "patch": {
-        "tags": [
-          "Built-In Domains"
-        ],
-        "summary": "Sets the given built-in domain prefix as primary for the organization, resetting all other prefixes to non-primary.",
-        "description": "The primary prefix is the default.\n\nAPI Client needs the **Organization management > Manage Organization** permission for the target environment (stage).",
-        "operationId": "Organization_Patch",
-        "parameters": [
-          {
-            "name": "builtinDomainPrefix",
-            "in": "path",
-            "description": "The built-in domain prefix to set as primary.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           },
           "400": {
             "description": "Bad Request",
@@ -263,22 +44,6 @@
               }
             }
           },
-          "200": {
-            "description": "OK"
-          }
-        },
-        "x-os-permissions": "API Client needs the **Organization management > Manage Organization** permission for the target environment (stage)."
-      }
-    },
-    "/builtin-domains": {
-      "get": {
-        "tags": [
-          "Built-In Domains"
-        ],
-        "summary": "Retrieves the list of built-in domain prefixes for the organization.",
-        "description": "Results are paginated.\n\nAPI client must have at least one permission.",
-        "operationId": "Organization_GetBuiltinDomains",
-        "responses": {
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -319,50 +84,153 @@
               }
             }
           },
+          "500": {
+            "description": "Internal Server Error. An unexpected error occurred. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. The service can't remove the configuration right now, and nothing changes. You can repeat the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Organization management > Manage organization** permission for the target environment (stage)."
+      },
+      "get": {
+        "tags": [
+          "Organization IP Filters"
+        ],
+        "summary": "Retrieves the tenant's current Organization IP Filters configuration.",
+        "description": "Returns the default allow-all configuration when the group is not configured.\n\nThe organization must also have the `ipFilters` entitlement. Without the entitlement, the service rejects the call.\n\nAPI Client needs the **Organization management > Manage organization** permission for the target environment (stage).",
+        "operationId": "Organization_GetPlatformIpFilterGroup",
+        "responses": {
           "200": {
             "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BuiltInDomainPrefixResponsePagedListResponse"
+                  "$ref": "#/components/schemas/PlatformIpFilterGroupResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
           }
         },
-        "x-os-permissions": "API client must have at least one permission."
+        "x-os-permissions": "API Client needs the **Organization management > Manage organization** permission for the target environment (stage)."
       },
-      "post": {
+      "put": {
         "tags": [
-          "Built-In Domains"
+          "Organization IP Filters"
         ],
-        "summary": "Adds a new built-in domain prefix to the organization.",
-        "description": "Operates at organization scope.\n\nAPI Client needs the **Organization management > Manage Organization** permission for the target environment (stage).",
-        "operationId": "Organization_Post",
+        "summary": "Creates or fully replaces the tenant's Organization IP Filters configuration.",
+        "description": "The first rule that matches a request decides its outcome, so send the rules in the order you want OutSystems to apply them. OutSystems always allows the addresses it needs to operate your organization.\n\nThe organization must also have the `ipFilters` entitlement. Without the entitlement, the service rejects the call.\n\nAPI Client needs the **Organization management > Manage organization** permission for the target environment (stage).",
+        "operationId": "Organization_PutPlatformIpFilterGroup",
         "requestBody": {
-          "description": "The request containing the built-in domain prefix to add.",
+          "description": "The desired configuration.",
           "content": {
             "application/json": {
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/BuiltinDomainPrefixRequest"
+                    "$ref": "#/components/schemas/PutPlatformIpFilterGroupRequest"
                   }
-                ]
+                ],
+                "description": "Request body for PUT /organization/v1/ip-filter-group.\nFully replaces the customer-defined rules in the tenant's Organization IP Filters."
               }
             },
             "application/*+json": {
               "schema": {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/BuiltinDomainPrefixRequest"
+                    "$ref": "#/components/schemas/PutPlatformIpFilterGroupRequest"
                   }
-                ]
+                ],
+                "description": "Request body for PUT /organization/v1/ip-filter-group.\nFully replaces the customer-defined rules in the tenant's Organization IP Filters."
               }
             }
           }
         },
         "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformIpFilterGroupResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request. The request is invalid, for example a rule or range doesn't meet the limits, or the `DENY` ranges are too broad. Narrow the `DENY` ranges and try again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -393,6 +261,16 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict. The service can't apply the configuration right now. If a `DENY` default isn't available for your organization yet, contact support. If a rule you recently removed is still being cleaned up, wait a few minutes and try again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too Many Requests",
             "content": {
@@ -403,8 +281,8 @@
               }
             }
           },
-          "400": {
-            "description": "Bad Request",
+          "500": {
+            "description": "Internal Server Error. An unexpected error occurred, or the service saved your configuration but hasn't applied it to every domain yet. The service retries the remaining domains automatically.",
             "content": {
               "application/json": {
                 "schema": {
@@ -413,11 +291,18 @@
               }
             }
           },
-          "201": {
-            "description": "Created"
+          "503": {
+            "description": "Service Unavailable. The service can't apply the configuration right now, and nothing is saved. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
         },
-        "x-os-permissions": "API Client needs the **Organization management > Manage Organization** permission for the target environment (stage)."
+        "x-os-permissions": "API Client needs the **Organization management > Manage organization** permission for the target environment (stage)."
       }
     },
     "/organization": {
@@ -429,6 +314,16 @@
         "description": "Returns details for the organization.\n\nAPI client must have at least one permission.",
         "operationId": "Organization_GetOrganization",
         "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Organization"
+                }
+              }
+            }
+          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -465,16 +360,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Organization"
                 }
               }
             }
@@ -487,7 +372,7 @@
           "Organization"
         ],
         "summary": "Renames the organization.",
-        "description": "Updates the organization display name only.\n\nAPI Client needs the **Organization management > Manage Organization** permission for the target environment (stage).",
+        "description": "Updates the organization display name only.\n\nAPI Client needs the **Organization management > Manage organization** permission for the target environment (stage).",
         "operationId": "Organization_PatchOrganization",
         "requestBody": {
           "description": "The request containing the new organization name.",
@@ -513,45 +398,8 @@
           }
         },
         "responses": {
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+          "200": {
+            "description": "OK"
           },
           "400": {
             "description": "Bad Request",
@@ -563,22 +411,6 @@
               }
             }
           },
-          "200": {
-            "description": "OK"
-          }
-        },
-        "x-os-permissions": "API Client needs the **Organization management > Manage Organization** permission for the target environment (stage)."
-      }
-    },
-    "/ip-filter-group": {
-      "get": {
-        "tags": [
-          "Platform IP Filters"
-        ],
-        "summary": "Retrieves the tenant's current Platform Access IP Filter Group configuration.",
-        "description": "Returns the default allow-all configuration when the group is not configured.\n\nAPI Client needs the **Organization management > Manage Organization** permission for the target environment (stage).",
-        "operationId": "Organization_GetPlatformIpFilterGroup",
-        "responses": {
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -618,13 +450,49 @@
                 }
               }
             }
-          },
+          }
+        },
+        "x-os-permissions": "API Client needs the **Organization management > Manage organization** permission for the target environment (stage)."
+      }
+    },
+    "/builtin-domains/availability": {
+      "post": {
+        "tags": [
+          "Built-In Domains"
+        ],
+        "summary": "Checks if the given built-in domain prefix is available for the organization (platform).",
+        "description": "Used to validate prefixes before creating a built-in domain.\n\nAPI client must have at least one permission.",
+        "operationId": "OrganizationBuiltinDomains_CheckBuiltinDomainAvailability",
+        "requestBody": {
+          "description": "The request containing the built-in domain prefix to check.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BuiltinDomainAvailabilityRequest"
+                  }
+                ]
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BuiltinDomainAvailabilityRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
           "200": {
             "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlatformIpFilterGroupResponse"
+                  "$ref": "#/components/schemas/AvailabilityResponse"
                 }
               }
             }
@@ -638,9 +506,381 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
         },
-        "x-os-permissions": "API Client needs the **Organization management > Manage Organization** permission for the target environment (stage)."
+        "x-os-permissions": "API client must have at least one permission."
+      }
+    },
+    "/builtin-domains/{builtinDomainPrefix}": {
+      "delete": {
+        "tags": [
+          "Built-In Domains"
+        ],
+        "summary": "Removes a built-in domain prefix from the organization.",
+        "description": "The primary prefix cannot be removed.\n\nAPI Client needs the **Organization management > Manage organization** permission for the target environment (stage).",
+        "operationId": "OrganizationBuiltinDomains_Delete",
+        "parameters": [
+          {
+            "name": "builtinDomainPrefix",
+            "in": "path",
+            "description": "The built-in domain prefix to remove.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Organization management > Manage organization** permission for the target environment (stage)."
+      },
+      "patch": {
+        "tags": [
+          "Built-In Domains"
+        ],
+        "summary": "Sets the given built-in domain prefix as primary for the organization, resetting all other prefixes to non-primary.",
+        "description": "The primary prefix is the default.\n\nAPI Client needs the **Organization management > Manage organization** permission for the target environment (stage).",
+        "operationId": "OrganizationBuiltinDomains_Patch",
+        "parameters": [
+          {
+            "name": "builtinDomainPrefix",
+            "in": "path",
+            "description": "The built-in domain prefix to set as primary.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Organization management > Manage organization** permission for the target environment (stage)."
+      }
+    },
+    "/builtin-domains": {
+      "get": {
+        "tags": [
+          "Built-In Domains"
+        ],
+        "summary": "Retrieves the list of built-in domain prefixes for the organization.",
+        "description": "Results are paginated.\n\nAPI client must have at least one permission.",
+        "operationId": "OrganizationBuiltinDomains_GetBuiltinDomains",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuiltInDomainPrefixResponsePagedListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API client must have at least one permission."
+      },
+      "post": {
+        "tags": [
+          "Built-In Domains"
+        ],
+        "summary": "Adds a new built-in domain prefix to the organization.",
+        "description": "Operates at organization scope.\n\nAPI Client needs the **Organization management > Manage organization** permission for the target environment (stage).",
+        "operationId": "OrganizationBuiltinDomains_Post",
+        "requestBody": {
+          "description": "The request containing the built-in domain prefix to add.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BuiltinDomainPrefixRequest"
+                  }
+                ]
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BuiltinDomainPrefixRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-os-permissions": "API Client needs the **Organization management > Manage organization** permission for the target environment (stage)."
       }
     }
   },
@@ -746,7 +986,7 @@
           "DENY"
         ],
         "type": "string",
-        "description": "The action associated with a Platform IP Filter Group rule, or the group's default action."
+        "description": "The action associated with an Organization IP Filters rule, or the group's default action."
       },
       "Organization": {
         "type": "object",
@@ -846,19 +1086,19 @@
             "items": {
               "$ref": "#/components/schemas/PlatformIpFilterGroupRule"
             },
-            "description": "The rules configured for this group.",
+            "description": "The rules configured for this group, in the order they were sent.\nOrder matters: rules are evaluated first-match in array order, so an earlier rule wins over a later rule with the opposite action.",
             "nullable": true
           }
         },
         "additionalProperties": false,
-        "description": "The tenant's current Platform Access IP Filter Group configuration."
+        "description": "The tenant's current Organization IP Filters configuration."
       },
       "PlatformIpFilterGroupRule": {
         "type": "object",
         "properties": {
           "name": {
             "type": "string",
-            "description": "Unique within the group. Max 50 chars.",
+            "description": "Required. Unique within the group; uniqueness is case-insensitive. Max 50 chars.",
             "nullable": true
           },
           "description": {
@@ -871,7 +1111,7 @@
             "items": {
               "type": "string"
             },
-            "description": "CIDR ranges (IPv4/IPv6).",
+            "description": "CIDR ranges (IPv4/IPv6). At least one and at most 20 ranges per rule. Every range must be a valid CIDR.",
             "nullable": true
           },
           "action": {
@@ -880,15 +1120,15 @@
                 "$ref": "#/components/schemas/IpFilterRuleAction"
               }
             ],
-            "description": "Rule-level action: ALLOW or DENY. Each rule carries its own action, enabling mixed policies within the same group."
+            "description": "Rule-level action: `ALLOW` or `DENY`. Each rule has its own action, so you can mix allow and deny rules in the same configuration. Addresses that OutSystems needs to operate your organization are never blocked, even if a `DENY` rule's ranges include them. Optional: if you omit it, the action is `ALLOW`."
           },
           "isActive": {
             "type": "boolean",
-            "description": "Enable/disable the rule without deleting it."
+            "description": "Enable/disable the rule without deleting it. Optional: if you omit it, the service saves the rule as inactive (`false`)."
           }
         },
         "additionalProperties": false,
-        "description": "A single rule within a Platform IP Filter Group."
+        "description": "A single rule within a tenant's Organization IP Filters."
       },
       "ProblemDetails": {
         "type": "object",
@@ -930,6 +1170,29 @@
         },
         "description": "A standardized error response as per RFC 7807 (Problem Details for HTTP APIs)."
       },
+      "PutPlatformIpFilterGroupRequest": {
+        "type": "object",
+        "properties": {
+          "defaultAction": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IpFilterRuleAction"
+              }
+            ],
+            "description": "The default policy applied to traffic that does not match any rule. Optional: if you omit it, the service stores `ALLOW` and the call succeeds.\n`DENY` blocks all traffic that doesn't match an `ALLOW` rule. If you set `DENY` without an active `ALLOW` rule, nobody in your organization can reach the platform. Add an `ALLOW` rule that covers your own addresses before you apply `DENY`."
+          },
+          "ipRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlatformIpFilterGroupRule"
+            },
+            "description": "The complete list of customer-defined IP rules, fully replacing any previously stored rules.\nOrder matters: rules are evaluated first-match in array order, so an earlier rule wins over a later rule with the opposite action.\nOptional: a missing, null or empty list removes every rule.\nLimits: at most 20 rules. If a rule or range doesn't meet the limits, the request fails with a 400 that lists the individual validation messages.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request body for PUT /organization/v1/ip-filter-group.\nFully replaces the customer-defined rules in the tenant's Organization IP Filters."
+      },
       "RenameOrganizationRequest": {
         "required": [
           "name"
@@ -961,8 +1224,8 @@
   ],
   "tags": [
     {
-      "name": "Built-In Domains",
-      "description": "Manage built-in domain prefixes for organizations and environments."
+      "name": "Organization IP Filters",
+      "description": "Restrict access to your organization's ODC platform by source IP address. The organization must also have the `ipFilters` entitlement. Without the entitlement, the service rejects the call."
     },
     {
       "name": "public"
@@ -972,8 +1235,8 @@
       "description": "Manage organization settings."
     },
     {
-      "name": "Platform IP Filters",
-      "description": "Public endpoints to manage organization"
+      "name": "Built-In Domains",
+      "description": "Manage built-in domain prefixes for organizations and environments."
     },
     {
       "name": "Domains",
