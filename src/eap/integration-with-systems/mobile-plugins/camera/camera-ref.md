@@ -7,6 +7,7 @@ tags:
   - Mobile app
   - Native App
   - Plugins
+  - Troubleshooting
 locale: en-us
 guid: ae8ad875-72ce-41d6-9cc0-70131df2782d
 app_type: mobile apps
