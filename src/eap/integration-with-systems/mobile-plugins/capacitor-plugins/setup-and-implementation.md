@@ -15,6 +15,7 @@ audience:
   - Front-end developer
 tags:
   - Capacitor
+  - Front-End
   - Mobile app
   - Plugins
 outsystems-tools:
@@ -30,7 +31,7 @@ Before implementing platform-specific code, you must first design your plugin's 
 
 ## Create the plugin project
 
-Ensure that you use the latest Node LTS version and npm 6+.
+Ensure that you use Node.js 24 and npm 11, which Capacitor 9 requires.
 
 Use the Capacitor [plugin generator](https://capacitorjs.com/docs/plugins/creating-plugins#plugin-generator) to scaffold your plugin project.
 

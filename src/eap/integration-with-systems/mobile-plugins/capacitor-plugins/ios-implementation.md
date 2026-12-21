@@ -35,10 +35,14 @@ For detailed information about how to build the iOS layer of your Capacitor plug
 
 Before implementing the iOS native functionality for your Capacitor plugin, ensure that you have:
 
-* Node.js (version 16 or later) and npm installed
+* Node.js 24 and npm 11 installed
 * Basic knowledge of TypeScript/JavaScript for the web layer
 * Native iOS development experience: Xcode, Swift, or Objective-C knowledge
 * Understanding of Capacitor plugin development
+
+## Capacitor 9 and MABS 13 {#capacitor-9-mabs-13}
+
+MABS 13 builds Capacitor apps with Capacitor 9. For the iOS changes that affect plugins, refer to the [breaking changes in the MABS 13 release notes](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#breaking-changes). For the APIs that Capacitor 9 removed, refer to [Updating plugins to 9.0](https://capacitorjs.com/docs/updating/plugins/9-0) in the Capacitor documentation.
 
 ## Implement the iOS plugin
 
@@ -73,7 +77,7 @@ If your plugin has functionality on iOS that requires permissions from the end u
 
 ## Add SPM support
 
-iOS Capacitor builds use Swift Package Manager (SPM) or CocoaPods to manage dependencies. In MABS 13 and later, the app's [`iosPackageManager`](../../../building-apps/mobile/extensibility-configurations/extensibility-app-reference.md#iosPackageManager) build configuration selects the package manager. Its default, `auto`, uses SPM unless a plugin in the app supports only CocoaPods.
+iOS Capacitor builds use Swift Package Manager (SPM) or CocoaPods to manage dependencies. In MABS 13 and later, the app's [`iosPackageManager`](../../../building-apps/mobile/extensibility-configurations/extensibility-app-reference.md#ios-package-manager) build configuration selects the package manager. Its default, `auto`, uses SPM unless a plugin in the app supports only CocoaPods.
 
 ### Create the `Package.swift` file
 

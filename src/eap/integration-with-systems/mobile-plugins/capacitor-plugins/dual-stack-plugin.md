@@ -76,7 +76,9 @@ For example, you create a new Capacitor plugin named `QrCode`, and publish it in
 
 ## Step 2: Declare both sources in the extensibility configuration {#modify-extensibility}
 
-Update your existing [OutSystems plugin’s extensibility](../../../building-apps/mobile/extensibility-configurations/extensibility-lib-reference.md) so that MABS 12 builds can pull either Cordova or Capacitor sources, and keep the legacy `plugin` block for MABS 11. Because app users may configure MABS 12 to run either Cordova or Capacitor, declare both under `buildConfigurations`.
+Update your existing [OutSystems plugin’s extensibility](../../../building-apps/mobile/extensibility-configurations/extensibility-lib-reference.md) so that MABS 12 and later builds can pull either Cordova or Capacitor sources, and keep the legacy `plugin` block for MABS 11. Because app users may configure MABS 12 and later to run either Cordova or Capacitor, declare both under `buildConfigurations`.
+
+For MABS 13, the Cordova plugin must declare a `cordova-ios` engine of 8 or higher in its `plugin.xml` file, and the Capacitor plugin must be compatible with Capacitor 9.
 
 For example, for the QrCode plugin:
 

@@ -1,7 +1,7 @@
 ---
 guid: a8b9c1d2-e3f4-5678-9abc-def012345678
 locale: en-us
-summary: Learn how to build custom Capacitor plugins from scratch for OutSystems Developer Cloud (ODC) mobile applications.
+summary: Capacitor plugin development for ODC covers web and native layers, testing, publishing, and wrapping plugins for mobile apps.
 figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id=8375-2
 coverage-type:
   - understand
@@ -18,6 +18,7 @@ audience:
 tags:
   - Android
   - Capacitor
+  - Forge
   - iOS
   - Mobile app
   - Native App
@@ -51,7 +52,7 @@ Before building a [custom plugin](https://capacitorjs.com/docs/plugins/creating-
 
 Before starting to build your Capacitor plugin, ensure you have:
 
-* Node.js (version 16 or later) and npm installed
+* Node.js 24 and npm 11 installed
 * Basic TypeScript/JavaScript knowledge for the web layer
 * Native development experience:
     * iOS: Xcode, Swift or Objective-C knowledge

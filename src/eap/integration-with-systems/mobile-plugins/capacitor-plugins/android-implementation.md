@@ -1,7 +1,7 @@
 ---
 guid: 4e24c9ec-1d93-42e6-9655-4609a585b73e
 locale: en-us
-summary: Android Capacitor plugins for OutSystems Developer Cloud (ODC), implement Kotlin or Java methods such as barcode scanning.
+summary: Implement Android-specific functionality for Capacitor plugins in ODC mobile apps, including methods written in Kotlin or Java, such as barcode scanning.
 figma:
 coverage-type:
   - apply
@@ -34,10 +34,16 @@ For detailed information about how to build the Android layer of your Capacitor 
 
 To implement Android native functionality for your Capacitor plugin, ensure you have:
 
-* Node.js (version 16 or later) and npm installed
+* Node.js 24 and npm 11 installed
 * Basic knowledge of TypeScript/JavaScript for the web layer
 * Native Android development experience:  Kotlin, Java
 * Understanding of Capacitor plugin development
+
+## Capacitor 9 and MABS 13 {#capacitor-9-mabs-13}
+
+MABS 13 builds Capacitor apps with Capacitor 9. For the Android changes that affect plugins, refer to the [breaking changes in the MABS 13 release notes](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#breaking-changes). For the APIs that Capacitor 9 removed, refer to [Updating plugins to 9.0](https://capacitorjs.com/docs/updating/plugins/9-0) in the Capacitor documentation.
+
+MABS 13 also optimizes Android release builds with R8 by default. If native code in your plugin is reached by name, add keep rules to your plugin with `consumerProguardFiles`. For more information, refer to [When you need keep rules](../../../building-apps/mobile/optimize-android-code-r8.md#keep-rules-needed).
 
 ## Implement the Android plugin
 
