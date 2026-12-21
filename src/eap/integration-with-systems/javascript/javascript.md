@@ -20,6 +20,7 @@ outsystems-tools:
   - odc studio
 coverage-type:
   - remember
+  - understand
 topic:
   - javascript-api-keywords
   - when-to-use-javascript

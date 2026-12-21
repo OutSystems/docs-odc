@@ -19,8 +19,8 @@ audience:
 outsystems-tools:
   - odc portal
 coverage-type:
-  - apply
   - remember
+  - apply
 topic:
   - add-custom-ai-model
   - custom-model-connections-odc
