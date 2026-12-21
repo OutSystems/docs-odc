@@ -1,5 +1,5 @@
 ---
-summary: Explore the AI Agent Builder in OutSystems Developer Cloud (ODC) to build generative AI applications efficiently.
+summary: AI Agent Builder in OutSystems Developer Cloud (ODC) covers sample apps, data sources, and agent integration for generative AI apps.
 tags:
   - Agentic
   - AI

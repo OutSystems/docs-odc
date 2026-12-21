@@ -1,5 +1,5 @@
 ---
-summary: An asset can only be updated by its owners.
+summary: ODC Forge asset updates fail with OS-FRGE-AST-40301 when ownership or edit permissions are missing.
 tags:
   - Authorization
   - Forge

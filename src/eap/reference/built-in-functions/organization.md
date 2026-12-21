@@ -1,5 +1,5 @@
 ---
-summary: OutSystems Developer Cloud (ODC) supports functions like GetCurrentLocale and GetUserAgent for app customization and session management.
+summary: ODC organization functions return locale, user agent, and app name values for app-specific logic.
 tags:
   - Logic
   - Multi-language

@@ -1,5 +1,5 @@
 ---
-summary: Reference information for Roles built-in function in OutSystems Developer Cloud (ODC).
+summary: ODC Roles functions let you check end-user roles and retrieve the authenticated user's ID in server actions, service actions, and aggregates.
 tags:
   - Authentication
   - Authorization

@@ -1,5 +1,5 @@
 ---
-summary: The property/field decorated by OSIgnore '<ParameterName/StructureFieldName>' in struct '<StructureName>' is not public.
+summary: OutSystems Developer Cloud (ODC) OSIgnore errors require public C# members to publish an external library and upload its ZIP file.
 tags:
   - .NET
   - C#
