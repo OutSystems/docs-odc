@@ -185,7 +185,7 @@ Some permissions are automatically inherited by others to ensure consistent beha
 | Configuration management | Manage domains | Users can create, edit, and delete stage level domains for end-user access. | Organization |
 | Configuration management | Manage email configurations | Users can create, edit, and delete SMTP emails. | Organization |
 | Configuration management | Manage CSP | Users can create, edit, and delete CSP (Content Security Policy) rules at each stage. | Organization |
-| Configuration management | Manage certificates | Users can add, edit, and delete the custom certificates that the apps in a stage trust for outbound connections. | Organization |
+| Configuration management | Manage certificates | Users can create, edit, and delete certificates in a given stage. | Organization |
 | Configuration management | Manage app analytics stream | Users can view, create, edit, and delete streams. | Organization |
 | Configuration management | Manage IP filters | Users can create, edit and delete IP rules and assign to applications. | Organization |
 | Configuration management | Manage private gateways | Users can activate and deactivate private gateways and renew a gateway's access token. | Organization |
