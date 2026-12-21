@@ -66,13 +66,19 @@ When no existing solution meets your needs, build a custom Capacitor plugin. The
 
 ## Accessing plugins
 
-During the build process, all Capacitor plugins are automatically bundled and made available globally through `window.CapacitorPlugins`. This includes:
+During the build process, all Capacitor plugins that your library references are automatically bundled and made available globally through `window.CapacitorPlugins`. This includes:
 
 * Official Capacitor plugins
 * Third-party plugins from npm
 * Your custom-built plugins
 
 You reference plugins in your library's extensibility configuration.
+
+<div class="info" markdown="1">
+
+MABS 13 no longer includes the `@capacitor/network` and `@capacitor/status-bar` Capacitor plugins, or the `cordova-plugin-network-information` Cordova plugin, in apps by default. JavaScript that uses `Network.getStatus()`, a `networkStatusChange` listener, or `StatusBar` calls in Capacitor apps, or the `Connection` object or `navigator.connection.getInfo()` in Cordova apps, throws an error. Use `navigator.onLine` and `navigator.connection.type` for network status, and the [system bars configuration](../../building-apps/mobile/extensibility-configurations/customize-system-bars-edge-to-edge.md) for the system bars. A library can still add the Capacitor 9 versions of the two Capacitor plugins itself. For more information, refer to the [breaking changes in the MABS 13 release notes](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#breaking-changes).
+
+</div>
 
 For detailed information, refer to [Integrate Capacitor plugin into mobile app](capacitor-plugins/integrate-plugin-in-app.md).
 

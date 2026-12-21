@@ -3,11 +3,16 @@ summary: OutSystems Developer Cloud (ODC) supports the Camera plugin for capturi
 tags:
   - Android
   - Cordova
+  - Forge
   - iOS
+  - Logic
   - Mobile app
   - Native App
   - Performance
   - Plugins
+  - Troubleshooting
+  - UI
+  - Widgets
 locale: en-us
 guid: cb610b28-611c-4d1d-86b2-b26d35de020b
 app_type: mobile apps
@@ -27,7 +32,7 @@ topic:
 isautopublish: true
 ---
 
-# Camera Plugin version 1
+# Camera plugin version 1
 
 <div class="info" markdown="1">
 
@@ -40,7 +45,13 @@ This plugin works with both native mobile apps and progressive web apps (PWAs).
 
 For more information about installing and referencing a plugin in your app, refer to [Mobile plugins](../intro.md).
 
-## Add necessary permissions (property list keys) for the plugin — iOS only
+## Add necessary permissions for the plugin
+
+<div class="info" markdown="1">
+
+Applies to iOS only.
+
+</div>
 
 To use the Camera plugin on iOS, provide descriptions for the following property list keys:
 
@@ -63,7 +74,7 @@ For example, the demo app shows how to:
 * Edit a picture taken with the camera or selected from the gallery.
 * Edit the picture displayed in the app.
 
-![Screenshot of the Camera Sample App interface in ODC Studio](images/camera-sample-app-v1-ss.png "Camera Sample App")
+![Screenshot of the Camera Sample App interface in ODC Studio](images/camera-sample-app-v1-sa.png "Camera Sample App")
 
 ## Take a picture
 
@@ -290,6 +301,8 @@ The following table shows the compatibility of the Camera plugin with the Mobile
 | 1.3.3 and later  | MABS 12.0 and later.         |       |
 | 1.1.4 to 1.3.2   | MABS 11.x.                   |       |
 
+Version 1.x of the Camera plugin doesn't meet the MABS 13 minimum version, 2.0.5. For more information, refer to the [MABS 13 system requirements](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#system-requirements).
+
 ## PWA functionality
 
 In PWAs, the camera plugin has the following limitations compared to native mobile apps:
@@ -328,7 +341,7 @@ If the camera stops working, swipe the open app up in App Switcher and reopen th
 In some Chrome versions, the picture displays rotated in the **Image** widget.
 There's no workaround for this issue.
 
-### CameraDirection setting has no effect
+### `CameraDirection` Setting has no effect
 
 **Applies to Android only.**
 

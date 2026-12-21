@@ -39,7 +39,9 @@ Plugins give mobile apps access to native device capabilities, such as geolocati
 
 ### Recommendation
 
-Before integrating any native capability, search [Forge](https://www.outsystems.com/forge/) for an OutSystems-supported plugin that meets your requirements. Unsupported Forge plugins are not guaranteed to have been updated for MABS 12, so using an OutSystems-supported plugin is the safest starting point.
+Before integrating any native capability, search [Forge](https://www.outsystems.com/forge/) for an OutSystems-supported plugin that meets your requirements. Unsupported Forge plugins are not guaranteed to have been updated for MABS 13, so using an OutSystems-supported plugin is the safest starting point.
+
+For the changes that can affect plugins, refer to the [breaking changes in the MABS 13 release notes](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#breaking-changes).
 
 The [OutSystems supported mobile plugins](../../../integration-with-systems/mobile-plugins/os-supported-plugins.md) page contains the full list of supported plugins plus links to available documentation.
 

@@ -199,7 +199,9 @@ The following table shows the MABS versions that each version of the Contacts pl
 | Plugin version | Compatible with MABS version |
 | :------------- | :--------------------------- |
 | 2.0.0 and later | MABS 11.2 and later. |
-| 1.0.3 and later | MABS 11.0 and later. |
+| 1.0.3 and later | MABS 11.2 and later. |
+
+MABS 13 requires version 2.0.2 or later of the Contacts plugin. For more information, refer to the [MABS 13 system requirements](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#system-requirements).
 
 ## Related resources {#related-resources}
 

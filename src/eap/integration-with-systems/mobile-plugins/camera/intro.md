@@ -20,15 +20,16 @@ outsystems-tools:
   - odc studio
   - forge
 coverage-type:
-  - apply
   - remember
+  - apply
+  - unblock
 topic:
   - using-cordova-plugins
   - using-capacitor-plugins
 isautopublish: true
 ---
 
-# Camera Plugin version 2
+# Camera plugin version 2
 
 <div class="info" markdown="1">
 
@@ -260,6 +261,8 @@ The following table shows the compatibility of the Camera plugin with the Mobile
 | 2.0.0 and later | MABS 11.2 and later. | - |
 | 1.3.3 and later | MABS 11.2 and later. | - |
 | 1.1.4 to 1.3.2 | MABS 11.2 only. | Consider updating to MABS 12. When you do, also update the Camera Plugin to the latest version. For information about moving to version 2.0.0, refer to the [migration article](camera-migration-guide-1-to-2.md). |
+
+MABS 13 requires version 2.0.5 or later of the Camera plugin. For more information, refer to the [MABS 13 system requirements](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#system-requirements). Version 1.x doesn't meet the MABS 13 minimum.
 
 ## PWA functionality
 

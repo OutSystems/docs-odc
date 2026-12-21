@@ -24,6 +24,7 @@ outsystems-tools:
 topic:
   - using-cordova-plugins
   - using-capacitor-plugins
+isautopublish: true
 ---
 
 # Location plugin
@@ -110,7 +111,7 @@ To monitor the device location in real time and update your app as the position 
 
 1. Drag the **LocationTracker** block to your screen. This block handles the **OnPositionChanged** event.
 
-![Screenshot of the process to add the LocationTracker block on a screen in ODC Studio](images/add-location-tracker-ocds.png "Add LocationTracker Block")
+![Screenshot of the process to add the LocationTracker block on a screen in ODC Studio](images/add-location-tracker-odcs.png "Add LocationTracker Block")
 
 1. Use the **WatchPosition** action to start monitoring the device position. Call this action in a flow that suits your use case (for example, on screen initialization).
     * This action returns a **WatchId**. Store this identifier if you need to stop monitoring later.
@@ -156,5 +157,7 @@ The table shows the compatibility of the Location Plugin with the Mobile Apps Bu
 
 | Plugin version  | Compatible with MABS version | Notes |
 | :-------------- | :--------------------------- | :---- |
-| 1.0.1 and later | MABS 10.0 and later.         |       |
-| 0.1.0 and later | MABS 9.0 and later.          |       |
+| 2.0.0 and later | MABS 11.2 and later.         |       |
+| 1.0.1 and later | MABS 11.2 and later.         |       |
+
+MABS 13 requires version 2.3.4 or later of the Location Plugin. For more information, refer to the [MABS 13 system requirements](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#system-requirements).

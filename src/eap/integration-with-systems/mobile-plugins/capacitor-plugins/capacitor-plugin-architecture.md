@@ -1,7 +1,7 @@
 ---
 guid: eadeb06d-11aa-4d20-a6e0-5b9f60d5c746
 locale: en-us
-summary: Capacitor plugin architecture in OutSystems Developer Cloud (ODC) uses three layers (web, Android, iOS) bridged by the Capacitor runtime.
+summary: Capacitor plugin architecture in ODC uses three layers (web, Android, iOS) bridged by the Capacitor runtime.
 figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id=10065-2
 coverage-type:
   - understand
@@ -13,6 +13,7 @@ topic:
 app_type: mobile apps
 platform-version: odc
 audience:
+  - Architect
   - Developer
   - Tech lead
 tags:
@@ -21,7 +22,7 @@ tags:
   - Capacitor
   - iOS
   - JavaScript
-  - Native App
+  - Mobile app
   - Plugins
 outsystems-tools:
   - odc studio
@@ -54,6 +55,12 @@ Each layer is independently maintained. When you need to change platform-specifi
 The Capacitor bridge is the runtime that connects the JavaScript layer to native platform code. It handles serialization, routing, and the return of results back to JavaScript.
 
 When you build a mobile app with MABS 12 or later using the Capacitor runtime, all referenced Capacitor plugins are automatically bundled and registered. The bridge makes them available globally through `window.CapacitorPlugins` at runtime.
+
+<div class="info" markdown="1">
+
+MABS 13 apps don't include the `@capacitor/network` and `@capacitor/status-bar` plugins by default, so `window.CapacitorPlugins.Network` and `window.CapacitorPlugins.StatusBar` aren't available unless your library adds the Capacitor 9 version of the plugin. For more information, refer to the [breaking changes in the MABS 13 release notes](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#breaking-changes).
+
+</div>
 
 Your ODC mobile library accesses a plugin through a JavaScript node using the following pattern:
 

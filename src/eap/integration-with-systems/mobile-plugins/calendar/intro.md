@@ -161,4 +161,6 @@ The table shows the compatibility of the Calendar Plugin with the Mobile Apps Bu
 | Plugin version  | Compatible with MABS version | Notes |
 | :-------------- | :--------------------------- | :---- |
 | 2.0.0 and later | MABS 11.2 and later.         |       |
-| 1.0.2 and later | MABS 11.0 and later.         |       |
+| 1.0.2 and later | MABS 11.2 and later.         |       |
+
+MABS 13 requires version 2.0.1 or later of the Calendar Plugin. For more information, refer to the [MABS 13 system requirements](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#system-requirements).
