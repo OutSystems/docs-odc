@@ -121,7 +121,7 @@ If you choose to support Capacitor, additional changes may be required in your l
 
 Capacitor supports Cordova Plugins. Depending on your plugin, you may not require changes, excluding changes in extensibility configurations.
 
-This section first describes scenarios where no changes are needed, followed by required changes to ensure full compatibility with MABS 12 and Capacitor.
+This section first describes scenarios where no changes are needed, followed by required changes to ensure full compatibility with MABS 12 or later and Capacitor.
 
 ### Evaluate plugin.xml compatibility with Capacitor
 
@@ -168,7 +168,7 @@ For example, if you have an OutSystems supported Cordova plugin for accessing th
 </plugin>
 ```
 
-Then the plugin should be compatible with Capacitor out of the box, apart from the [extensibility configuration changes](#changes-in-extensibility-configurations-for-all-plugins-changes-in-extensibility). Regardless, you should test your plugin on an app built with MABS 12 and Capacitor to confirm everything works as expected.
+Then the plugin should be compatible with Capacitor out of the box, apart from the [extensibility configuration changes](#changes-in-extensibility-configurations-for-all-plugins-changes-in-extensibility). Regardless, you should test your plugin on an app built with MABS 12 or later and Capacitor to confirm everything works as expected.
 
 ### Changes required for Capacitor compatibility {#changes-required-for-capacitor-compatbility}
 
@@ -327,7 +327,7 @@ Here's how you can convert it to a build actions .json file:
 
 #### Adapt Cordova-specific references {#adapt-cordova-specific-references}
 
-When you build your Capacitor mobile package with MABS 12, refactor any Cordova-specific APIs your plugin uses to ensure it works in Capacitor.
+When you build your Capacitor mobile package with MABS 12 or later, refactor any Cordova-specific APIs your plugin uses to ensure it works in Capacitor.
 
 You must analyse the JavaScript blocks in your OutSystems plugin, and, if possible, the JavaScript code of the Cordova plugin for Cordova framework API access.
 
@@ -344,6 +344,10 @@ For some of the checks in the table above, you can use the official [Common Plug
 * `GetNativeMobileFramework` - Returns `Capacitor`, `Cordova`, or `None`
   
 * `GetOperatingSystem` - Returns `Android`, `iOS`, or `Other`
+
+## Changes in MABS 13 {#changes-in-mabs-13}
+
+MABS 13 builds Cordova apps with Cordova iOS 8 and Cordova Android 15, which affects the Cordova plugins that you maintain. For the changes to check, refer to the [breaking changes in the MABS 13 release notes](https://success.outsystems.com/support/release_notes/mobile_apps_build_service_versions/mabs_13_release_notes/#breaking-changes).
 
 ## Related resources
 
