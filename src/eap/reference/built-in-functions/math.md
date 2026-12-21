@@ -1,8 +1,6 @@
 ---
 summary: OutSystems Developer Cloud (ODC) supports mathematical functions like Abs, Mod, Power, Round, Sqrt, and Trunc for both client-side and server-side logic.
 tags:
-  - Aggregates
-  - Data
   - Logic
   - Programming Model
 locale: en-us

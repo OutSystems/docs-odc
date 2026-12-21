@@ -2,6 +2,7 @@
 summary: Common errors when performing 1-Click Publish
 tags:
   - 1-Click Publish
+  - Debugging
   - Deploy
   - Troubleshooting
 locale: en-us

@@ -1,10 +1,10 @@
 ---
 summary: Compare Mobile UI with OutSystems UI to help developers choose the optimal framework for their mobile app development in OutSystems Developer Cloud (ODC).
 tags:
-  - Capacitor
   - Front-End
   - Mobile app
   - OutSystems UI
+  - Performance
   - UI
   - UX
   - Widgets

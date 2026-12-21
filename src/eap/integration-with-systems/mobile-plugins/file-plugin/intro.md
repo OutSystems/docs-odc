@@ -3,6 +3,7 @@ summary: File Plugin version 2 for ODC mobile apps lets you write, copy, and lis
 tags:
   - Capacitor
   - Cordova
+  - File Storage
   - Forge
   - Mobile app
   - Plugins

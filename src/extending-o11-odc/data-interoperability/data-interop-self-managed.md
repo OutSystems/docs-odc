@@ -21,7 +21,6 @@ tags:
   - Infrastructure
   - Platform Server
   - SQL
-  - Security
 outsystems-tools:
   - none
 helpids:
