@@ -5,7 +5,6 @@ tags:
   - Agentic
   - Architecture
   - Data
-  - Infrastructure
   - Indexes
 guid: aa426959-c1c6-474e-b905-8d96e799a15f
 locale: en-us
@@ -29,7 +28,7 @@ outsystems-tools:
 
 # Knowledge bases in ODC
 
-An AI model answers from its general training data. To ground the answers of agents and apps in your organization's documents, such as policies, manuals, and product guides, store the documents in a knowledge base. A knowledge base is a curated set of documents that an administrator uploads and manages in the ODC Portal, separate from the app data. The platform indexes the documents and generates a search action that agents and apps call at runtime.
+An AI model answers from its general training data. To ground the answers of agents and apps in your organization's documents, such as policies, manuals, and product guides, store the documents in a knowledge base. A knowledge base is a curated set of documents, separate from the app data. An administrator manages it in the ODC Portal, with the [Knowledge base API](../../../reference/apis/knowledge-base-v1.md), or through an agent that uses OutSystems MCP. For more information about the tools that an agent uses, refer to [Knowledge base tools](../../../agentic-development/outsystems-mcp/tool-reference.md#knowledge-base-tools). The platform indexes the documents and generates a search action that agents and apps call at runtime.
 
 This page describes how the platform indexes and searches a knowledge base, the files it accepts, and how stages affect it. For a comparison with semantic search over app data and app files, refer to [Semantic search in ODC](../semantic-search/semantic-search-overview.md).
 

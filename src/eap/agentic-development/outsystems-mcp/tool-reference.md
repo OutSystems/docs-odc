@@ -1,5 +1,5 @@
 ---
-summary: OutSystems MCP tools reference groups Context, Mentor, and Platform services for app lookups, app changes, deployments, and monitoring.
+summary: OutSystems MCP tools reference groups Context, Mentor, Platform, and knowledge base tools for app lookups, app changes, deployments, and monitoring.
 tags:
   - Agentic
   - AI
@@ -43,6 +43,14 @@ The OutSystems MCP server publishes the authoritative tool catalog, and your MCP
 ## Operations that change tenant state
 
 The OutSystems tool descriptions instruct the agent to restate the operation and wait for your confirmation before it publishes, deploys, rolls back, or installs a Forge asset. Reads, searches, and edits within a Mentor session run immediately. For more information about how confirmation works and why you confirm against a canonical identifier, refer to [Governance in OutSystems MCP](governance.md#confirming-state-changing-operations).
+
+The knowledge base tools also change tenant state when they do the following:
+
+* Create a knowledge base.
+* Rename a knowledge base or change its description.
+* Upload a file or retry the indexing of a file.
+* Delete a knowledge base, which removes it from every stage permanently.
+* Delete a file, which removes the file and its indexed content.
 
 ## Context services
 
@@ -94,6 +102,20 @@ Database reads require the stage key, which the tools call `env_key`.
 The top queries by load include each query's SQL statement text. A value written directly into a query, including personal data, can appear in that text, and the agent sends it to the AI provider of your MCP host. To keep personal data out of queries, refer to [Keep personal data out of queries](../../building-apps/ui/creating-screens/best-practices-fetch-display-data.md#personal-data-queries).
 
 </div>
+
+For the full publish and deploy workflow, refer to [Evolve an existing app](evolve-app.md). For external libraries, refer to [Extend an app with custom C# code](extend-with-csharp.md). For monitoring in ODC Portal, refer to [Monitoring and troubleshooting apps](../../monitor-and-troubleshoot/monitor-apps.md). For database monitoring, refer to [Database performance monitoring](../../monitor-and-troubleshoot/database-performance/database-performance-overview.md).
+
+## Knowledge base tools {#knowledge-base-tools}
+
+Use these tools to manage knowledge bases from your MCP host. A [knowledge base](../../building-apps/build-ai-powered-apps/knowledge-base/knowledge-bases-overview.md) is a set of documents that agents and apps in ODC use to ground their answers.
+
+The tools cover the following operations:
+
+* **Knowledge bases:** List, read, create, rename, and delete knowledge bases.
+* **Data sources:** List and read the data sources of a knowledge base.
+* **Files:** List, read, upload, download, and delete files, and retry the indexing of a file.
+
+Each tool runs under your identity and permissions, like every OutSystems MCP operation. For each tool's inputs and limits, refer to the tool list in your MCP host.
 
 ## Legacy modernization tools
 
