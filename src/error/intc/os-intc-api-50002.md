@@ -18,7 +18,7 @@ outsystems-tools:
 coverage-type:
   - unblock
 topic:
-  - fix-salesforce-api-error
+  - salesforce-auth-error-odc
 ---
 
 # OS-INTC-API-50002
