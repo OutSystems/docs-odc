@@ -17,7 +17,7 @@ outsystems-tools:
 coverage-type:
   - unblock
 topic:
-  - appshield-settings-error
+  - forge-errors
 ---
 
 # OS-FRGE-AST-40008

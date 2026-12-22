@@ -21,7 +21,6 @@ coverage-type:
   - understand
   - apply
 topic:
-  - manage-app-level-filters
   - ip-filter-groups
   - manage-ip-filter-groups
   - self-hosted-ip-filtering

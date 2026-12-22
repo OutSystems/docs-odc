@@ -15,8 +15,10 @@ outsystems-tools:
 coverage-type:
   - remember
 topic:
-  - rule-configuration-evaluation
   - cidr-notation-ip-formats
+  - identify-bypass-paths
+  - ip-filter-groups
+  - ip-rule-evaluation-order
 isautopublish: true
 ---
 

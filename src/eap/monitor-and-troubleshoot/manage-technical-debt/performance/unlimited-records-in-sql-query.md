@@ -19,6 +19,7 @@ coverage-type:
   - unblock
   - remember
 topic:
+  - limit-record-fetches
   - sql-best-practices
 ---
 
