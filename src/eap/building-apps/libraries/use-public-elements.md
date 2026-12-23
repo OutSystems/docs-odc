@@ -69,3 +69,4 @@ For more information about reuse and libraries, refer to:
 * [Sharing rules when you publish, clone, and install](../../manage-platform-app-lifecycle/sharing-rules/sharing-rules-and-publishing.md)
 
 * [Libraries](libraries.md)
+
