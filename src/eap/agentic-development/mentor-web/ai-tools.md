@@ -18,8 +18,9 @@ coverage-type:
   - understand
   - apply
 audience:
-  - Front-end developer
   - Developer
+  - Business analyst
+  - Front-end developer
 topic:
   - creating-apps
 isautopublish: true
