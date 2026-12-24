@@ -19,6 +19,7 @@ outsystems-tools:
   - odc portal
 coverage-type:
   - understand
+  - apply
 topic:
   - delete-apps-and-libraries
   - impact-analysis-report
