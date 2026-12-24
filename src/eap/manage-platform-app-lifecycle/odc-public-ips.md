@@ -1,11 +1,11 @@
 ---
 summary: OutSystems Developer Cloud (ODC) egress IP addresses to allowlist for runtime apps, external IdPs, observability streaming, and O11 unification by region.
 tags:
-  - Authentication
   - External Authentication
   - IdP
   - Infrastructure
   - IP Filters
+  - Monitoring
   - Private Gateway
   - Security
 locale: en-us
@@ -21,6 +21,7 @@ outsystems-tools:
 coverage-type:
   - remember
   - understand
+  - apply
 topic:
   - allowlist-odc-public-ips
 isautopublish: true
@@ -79,9 +80,9 @@ This method uses shared IP addresses. All apps running on ODC, for all customers
 
 ### ODC public runtime IP addresses {#public-runtime-ips}
 
-Use the following lists to configure inbound access from your ODC apps to your systems. Each set of IP addresses corresponds to a specific region and stage type (Development, Non-production, or Production). This allows you to tailor your firewall rules according to your security posture and deployment needs.
+Use the following lists to configure inbound access from your ODC apps to your systems. Each set of IP addresses corresponds to a specific region and stage type: Development, Non-production, or Production. Added stages between Development and Production, such as QA, use the Non-production IP addresses. This allows you to tailor your firewall rules according to your security posture and deployment needs.
 
-For example, you may allowlist only the IPs for the Production stages in your ODC region to restrict access from lower-risk environments. Alternatively, if you want to enable access from all your ODC environments, you can allowlist all stage types for the region of your subscription.
+For example, you can allowlist only the IPs for the Production stage type in your ODC region to restrict access from lower-risk environments. Alternatively, if you want to enable access from all your ODC environments, you can allowlist all stage types for the region of your subscription.
 
 Each region is presented in its own section, review only the ones relevant to your deployment.
 
