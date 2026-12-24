@@ -20,6 +20,7 @@ coverage-type:
   - apply
 topic:
   - customize-http-response
+  - http-status-codes
 ---
 
 # Change the HTTP Status Code of a REST API

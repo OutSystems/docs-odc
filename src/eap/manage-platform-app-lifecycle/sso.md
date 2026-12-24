@@ -26,6 +26,7 @@ coverage-type:
 topic:
   - custom-auth-screens
   - external-idp-concepts
+  - multi-idp-login-screen
 ---
 
 # Single sign-on

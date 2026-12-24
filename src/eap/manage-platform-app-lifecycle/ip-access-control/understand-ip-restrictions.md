@@ -16,8 +16,9 @@ outsystems-tools:
 coverage-type:
   - understand
 topic:
+  - ip-filter-layers-scope
+  - ip-filter-strategy
   - why-ip-filters-matter
-  - allowlist-versus-denylist
 isautopublish: true
 ---
 

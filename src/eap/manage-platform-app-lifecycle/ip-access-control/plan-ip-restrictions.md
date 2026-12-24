@@ -19,7 +19,7 @@ coverage-type:
   - apply
   - evaluate
 topic:
-  - allowlist-versus-denylist
+  - ip-filter-strategy
   - plan-ip-filter-implementation
 isautopublish: true
 ---
