@@ -14,8 +14,8 @@ app_type: mobile apps, reactive web apps
 platform-version: odc
 figma:
 audience:
-  - Front-end developer
   - Developer
+  - Front-end developer
 outsystems-tools:
   - none
 coverage-type:
