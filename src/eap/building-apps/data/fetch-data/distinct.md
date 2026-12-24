@@ -1,6 +1,8 @@
 ---
 summary: Learn how to retrieve distinct values from a database using OutSystems Developer Cloud (ODC) by grouping entity attributes in aggregates.
 tags:
+  - AI
+  - Agentic
   - Aggregates
   - Data
   - Entities

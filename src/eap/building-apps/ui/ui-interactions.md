@@ -4,6 +4,7 @@ tags:
   - Aggregates
   - Data
   - Front-End
+  - Logic
   - Screens
   - UI
   - UX

@@ -1,6 +1,7 @@
 ---
 summary: Many-to-many relationship in OutSystems Developer Cloud (ODC), create a junction entity and validate foreign keys and Delete Rule.
 tags:
+  - Data
   - Data Integrity
   - Data Model
   - Entities

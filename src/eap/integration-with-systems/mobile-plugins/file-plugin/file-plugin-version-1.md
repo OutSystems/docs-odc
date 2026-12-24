@@ -2,6 +2,7 @@
 summary: Explore file management capabilities in mobile apps using the File Plugin on OutSystems Developer Cloud (ODC).
 tags:
   - Cordova
+  - File Storage
   - Forge
   - Mobile app
   - Plugins
