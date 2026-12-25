@@ -2,9 +2,9 @@
 summary: Learn to implement self-registration flows in apps using OutSystems Developer Cloud (ODC), featuring user verification and logic creation tools.
 tags:
   - Authentication
-  - Authorization
   - End-user Authentication
   - End-users
+  - Forms
   - Logic
   - Roles
   - Security

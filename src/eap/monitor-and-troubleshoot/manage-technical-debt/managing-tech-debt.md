@@ -2,6 +2,7 @@
 summary: OutSystems Developer Cloud (ODC) Code Quality powered by Mentor analyzes apps for security, performance, and maintainability to reduce technical debt.
 tags:
   - Architecture
+  - Best Practices
   - Development lifecycle
   - Mentor
   - Performance

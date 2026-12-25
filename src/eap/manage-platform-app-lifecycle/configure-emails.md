@@ -2,6 +2,7 @@
 summary: Learn to configure and manage SMTP email settings in OutSystems Developer Cloud (ODC) for app stages.
 tags:
   - Authentication
+  - Authorization
   - OAuth
   - Private Gateway
   - Security

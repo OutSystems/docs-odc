@@ -8,8 +8,11 @@ figma: https://www.figma.com/design/r2zu8cQscEuqfT3j3sfTjm/Testing-Apps?node-id=
 tags:
   - Best Practices
   - CSS
+  - Front-End
   - Quality Assurance
   - Testing
+  - UI
+  - Web
 audience:
   - Front-end developer
   - Developer

@@ -14,11 +14,11 @@ audience:
   - Developer
   - Front-end developer
 tags:
+  - Authorization
   - Data Integrity
   - Front-End
   - Logic
   - Roles
-  - Screens
   - Security
   - Technical Debt
 outsystems-tools:
