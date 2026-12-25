@@ -2,7 +2,7 @@
 summary: Build a basic To Do list Web app in ODC using Mentor Web AI generation or the visual editor.
 tags:
   - 1-Click Publish
-  - Data
+  - AI
   - Data Model
   - Mentor Web
   - Screens

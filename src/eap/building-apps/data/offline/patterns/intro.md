@@ -1,6 +1,7 @@
 ---
 summary: Learn about common data synchronization patterns for mobile apps with OutSystems Developer Cloud (ODC), including sample modules for implementation.
 tags:
+  - Data
   - Data Synchronization
   - Mobile app
 locale: en-us

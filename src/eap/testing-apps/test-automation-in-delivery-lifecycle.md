@@ -8,6 +8,8 @@ figma:
 tags:
   - Agile
   - Development lifecycle
+  - IT Roles
+  - IT Teams
   - Lifecycle
   - Quality Assurance
   - Testing

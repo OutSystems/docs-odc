@@ -3,6 +3,7 @@ summary: Content Security Policy (CSP) on OutSystems Developer Cloud (ODC) prote
 tags:
   - iOS
   - Mobile app
+  - Native App
   - Security
   - Web
 guid: fb46979d-73a3-43ad-9c85-a6b96381c2a6

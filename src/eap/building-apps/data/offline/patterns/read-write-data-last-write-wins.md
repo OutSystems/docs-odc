@@ -2,9 +2,11 @@
 summary: Read/Write Data Last Write Wins pattern in ODC syncs offline mobile data using last-write-wins conflict resolution and auto-generated sync actions.
 tags:
   - Aggregates
+  - Data Integrity
   - Data Model
   - Data Synchronization
   - Entities
+  - Logic
   - Mobile app
 locale: en-us
 guid: e9dcceb5-b0e6-40de-a825-dfcda6d534e0

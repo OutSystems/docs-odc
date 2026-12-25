@@ -6,10 +6,12 @@ app_type: mobile apps, reactive web apps
 platform-version: odc
 figma:
 tags:
+  - Best Practices
   - Quality Assurance
   - Testing
   - UI
   - UI Patterns
+  - UX
   - Web
 audience:
   - Developer
