@@ -17,6 +17,7 @@ outsystems-tools:
   - odc studio
 coverage-type:
   - understand
+  - apply
 topic:
   - avoid-onsync-loop
   - complex-mobile-sync
