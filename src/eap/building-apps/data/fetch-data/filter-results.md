@@ -1,5 +1,5 @@
 ---
-summary: Explore how to filter query results in OutSystems Developer Cloud (ODC) by adding conditions to Aggregates.
+summary: OutSystems Developer Cloud (ODC) aggregate filters let you use Mentor Studio prompts or ODC Studio conditions to return matching records.
 tags:
   - Aggregates
   - AI

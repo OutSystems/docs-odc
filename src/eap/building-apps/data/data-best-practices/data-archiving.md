@@ -1,5 +1,5 @@
 ---
-summary: ODC data archiving best practices covering light and historical archiving strategies, control columns, Timer-based automation, and purging to maintain app performance.
+summary: ODC data archiving uses control columns, indexed archive storage, Timers, and purging to protect app performance.
 tags:
   - Best Practices
   - Data
