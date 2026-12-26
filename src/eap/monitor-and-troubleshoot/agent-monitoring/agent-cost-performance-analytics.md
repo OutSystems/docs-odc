@@ -1,7 +1,7 @@
 ---
 guid: edea80d1-274e-463b-9c64-c6a88cd5ac08
 locale: en-us
-summary: 'ODC agent performance analytics: view token consumption, P90 latency, and cost data for each agent in the OutSystems Developer Cloud Analytics console.'
+summary: ODC agent analytics shows token usage, P90 latency, and CallAgent node details for performance troubleshooting.
 figma:
 coverage-type:
   - understand
