@@ -19,7 +19,9 @@ outsystems-tools:
   - odc studio
   - odc portal
 audience:
+  - Architect
   - Developer
+  - Tech lead
 isautopublish: true
 ---
 
