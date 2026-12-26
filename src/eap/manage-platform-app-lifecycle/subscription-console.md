@@ -6,8 +6,11 @@ app_type: mobile apps, reactive web apps
 figma: https://www.figma.com/design/la33iciyGndnV5JRqR359g/Managing-OutSystems-platform-and-apps?node-id=5143-10
 platform-version: odc
 tags:
+  - Data
   - End-users
+  - Infrastructure
   - Monitoring
+  - Settings
 audience:
   - Platform administrator
 outsystems-tools:

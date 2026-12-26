@@ -4,6 +4,7 @@ tags:
   - Deploy
   - Events
   - Testing
+  - Triggers
   - Workflows
 locale: en-us
 guid: bf3e06e7-81ec-4d0c-bc77-00bb33dbe9ed

@@ -2,11 +2,9 @@
 summary: Explore how to create and customize a Bar Chart using OutSystems Developer Cloud (ODC).
 tags:
   - Front-End
-  - Mobile app
   - OutSystems UI
   - Screens
   - UI
-  - UI Patterns
   - Widgets
 locale: en-us
 guid: ee86596b-1473-4fe8-8da5-1e65352a0997
