@@ -2,7 +2,6 @@
 summary: 'OutSystems Developer Cloud (ODC) Pie Chart: add the widget, configure labeled data points, show values, and remove the legend.'
 tags:
   - Front-End
-  - Mobile app
   - OutSystems UI
   - Screens
   - UI

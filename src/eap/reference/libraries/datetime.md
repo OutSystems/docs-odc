@@ -2,6 +2,7 @@
 summary: Explore date and time manipulation features in OutSystems Developer Cloud (ODC) with the DateTime library's comprehensive actions.
 tags:
   - Libraries
+  - Logic
 locale: en-us
 guid: 9da728fe-ebdc-4114-af34-1ef4d2265e19
 app_type: mobile apps, reactive web apps

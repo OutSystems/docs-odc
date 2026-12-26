@@ -1,10 +1,10 @@
 ---
 summary: 'Column Chart widget in OutSystems Developer Cloud (ODC): add data points, configure SeriesName, and show data labels.'
 tags:
+  - Data
   - Front-End
   - OutSystems UI
   - UI
-  - UI Patterns
   - Widgets
 locale: en-us
 guid: 8651448f-4ebe-47c6-8d2e-676f33a830b0

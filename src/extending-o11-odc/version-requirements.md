@@ -14,10 +14,13 @@ audience:
   - Platform administrator
   - Tech lead
 tags:
+  - Authentication
   - Data
+  - External Authentication
   - Infrastructure
   - Logic
   - Platform Server
+  - SQL
 outsystems-tools:
   - platform server
   - lifetime
