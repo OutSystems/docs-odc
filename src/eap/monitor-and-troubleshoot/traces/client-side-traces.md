@@ -1,5 +1,5 @@
 ---
-summary: OutSystems Developer Cloud(ODC) features client-side traces to monitor client-side elements
+summary: ODC client-side traces help you enable tracing, interpret spans, and work within batch and rate limits.
 tags:
   - Debugging
   - Front-End
