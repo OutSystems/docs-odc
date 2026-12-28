@@ -45,11 +45,11 @@ OutSystems provides a demo app to help you learn how to use this plugin. Install
 * Use a predefined UI block
 * Create a settings page
 
-![Main screen of the Barcode Sample App demonstrating the user interface for scanning codes](images/sample-app-main.png "Demo App Main Screen")
+![Main screen of the Barcode Sample App demonstrating the user interface for scanning codes](images/sample-app-main-sa.png "Demo App Main Screen")
 
 Here is the settings screen:
 
-![Settings screen of the Barcode Sample App showing customizable options for scanning](images/sample-app-settings.png "Demo App Settings Screen")
+![Settings screen of the Barcode Sample App showing customizable options for scanning](images/sample-app-settings-sa.png "Demo App Settings Screen")
 
 ## Creating a user interface
 
@@ -129,6 +129,7 @@ Here is the list of parameters you can use in the plugin actions.
 | **ScannerFPS** | **Only applies to PWA/Web**. A direct mapping to HTML5Qr-Code `fps`. This number represents the number of frames per second the scanner reads and thus scans a code. Values over (and including) 1000 are not recommended as they will break the app. |
 | **AndroidScanningLibrary** | **Only applies to Android**. Defines which Android library to use when scanning - ML Kit or ZXing. |
 | **AccessibilityLabels** | **Doesn't apply to PWA/Web**. Sets the accessibility labels (alternative text) that screen readers announce for the scanner's Cancel and Torch buttons. It's a structure with the attributes **CancelButton**, **TorchButtonOn** (used while the torch is on), and **TorchButtonOff** (used while the torch is off). Any attribute left empty means no label is set for that button, keeping the default behavior. |
+| **VibrateOnScan** | **Doesn't apply to PWA/Web**. Available from plugin version 2.3.0. If set to True, the device vibrates when the plugin recognizes a code and when the user turns on the scan button. The default is False. On iOS, this parameter only has an effect in apps built with Swift Package Manager. |
 
 The Barcode Plugin is dual-stack, as it uses a Cordova plugin for Cordova apps, and a Capacitor plugin for Capacitor apps. For more information check[cordova-outsystems-barcode](https://github.com/OutSystems/cordova-outsystems-barcode) and [capacitor-barcode-scanner](https://github.com/ionic-team/capacitor-barcode-scanner).
 
