@@ -1,20 +1,22 @@
 ---
-summary: Learn about advanced data synchronization and conflict detection in OutSystems Developer Cloud (ODC) for mobile apps, ensuring data integrity across offline scenarios.
+summary: OutSystems Developer Cloud (ODC) read/write offline sync detects conflicting edits with OnSync and ServerDataSync logic for mobile apps.
 tags:
   - Aggregates
-  - Data
   - Data Integrity
   - Data Model
   - Data Synchronization
   - Entities
   - Logic
+  - Mobile app
 locale: en-us
 guid: a1693cc0-c406-4769-8dc9-2bbb6b790b33
 app_type: mobile apps
 platform-version: odc
 figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id=7910-1077
 audience:
+  - Architect
   - Developer
+  - Tech lead
 outsystems-tools:
   - odc studio
 coverage-type:
@@ -22,6 +24,7 @@ coverage-type:
   - apply
 topic:
   - conflict-detection-sync-pattern
+isautopublish: true
 ---
 
 # Read-Write data with conflict detection synchronization pattern
@@ -41,23 +44,23 @@ Use this data synchronization pattern for advanced scenarios where multiple user
 
 Here’s an overview of the Read/Write Data with Conflict Detection pattern:
 
-1. ![Icon representing a client in the Read/Write Data with Conflict Detection pattern](images/icon-client.png "Client Icon") Checks if there are unsolved conflicts. If conflicts exist, the client aborts the synchronization and reports the conflicts pending resolution.
+1. ![Icon representing a client in the Read/Write Data with Conflict Detection pattern](images/icon-client-odcs.png "Client Synchronization Icon") Checks if there are unsolved conflicts. If conflicts exist, the client aborts the synchronization and reports the conflicts pending resolution.
 
-1. ![Icon representing a client in the Read/Write Data with Conflict Detection pattern](images/icon-client.png "Client Icon") Sends local storage data modified by the app back to the server.
+1. ![Icon representing a client in the Read/Write Data with Conflict Detection pattern](images/icon-client-odcs.png "Client Synchronization Icon") Sends local storage data modified by the app back to the server.
 
-1. ![Icon representing a server in the Read/Write Data with Conflict Detection pattern](images/icon-server.png "Server Icon") Checks for conflicting changes performed in the database.
+1. ![Icon representing a server in the Read/Write Data with Conflict Detection pattern](images/icon-server-odcs.png "Server Synchronization Icon") Checks for conflicting changes performed in the database.
 
-1. ![Icon representing a server in the Read/Write Data with Conflict Detection pattern](images/icon-server.png "Server Icon") Adds the records to the list of conflicts if it conflicts with client data.
+1. ![Icon representing a server in the Read/Write Data with Conflict Detection pattern](images/icon-server-odcs.png "Server Synchronization Icon") Adds the records to the list of conflicts if it conflicts with client data.
 
-1. ![Icon representing a server in the Read/Write Data with Conflict Detection pattern](images/icon-server.png "Server Icon") Updates database records in the absence of conflicts.
+1. ![Icon representing a server in the Read/Write Data with Conflict Detection pattern](images/icon-server-odcs.png "Server Synchronization Icon") Updates database records in the absence of conflicts.
 
-1. ![Icon representing a server in the Read/Write Data with Conflict Detection pattern](images/icon-server.png "Server Icon") Sends updated database data and the list of conflicting changes.
+1. ![Icon representing a server in the Read/Write Data with Conflict Detection pattern](images/icon-server-odcs.png "Server Synchronization Icon") Sends updated database data and the list of conflicting changes.
 
-1. ![Icon representing a client in the Read/Write Data with Conflict Detection pattern](images/icon-client.png "Client Icon") Checks for conflicts. If conflicts exist, registers conflicts and updates local storage with the non-conflicting records. If no conflicts exist, deletes and recreates data in the local storage with the data received from the server.
+1. ![Icon representing a client in the Read/Write Data with Conflict Detection pattern](images/icon-client-odcs.png "Client Synchronization Icon") Checks for conflicts. If conflicts exist, registers conflicts and updates local storage with the non-conflicting records. If no conflicts exist, deletes and recreates data in the local storage with the data received from the server.
 
-1. ![Icon representing a client in the Read/Write Data with Conflict Detection pattern](images/icon-client.png "Client Icon") Updates last sync timestamp in local storage.
+1. ![Icon representing a client in the Read/Write Data with Conflict Detection pattern](images/icon-client-odcs.png "Client Synchronization Icon") Updates last sync timestamp in local storage.
 
-1. ![Icon representing a client in the Read/Write Data with Conflict Detection pattern](images/icon-client.png "Client Icon") Reports pending conflicts to the end user if applicable.
+1. ![Icon representing a client in the Read/Write Data with Conflict Detection pattern](images/icon-client-odcs.png "Client Synchronization Icon") Reports pending conflicts to the end user if applicable.
 
 You must implement a mechanism, either automatic or manual, to resolve detected conflicts. For example, you can present the client and server versions of the records side by side and allow the user to select which version to keep.
 

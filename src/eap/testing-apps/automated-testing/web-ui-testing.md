@@ -1,5 +1,5 @@
 ---
-summary: Explore Web UI testing techniques, automation challenges, and design patterns in ODC.
+summary: OutSystems Developer Cloud (ODC) web UI testing covers exploratory testing and Page Object Model patterns for maintainable automation.
 guid: 8C5E9877-F5FA-49FE-AEC0-A2A557DC0FBD
 locale: en-us
 app_type: mobile apps, reactive web apps
@@ -8,10 +8,10 @@ figma:
 tags:
   - Best Practices
   - Quality Assurance
+  - Templates
   - Testing
   - UI
   - UI Patterns
-  - UX
   - Web
 audience:
   - Developer
@@ -24,6 +24,7 @@ topic:
   - page-object-model
   - selenium-locators
   - testing-pyramid
+isautopublish: true
 ---
 
 # Web UI testing
@@ -60,7 +61,7 @@ Building a proper UI test framework is essential for both maintainability and sc
 
 From the many automation design patterns for UI testing, we will focus on the Page Object Model pattern for UI test design. It's important to consider that depending on the testing tool you choose, you may not be able to apply this pattern. For instance, Ghost Inspector® doesn't allow it. If you're going to have a lot of UI tests to manage, choose a tool that enables this pattern, for example, Tricentis Tosca® or Katalon Studio®, but there are many others.
 
-### Page Object Model (POM)
+### Page object model (p.o.m.)
 
 For the test framework, begin by defining proper page objects. As we're talking about UI, these pages are basically your test objects. There is no recipe for this; it all depends on the application you need to test.
 
@@ -104,6 +105,6 @@ Then, you would set up data files with the possible user types. By applying the 
 
 When it's possible to use templates, you can really improve your test framework maintainability because you can easily update your template with whatever changes are required and just re-instantiate your multiple test cases. All test scenarios are updated with the required changes.
 
-### Test Data Quality
+### Test data quality
 
 We include this topic because it is also an important subject regarding UI testing that shouldn't be underestimated. Always take into account the data quality for your tests. For instance, can tests be run with random seeded data? Or should they use data that is close to production for your integrity checks?

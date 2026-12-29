@@ -52,13 +52,18 @@ Don't include personally identifiable information (PII) such as real names, emai
 
 ## Prompt logging {#prompt-logging}
 
-OutSystems logs the prompts you submit to Mentor for internal purposes: to audit agentic development activity and improve the service.
+OutSystems logs the prompts you submit to Mentor to audit agentic development activity and improve the service. Organization administrators can retrieve and export the logged prompts of their organization through an API, for example to answer an audit.
 
 * **Scope.** Prompt logging applies at the tenant level and is on by default. The tenant setting governs every portfolio and stage.
 * **Logged data.** Mentor records each prompt you submit, in every product surface where you use Mentor, such as Mentor Studio. Each record includes the prompt text, the text and images in any file you attach to the prompt, a timestamp, the source surface, and the affected asset when the prompt changes one. For what to avoid in your prompts and attached files, refer to [Data privacy and isolation](#data-privacy).
-* **Access.** OutSystems may access prompt logs internally for auditing and service improvement.
+* **OutSystems access.** OutSystems may access prompt logs internally for auditing and service improvement.
+* **Organization access.** A user or API client that holds the **Access chat history** permission reads the logged prompts of every developer in the organization through the Mentor chat history API, including the files attached to them. The permission applies to the whole organization, and the API is read-only.
+* **Retrieved data.** The API lists the Mentor sessions of the organization with the developer and the status of each session. It returns the prompts of a session in order, and it downloads the files attached to them. A session that a developer archives stays in the results with an archived status.
+* **Audit of access.** The platform records each read of a session's prompts and each file download in the audit trail before the API returns the content. The platform also records a failed or denied attempt to read prompts or download a file. If the platform can't record a request, the API returns no content.
 
 Prompt logs persist for auditing even when the Mentor interface discards your conversation. For example, if you close your browser during a Mentor Web session, Mentor discards the conversation and blueprint, and the prompts you submitted remain logged.
+
+To export the Mentor prompt history of your organization, refer to [Export Mentor prompt history](../reference/apis/public-rest-apis/export-mentor-chat-history.md). To call the API, refer to [Getting started with the ODC REST APIs](../reference/apis/public-rest-apis/getting-started.md). For the audit events, refer to [Audit trail](../monitor-and-troubleshoot/audit-trail/audit-trail.md). For the errors the API returns, refer to [Context Service errors](../../error/ctxs/context-service-errors.md).
 
 ## Guardrails and content filtering {#guardrails-filtering}
 

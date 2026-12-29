@@ -1,6 +1,7 @@
 ---
 summary: ODC data archiving uses control columns, indexed archive storage, Timers, and purging to protect app performance.
 tags:
+  - Asynchronous Processes
   - Best Practices
   - Data
   - Entities
@@ -13,11 +14,13 @@ app_type: mobile apps, reactive web apps
 platform-version: odc
 figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id=5969-644
 coverage-type:
+  - apply
   - evaluate
 audience:
+  - Architect
+  - Developer
   - Platform administrator
   - Tech lead
-  - Architect
 outsystems-tools:
   - odc studio
   - mentor studio

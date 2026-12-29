@@ -23,6 +23,7 @@ coverage-type:
 topic:
   - generate-rw-sync-action
   - last-write-wins-pattern
+isautopublish: true
 ---
 
 # Read-Write data last Write wins synchronization pattern
@@ -42,13 +43,13 @@ Use this data synchronization pattern for mobile apps where it is unlikely for m
 
 Here’s an overview of the Read/Write Data Last Write Wins pattern:
 
-1. ![Icon representing a mobile client in the Read/Write Data Last Write Wins pattern](images/icon-client.png "Client Icon") Sends local storage data modified by the app back to the server.
+1. ![Icon representing a mobile client in the Read/Write Data Last Write Wins pattern](images/icon-client-odcs.png "Mobile Client") Sends local storage data modified by the app back to the server.
 
-1. ![Icon representing a server in the Read/Write Data Last Write Wins pattern](images/icon-server.png "Server Icon") Updates database data with the one sent from local storage.
+1. ![Icon representing a server in the Read/Write Data Last Write Wins pattern](images/icon-server-odcs.png "Server") Updates database data with the one sent from local storage.
 
-1. ![Icon representing a server in the Read/Write Data Last Write Wins pattern](images/icon-server.png "Server Icon") Sends updated database data.
+1. ![Icon representing a server in the Read/Write Data Last Write Wins pattern](images/icon-server-odcs.png "Server") Sends updated database data.
 
-1. ![Icon representing a mobile client in the Read/Write Data Last Write Wins pattern](images/icon-client.png "Client Icon") Deletes and recreates data in the local storage with the data received from the server.
+1. ![Icon representing a mobile client in the Read/Write Data Last Write Wins pattern](images/icon-client-odcs.png "Mobile Client") Deletes and recreates data in the local storage with the data received from the server.
 
 Explore the Forge component [Offline Data Sync Patterns - R/W Last Wins](https://www.outsystems.com/forge/component-overview/16954/offline-data-sync-patterns-r-w-last-wins-odc), which uses companies as an example for data synchronization and examine the logic in your environment. The following sections explain how to automatically generate this synchronization pattern and provide detailed descriptions of the data model and logic used in the component.
 
@@ -62,7 +63,7 @@ To automatically generate the logic needed to implement this pattern for an enti
 
     This option is only available if the local entity is linked to the database entity (with the ID as a foreign key to the database entity). This happens if you create local entities by right-clicking on **Local Storage** and choosing **Add Entity from Database...**
 
-![Screenshot of the Read/Write Data Last Write Wins pattern accelerator in Service Studio](images/read-write-data-last-write-wins-accelerator-odcs.png "Read/Write Data Last Write Wins Accelerator")
+![Screenshot of the Read/Write Data Last Write Wins pattern accelerator in ODC Studio](images/read-write-data-last-write-wins-accelerator-odcs.png "Read/Write Data Last Write Wins Accelerator")
 
 This creates the actions needed to implement the Read/Write synchronization pattern:
 

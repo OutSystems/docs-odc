@@ -15,6 +15,7 @@ platform-version: odc
 figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id=7908-1062
 audience:
   - Developer
+  - Front-end developer
 outsystems-tools:
   - odc studio
 coverage-type:
@@ -22,6 +23,7 @@ coverage-type:
   - apply
 topic:
   - one-to-many-sync-pattern
+isautopublish: true
 ---
 
 # Read-Write data one-to-many synchronization pattern
@@ -41,10 +43,10 @@ Use this data synchronization pattern for mobile apps with entities that follow 
 
 Here’s an overview of the Read/Write Data One-to-Many pattern:
 
-1. ![Icon representing the client in data synchronization](images/icon-client.png "Client Icon") The client sends modified local storage data to the server.
-1. ![Icon representing the server in data synchronization](images/icon-server.png "Server Icon") The server updates the database with the data from local storage, ensuring the relationship between the master and detail entities is maintained. For example, a dictionary can track the IDs of local records and their corresponding server records.
-1. ![Icon representing the server in data synchronization](images/icon-server.png "Server Icon") The server sends updated database data to the client.
-1. ![Icon representing the client in data synchronization](images/icon-client.png "Client Icon") The client deletes and recreates local storage data with the server data.
+1. ![Icon representing the client in data synchronization](images/icon-client-odcs.png "Client Icon") The client sends modified local storage data to the server.
+1. ![Icon representing the server in data synchronization](images/icon-server-odcs.png "Server Icon") The server updates the database with the data from local storage, ensuring the relationship between the master and detail entities is maintained. For example, a dictionary can track the IDs of local records and their corresponding server records.
+1. ![Icon representing the server in data synchronization](images/icon-server-odcs.png "Server Icon") The server sends updated database data to the client.
+1. ![Icon representing the client in data synchronization](images/icon-client-odcs.png "Client Icon") The client deletes and recreates local storage data with the server data.
 
 ## About the mapping
 
@@ -74,7 +76,7 @@ The application logic must update the metadata attributes `IsFromServer`, `IsMod
 
 Here’s how the `OnSync` client action works:
 
-![Flowchart illustrating the logic of the OnSync client action in the data synchronization pattern](images/read-write-data-one-to-many-OnSync-odcs.png "OnSync Logic Flow")
+![Flowchart illustrating the logic of the OnSync client action in the data synchronization pattern](images/read-write-data-one-to-many-onsync-odcs.png "OnSync Logic Flow")
 
 1. Obtain the list of locally added, updated, and deleted `Company` records.
 1. Obtain the list of locally added, updated, and deleted `Contact` records.

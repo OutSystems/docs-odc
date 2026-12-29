@@ -1,5 +1,5 @@
 ---
-summary: Common errors when performing 1-Click Publish
+summary: 'ODC 1-Click Publish build errors: use error codes to identify causes, impacts, and recommended fixes.'
 tags:
   - 1-Click Publish
   - Debugging
@@ -19,8 +19,9 @@ coverage-type:
   - unblock
 topic:
   - 1-click-publish-errors
+isautopublish: true
 ---
 
-# Build Errors
+# Build errors
 
 These errors are related to the OutSystems Developer Cloud (ODC) [1-Click Publish service](https://success.outsystems.com/documentation/outsystems_developer_cloud/deploying_assets/understanding_1_click_publish/). Use the error code to locate the error message. Then use the information provided to understand the cause and impact. To fix the error, please follow the recommended action.

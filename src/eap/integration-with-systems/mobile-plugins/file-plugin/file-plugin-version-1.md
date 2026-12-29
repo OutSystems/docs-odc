@@ -1,5 +1,5 @@
 ---
-summary: Explore file management capabilities in mobile apps using the File Plugin on OutSystems Developer Cloud (ODC).
+summary: ODC File Plugin v1 lets you save, read, list, and delete files using binary data and storage types.
 tags:
   - Cordova
   - File Storage
@@ -13,6 +13,7 @@ figma: https://www.figma.com/design/6G4tyYswfWPn5uJPDlBpvp/Building-apps?node-id
 platform-version: odc
 audience:
   - Developer
+  - Front-end developer
 outsystems-tools:
   - odc studio
   - forge
@@ -23,9 +24,10 @@ topic:
   - binary-data-actions
   - file-plugin-actions
   - using-cordova-plugins
+isautopublish: true
 ---
 
-# File Plugin version 1
+# File plugin version 1
 
 <div class="info" markdown="1">
 

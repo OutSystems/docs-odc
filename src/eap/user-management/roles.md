@@ -167,6 +167,7 @@ Some permissions are automatically inherited by others to ensure consistent beha
 | Asset management | Delete | Users can delete assets. | Organization <br/> Team <br/> Asset |
 | Asset management | **Share elements** | Users can manage the sharing rules over all shareable elements of assets. | Organization <br/> Asset |
 | Mentor | Use | Users can use Mentor to generate or edit assets. | Organization |
+| Mentor | Access chat history | Users can access and export the Mentor prompts of all developers in the organization, including attached files. | Organization |
 | Portfolio management | Manage portfolio | Users can rename a portfolio and reorder its stages. | Organization |
 | Portfolio management | Manage stage | Users can rename a stage within a portfolio. Necessary to configure self-hosted stages. | Organization |
 | Portfolio management | View stage | Users can view a given stage. | Organization |

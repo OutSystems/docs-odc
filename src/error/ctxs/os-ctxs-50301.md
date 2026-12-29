@@ -28,11 +28,11 @@ Service is not ready to handle requests.
 
 ## Cause
 
-The Context Service isn't ready to handle requests. Common reasons are startup, scaling, or a temporary outage.
+The Context Service or one of its data stores isn't available. Common reasons are startup, scaling, or a temporary outage. For the Mentor chat history API, the session index or the file storage is unavailable.
 
 ## Impact
 
-No requests complete until the service returns to a ready state.
+Requests don't complete until the service and its data stores are available again.
 
 ## Recommended action
 

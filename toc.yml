@@ -1099,6 +1099,7 @@
         - href: eap/reference/apis/code-quality-api-v1.md
         - href: eap/reference/apis/external-library-generation-api-v1.md
         - href: eap/reference/apis/knowledge-base-v1.md
+        - href: eap/reference/apis/mentor-chat-history-v1.md
         - href: eap/reference/apis/subscription-v1.md 
 
 - href: eap/reference/apis/public-rest-apis/use-cases.md
@@ -1131,6 +1132,7 @@
         - href: eap/reference/apis/public-rest-apis/ci-cd-apis-use-cases/release-library.md
         - href: eap/reference/apis/public-rest-apis/ci-cd-apis-use-cases/automate-hotfix.md
     - href: eap/reference/apis/public-rest-apis/upload-external-library-api.md
+    - href: eap/reference/apis/public-rest-apis/export-mentor-chat-history.md
 
 # Reference
 - href: eap/reference/intro.md
@@ -1317,14 +1319,19 @@
     - href: error/ctxs/context-service-errors.md
     - topics:
         - href: error/ctxs/os-ctxs-40001.md
+        - href: error/ctxs/os-ctxs-40101.md
         - href: error/ctxs/os-ctxs-40301.md
         - href: error/ctxs/os-ctxs-40302.md
         - href: error/ctxs/os-ctxs-40303.md
+        - href: error/ctxs/os-ctxs-40304.md
         - href: error/ctxs/os-ctxs-40401.md
         - href: error/ctxs/os-ctxs-40501.md
         - href: error/ctxs/os-ctxs-40801.md
         - href: error/ctxs/os-ctxs-42201.md
+        - href: error/ctxs/os-ctxs-42901.md
         - href: error/ctxs/os-ctxs-50001.md
+        - href: error/ctxs/os-ctxs-50003.md
+        - href: error/ctxs/os-ctxs-50101.md
         - href: error/ctxs/os-ctxs-50201.md
         - href: error/ctxs/os-ctxs-50202.md
         - href: error/ctxs/os-ctxs-50301.md

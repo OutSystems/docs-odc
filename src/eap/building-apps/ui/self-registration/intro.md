@@ -21,8 +21,10 @@ outsystems-tools:
   - forge
 coverage-type:
   - understand
+  - apply
 topic:
   - self-registration-flow-overview
+isautopublish: true
 ---
 
 # Self-registration flow

@@ -23,6 +23,7 @@ coverage-type:
   - apply
 topic:
   - read-only-sync-pattern
+isautopublish: true
 ---
 
 # Read-Only data optimized synchronization pattern
@@ -41,11 +42,11 @@ Use this data synchronization pattern for mobile apps where users only need to r
 
 The following is an overview of the Read-Only data optimized pattern logic:
 
-1. ![Icon representing a client device in the Read-Only Data Optimized pattern](images/icon-client.png "Client Icon") Invokes server to get data.
+1. ![Icon representing a client device in the Read-Only Data Optimized pattern](images/icon-client-odcs.png "Client Device") Invokes server to get data.
 
-1. ![Icon representing a server in the Read-Only Data Optimized pattern](images/icon-server.png "Server Icon") Returns database data.
+1. ![Icon representing a server in the Read-Only Data Optimized pattern](images/icon-server-odcs.png "Server") Returns database data.
 
-1. ![Icon representing a client device in the Read-Only Data Optimized pattern](images/icon-client.png "Client Icon") Deletes and recreates data in the local storage with the data received from the server.
+1. ![Icon representing a client device in the Read-Only Data Optimized pattern](images/icon-client-odcs.png "Client Device") Deletes and recreates data in the local storage with the data received from the server.
 
 Explore the Forge component [Offline Data Sync Patterns - Read Only Optimized](https://www.outsystems.com/forge/component-overview/16956/offline-data-sync-patterns-read-only-optimized-odc), which uses companies as an example for data synchronization tand examine the logic in your environment. The following sections explain the component's data model and logic.
 

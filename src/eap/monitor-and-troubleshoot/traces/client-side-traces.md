@@ -22,6 +22,7 @@ outsystems-tools:
 coverage-type:
   - understand
   - apply
+  - unblock
 topic:
   - client-side-trace-behavior
   - enable-client-side-traces

@@ -1,10 +1,13 @@
 ---
 summary: Understand the changes in Camera Plugin 2.0.0 in OutSystems Developer Cloud (ODC), and how to migrate to it from older versions.
 tags:
+  - Blocks
   - Capacitor
   - Cordova
   - Mobile app
   - Plugins
+  - Testing
+  - Troubleshooting
 locale: en-us
 guid: 1eeb15f4-2028-4518-bd95-54822abb0026
 app_type: mobile apps
@@ -17,6 +20,7 @@ outsystems-tools:
 coverage-type:
   - remember
   - apply
+  - unblock
 topic:
   - handle-takephoto-migration-errors
   - migrate-camera-actions-blocks

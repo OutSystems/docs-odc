@@ -1,8 +1,9 @@
 ---
-summary: Reference for OutSystems Developer Cloud (ODC) Context Service errors (OS-CTXS) returned when the agent in an MCP host queries the Enterprise Context Graph.
+summary: Reference for OutSystems Developer Cloud (ODC) Context Service errors (OS-CTXS) returned when the agent in an MCP host queries the Enterprise Context Graph, or when you call the Mentor chat history API.
 tags:
-  - AI
   - Agentic
+  - AI
+  - Mentor
   - Troubleshooting
 guid: fb418a18-5113-473a-b3c7-e5bf0457e5f0
 locale: en-us
@@ -21,9 +22,11 @@ topic:
   - context-service-errors
 ---
 
-# Context Service errors
+# Context service errors
 
 The Context Service powers tenant-wide discovery and semantic search across the Enterprise Context Graph. It backs the context tools that the OutSystems MCP server exposes to the agent in your MCP host. Your MCP host is the AI application you work in, such as Claude Code, Cursor, or Kiro. The agent uses these tools to find apps, entities, and integrations across an ODC tenant, and the OutSystems MCP server sends the matching requests to the Context Service. Errors in the `OS-CTXS` family surface in your MCP host when one of those requests fails.
+
+The Context Service also serves the Mentor chat history API, which organization administrators use to retrieve and export the Mentor prompts in their organization. When a request to that API fails, the response body carries the `OS-CTXS` code in its `errorCode` field.
 
 Several codes in this family signal failures inside the Context Service or its upstream dependencies that you can't resolve directly. The reference exists so you can match the code to a cause, take the corrective action when one is available, and include the exact code when you contact OutSystems Support.
 

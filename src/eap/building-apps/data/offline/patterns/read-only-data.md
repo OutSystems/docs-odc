@@ -1,8 +1,11 @@
 ---
 summary: Read-Only Data sync pattern in OutSystems Developer Cloud (ODC) downloads server data to device local storage without propagating device changes back.
 tags:
+  - Data
+  - Data Model
   - Data Synchronization
-  - Forge
+  - Entities
+  - Logic
   - Mobile app
 locale: en-us
 guid: abd5db07-779e-4597-9158-5ac68de2bae4
@@ -21,6 +24,7 @@ coverage-type:
 topic:
   - basic-read-only-sync
   - generate-sync-action
+isautopublish: true
 ---
 
 # Read-Only data synchronization pattern
@@ -39,11 +43,11 @@ Use this data synchronization pattern for mobile apps where users only need to r
 
 Here’s an overview of the Read-Only Data pattern logic:
 
-1. ![Icon representing the client in the data synchronization process](images/icon-client.png "Client Icon") Invokes server to get data.
+1. ![Icon representing the client in the data synchronization process](images/icon-client-odcs.png "Client in Data Synchronization Process") Invokes server to get data.
 
-1. ![Icon representing the server in the data synchronization process](images/icon-server.png "Server Icon") Returns database data.
+1. ![Icon representing the server in the data synchronization process](images/icon-server-odcs.png "Server in Data Synchronization Process") Returns database data.
 
-1. ![Icon representing the client in the data synchronization process](images/icon-client.png "Client Icon") Deletes and recreates data in the local storage with the data received from the server.
+1. ![Icon representing the client in the data synchronization process](images/icon-client-odcs.png "Client in Data Synchronization Process") Deletes and recreates data in the local storage with the data received from the server.
 
 <div class="info" markdown="1">
 
@@ -63,7 +67,7 @@ To automatically generate the logic needed to implement this pattern for an enti
 
     This option is only available if the local entity is linked to the database entity (with the ID as a foreign key to the database entity). This happens if you create local entities by right-clicking on **Local Storage** and choosing **Add Entity from Database...**
 
-    ![Screenshot of the option to create a Read-Only Data synchronization action in Service Studio](images/read-only-data-accelerator-odcs.png "Create Action to Sync Data (Read-Only)")
+    ![Screenshot of the option to create a Read-Only Data synchronization action in ODC Studio](images/read-only-data-accelerator-odcs.png "Create Read-Only Sync Action")
 
 This creates the actions needed to implement the Read-Only synchronization pattern:
 

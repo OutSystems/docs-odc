@@ -274,6 +274,18 @@ ODC tracks the following native mobile build and configuration actions:
 
 * Upload package to store
 
+### Mentor prompt history access
+
+Track who reads developers' Mentor prompts and downloads their attached files through the Mentor chat history API.
+
+* ReadMentorTranscript
+
+* DownloadMentorAttachment
+
+When an API client calls the API, the **Performed by** column is empty. The **Message** column contains the client ID of the API client and the ID of the session or file that the request accessed. The **Scope** is **Organization**. The **Entity type** is `ContextSession` for a read of a session's prompts and `ContextAttachment` for an attachment download.
+
+The audit trail also records a failed or denied attempt to read the prompts of a session or download an attachment, for example a request for a session that doesn't exist. The record has the status **Failure**. Listing sessions returns no prompts or files, and the audit trail doesn't record it. For more information, refer to [Audit of Mentor prompt history access](../../reference/apis/public-rest-apis/export-mentor-chat-history.md#audit-of-mentor-chat-history-access).
+
 ### OutSystems 11 configuration management
 
 Track changes to your configurations for [O11 and ODC platform interoperability](https://www.outsystems.com/tk/redirect?g=6d794961-6191-4e75-a22d-45b8f8b411e3).

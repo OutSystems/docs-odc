@@ -28,7 +28,10 @@ Resource not found.
 
 ## Cause
 
-The Context Service couldn't find a resource that matches the request. Common reasons are a stale or incorrect identifier, a resource that lives in a different stage, or a resource that no longer exists.
+The Context Service couldn't find a resource that matches the request. The reason depends on what sent the request:
+
+* **Agent in an MCP host**: Common reasons are a stale or incorrect identifier, a resource that lives in a different stage, or a resource that no longer exists.
+* **Mentor chat history API**: The session or attachment ID doesn't exist in your tenant, or the attachment doesn't belong to the session in the request path.
 
 ## Impact
 
@@ -36,4 +39,9 @@ The Context Service returned no data for the request.
 
 ## Recommended action
 
-Verify the resource identifier in your prompt. Confirm the resource exists in the stage you're targeting. If the identifier is correct and the resource exists, create a case with [OutSystems Support](https://www.outsystems.com/support/portal/open-support-case?ErrorCode=OS-CTXS-40401).
+The action depends on what sent the request:
+
+* **Agent in an MCP host**: Verify the resource identifier in your prompt. Confirm the resource exists in the stage you're targeting.
+* **Mentor chat history API**: Compare the IDs in the request path with the IDs in the session list and the session's prompts.
+
+If the identifier is correct and the resource exists, create a case with [OutSystems Support](https://www.outsystems.com/support/portal/open-support-case?ErrorCode=OS-CTXS-40401).

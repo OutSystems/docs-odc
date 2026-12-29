@@ -1,5 +1,5 @@
 ---
-summary: Explore test automation integration in the development lifecycle with ODC, emphasizing team roles and effective acceptance criteria.
+summary: Test automation in the delivery lifecycle uses three-amigos collaboration and Given-When-Then acceptance criteria to align teams and reduce rework.
 locale: en-us
 guid: C450EB0E-75B8-433E-ADBC-38ED135F102D
 app_type: mobile apps, reactive web apps
@@ -14,7 +14,10 @@ tags:
   - Quality Assurance
   - Testing
 audience:
+  - Business analyst
   - Developer
+  - Product owner
+  - Tech lead
 outsystems-tools:
   - none
 coverage-type:
@@ -24,13 +27,14 @@ topic:
   - gherkin-functional-criteria
   - team-automation-roles
   - three-amigos-discussion
+isautopublish: true
 ---
 
-# Test Automation in the Delivery Lifecycle
+# Test automation in the delivery lifecycle
 
 Introducing automated testing as part of the development-and-release lifecycles can mean changes in the way the application are developed and delivered. Some of these changes come from DevOps culture, which incorporates vertical teams. Vertical teams participate from the point of the business idea through to application deployment and monitoring in production. Tasks in the release cycle are automated to accelerate lead times.
 
-## Putting a Team Together
+## Putting a team together
 
 Because teams are responsible for the entire application lifecycle, there are no longer individualized roles such as  Product Owner (PO), Business Analyst (BA), Development (DEV), Quality Assurance (QA),or Operations. Instead, there will be a single Product team responsible for every aspect related to all applications under its domain. This team has at least one member for each role just described, but all members work together in each aspect to build the application with quality, deliver it to production as soon as possible, and maintain it.
 
@@ -40,7 +44,7 @@ We're not saying that the QA role is the only role responsible for everything re
 
 What we're saying is that you must bring Testing and QA processes to the table from the very beginning, as soon as the user story definition/drill down starts. The effective communication between every team member ensures that your business objectives keep aligned.
 
-## The Three Roles Involved in the Process
+## The three roles involved in the process
 
 If you don't team up the way we just proposed, the following workflow is what usually happens.The PO or BA adds the acceptance criteria when they first write the user story and hands it over to developers.
 
@@ -56,7 +60,7 @@ Those discussions should happen during the backlog refinement sessions, where th
 
 It is important to define testing as a detail of the user story rather than leaving it till the end of the meeting. Not foregrounding testing makes it a second-tier concern that doesn't get the attention it deserves.
 
-## Top-Notch Acceptance Criteria
+## Top-notch acceptance criteria
 
 Writing top-notch acceptance criteria is one of the keys for effective software delivery. Acceptance criteria specifies rules for a given user story and requires them in t evaluating the code produced by your DEV team.
 
@@ -87,13 +91,13 @@ This example does not contain any technical information related to technologies,
 
 Remember that. Really. It facilitates discussions with the business user by making it independent of the technical solution. The scenario is still valid even if refactoring is done in the future, and focuses on what really matters — the behavior.
 
-Notice as well that there are no IFs or ORs in the example. A test scenario must be clear and explicit and have no conditional logic written in its definition. If you feel the need to add an IF or OR anywhere, then what you actually have is a new scenario, and as such you should write a separate test scenario to validate it.
+Notice as well that there are no `IFs` or `ORs` in the example. A test scenario must be clear and explicit and have no conditional logic written in its definition. If you feel the need to add an `IF` or `OR` anywhere, then what you actually have is a new scenario, and as such you should write a separate test scenario to validate it.
 
-### A Few Too Many
+### A few too many
 
 After writing the acceptance criteria, maybe the user story will end up having too many scenarios. Well, odds are that you can break it up into multiple user stories. So, split it up and make sure that each user story stands for the smallest deliverable unit of business value.
 
-### Definition of Ready/Definition of Done
+### Definition of ready/definition of done
 
 As automated tests are introduced into the team workload, review the [Definition of Ready (DoR)](https://www.agilealliance.org/glossary/definition-of-ready/) and the [Definition of Done (DoD)](https://www.agilealliance.org/glossary/definition-of-done/) to ensure compliance with them. You should only accept a user story as ready if it has the right acceptance criteria defined and if everyone agrees on the corresponding tests identified.
 
@@ -101,7 +105,7 @@ Now that it's a team-wide task, implementing tests should be reflected in the Do
 
 In the DoR, consider adding a clear definition of quality test data required for the new test scenarios. You may also want to identify the existing tests that may require review. Here's a list of items you should consider for the DoR/DoD.
 
-#### Definition of Ready
+#### Definition of ready
 
 * It's written down in the form: "As a &lt;user role&gt; I want to &lt;activity&gt; so that &lt;benefit&gt;".
 * [INVEST](https://www.agilealliance.org/glossary/invest/) principles are achieved: Independent, Negotiable, Valuable, Estimable, Small, and Testable.
@@ -119,7 +123,7 @@ In the DoR, consider adding a clear definition of quality test data required for
 * Existing tests potentially impacted by the User Story are identified for review.
 * It's estimated at a high level and fits in a Sprint.
 
-#### Definition of Done
+#### Definition of done
 
 * Code is complete and adheres to IT guidelines, so it's published.
 * Unit tests are completed successfully by developers and confirmed by DM.

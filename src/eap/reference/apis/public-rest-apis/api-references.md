@@ -40,4 +40,5 @@ Use these API reference documents to explore endpoints, request and response sch
 * [Code quality API](../code-quality-api-v1.md)
 * [External Library Generation Service API](../external-library-generation-api-v1.md)
 * [Knowledge base API](../knowledge-base-v1.md)
+* [Mentor chat history API](../mentor-chat-history-v1.md)
 * [Subscription API](../subscription-v1.md)

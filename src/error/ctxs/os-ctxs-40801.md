@@ -1,5 +1,5 @@
 ---
-summary: OS-CTXS-40801 occurs when a search in the OutSystems Developer Cloud (ODC) Context Service doesn't return in time. Wait a few seconds and retry.
+summary: OS-CTXS-40801 occurs when a search or a file download in the OutSystems Developer Cloud (ODC) Context Service doesn't complete in time. Wait a few seconds and retry.
 tags:
   - Agentic
   - AI
@@ -24,17 +24,28 @@ isautopublish: true
 
 ## Error message
 
+The message names the operation that timed out. Examples:
+
 ```
-Search not ready after all attempts.
+Search id SEARCH_ID not ready.
 ```
+
+```
+S3 read timed out.
+```
+
+`SEARCH_ID` is the identifier of the search request.
 
 ## Cause
 
-The Context Service search backend didn't respond within the retry budget. This can happen on the first query after an idle period while the search backend warms up.
+An operation that the Context Service depends on didn't complete within its time budget. The cause depends on what sent the request:
+
+* **Agent in an MCP host**: The search backend didn't respond within the retry budget. This can happen on the first query after an idle period while the search backend warms up.
+* **Mentor chat history API**: Reading an attachment from storage timed out during a download.
 
 ## Impact
 
-The search request returned no results.
+The request returned no results or no content.
 
 ## Recommended action
 

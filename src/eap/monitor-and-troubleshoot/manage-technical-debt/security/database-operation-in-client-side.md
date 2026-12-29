@@ -4,8 +4,8 @@ locale: en-us
 summary: OutSystems Developer Cloud (ODC) Code Quality flags database operations in client-side logic as a security risk.
 figma:
 coverage-type:
+  - apply
   - unblock
-  - remember
 topic:
   - secure-client-writes
 app_type: reactive web apps,mobile apps
