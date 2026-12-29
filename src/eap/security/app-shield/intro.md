@@ -16,6 +16,7 @@ helpids: 30472
 figma: https://www.figma.com/file/6G4tyYswfWPn5uJPDlBpvp/Building-apps?type=design&node-id=3963%3A21612&mode=design&t=TyGh9pLEHaqLAxxu-1
 audience:
   - Developer
+  - Platform administrator
 outsystems-tools:
   - forge
   - odc studio
@@ -36,7 +37,7 @@ Applies only to Mobile Apps.
 
 </div>
 
-**OutSystems AppShield** is a licensed plugin available from the **Forge**. **AppShield** lets you harden the protection of your native Android and iOS apps. **AppShield** integrates with the Mobile Apps Build Service (MABS version 9.0 or later), adding app protection at runtime and rest.
+**OutSystems AppShield** is a licensed plugin available from the **Forge**. **AppShield** lets you harden the protection of your native Android and iOS apps. **AppShield** integrates with the Mobile Apps Build Service, adding app protection at runtime and rest.
 
 <div class="info" markdown="1">
 
@@ -80,13 +81,7 @@ To keep your apps and data secure, OutSystems recommends that you always use the
 
 ## Prerequisites
 
-To ensure the integrity and protection of your apps with **AppShield**, you must meet the following requirements:
-
-* You have a license for **AppShield**.
-
-* You're using MABS 9.0 or later.
-
-    For more information about the supported operating systems, refer to [MABS and mobile operating systems life cycles](https://success.outsystems.com/Support/Release_Notes/Mobile_Apps_Build_Service_Versions).
+To ensure the integrity and protection of your apps with **AppShield**, you must have a license for **AppShield**.
 
 ## Enable AppShield on your mobile apps
 
@@ -158,7 +153,7 @@ OutSystems recommends that you set **AppShield** options as extensibility settin
 
 Extensibility settings are available for options that have **Yes** in the **Extensibility setting** column of the [Configuration reference](#configuration-ref). For these options, use extensibility settings. For more information about editing extensibility settings in ODC Portal, refer to [Extensibility settings](../../building-apps/mobile/configuring-mobile-apps.md#configure-extensibility-settings).
 
-You can also define preferences in the extensibility configuration of your app. A preference takes precedence over the extensibility setting with the same name, and the preference value applies to every environment. If your app already defines such a preference, remove it so that the extensibility setting applies. Define a preference only for the options that have no extensibility setting: `AddTrustedKeyboardSigner`, `AddTrustedScreenReaderSigner`, `ApplicationSignerCertificate`, and `AppShieldObfuscationRules`. If you use a plugin version that doesn't support extensibility settings, also define a preference.
+You can also define preferences in the extensibility configuration of your app. A preference takes precedence over the extensibility setting with the same name, and the preference value applies to every environment. If your app already defines such a preference, remove it so that the extensibility setting applies. Define a preference only for the options that have no extensibility setting: `AddTrustedKeyboardSigner`, `AddTrustedScreenReaderSigner`, and `ApplicationSignerCertificate`. If you use a plugin version that doesn't support extensibility settings, also define a preference.
 
 ### Turn off AppShield in an environment
 
@@ -190,10 +185,6 @@ Replace the following:
 
 The `AddTrustedKeyboardSigner` and `AddTrustedScreenReaderSigner` options apply only when the `BlockUntrustedKeyboards` and `BlockUntrustedScreenreaders` extensibility settings are set to true.
 
-### AppShield obfuscation rules
-
-To configure your own obfuscation rules for Android, you must set the `AppShieldObfuscationRules` preference in the extensibility configuration of your app, because this option has no extensibility setting. For more information, refer to [Creating custom obfuscation rules](obfuscate-custom-rules.md).
-
 ### Configuration reference {#configuration-ref}
 
 The following table lists the values available in the **AppShield** configuration JSON. The **Extensibility setting** column shows whether the plugin also defines the value as an extensibility setting that you can edit in **ODC Portal**.
@@ -209,7 +200,6 @@ The following table lists the values available in the **AppShield** configuratio
 | `AllowIOSAppOnMacOSX` | Boolean | `false` | iOS | Yes | If set to `true`, the application is allowed to run on macOS via Catalyst or as an iPhone app on Mac. When set to `false` (default), the application exits when it detects it is running on macOS. You can configure an exit URL to redirect users when the app exits. For more information about configuring an exit URL, refer to [Configuring an exit URL for a blocked app](ExitOnUrl.md). macOS provides greater access to debugging and reverse engineering tools than a standard iOS device. Enable only if your app is designed to support macOS and your target audience requires it. |
 | `ApplicationSignerCertificate` | Text(Base64) | | iOS, Android | No | Adds the given certificate to the accepted signers whitelist of the final package. To add more than one certificate, separate the values with a semicolon. |
 | `AppShieldDebugMode` | Boolean | `false` | iOS, Android | Yes | If set to `true`, the shielding process is applied in debug mode, keeping debugging options used in Debug and Development builds. Used for extended developer troubleshooting. Builds with this option can't be uploaded to the Store, and, on Android, they need to be installed using `adb install` with the `-t` option. |
-| `AppShieldObfuscationRules` | Text(base64) | | Android | No | Custom rules for obfuscation. For more information, refer to [Creating custom obfuscation rules](obfuscate-custom-rules.md). |
 | `BlockDeveloperMode` | Boolean | `false` | iOS, Android | Yes | If set to `true`, the application is blocked from running on iOS devices that have Developer Mode enabled and Android devices with Developer Options unlocked. |
 | `BlockUntrustedKeyboards` | Boolean | `false` | Android | Yes | If set to `true`, untrusted keyboards are detected and blocked. |
 | `BlockUntrustedScreenreaders` | Boolean | `false` | Android | Yes | If set to `true`, untrusted screen readers are detected and blocked. Screen readers that come preinstalled on the device as system apps, such as TalkBack, are always trusted and are not blocked. Screen readers installed from an app store or other sources are checked and blocked if untrusted. |
@@ -224,6 +214,8 @@ The following table lists the values available in the **AppShield** configuratio
 | `BlockHiddenSEPolicyArtifacts` | Boolean | `false` | Android | Yes | If set to `true`, the application verifies the device's SELinux policy artifacts. If hidden artifacts indicating a tampered or compromised security policy are detected, the app closes. This covers advanced rooting and root-hiding techniques, including Magisk and KernelSU setups with modules such as TrickyStore. All LineageOS devices ship with a modified SELinux policy. When this setting is enabled, end users on LineageOS devices are blocked, including on unrooted devices. |
 | `DisableAppShielding` | Boolean | `false` | iOS, Android | Yes | Activates or deactivates AppShield. |
 | `ExitOnURL` | URL value | | iOS, Android | Yes | If an app feature is blocked due to a configured policy of the **AppShield** plugin, the default browser opens the URL where the problem is explained. For more information, refer to [ExitOnURL](ExitOnUrl.md). |
+| `ProtectStrings` | Boolean | `true` | Android | Yes | If set to `false`, the shielding process doesn't scramble strings or use string binding. |
+| `RemoveDebugInformation` | Boolean | `true` | Android | Yes | If set to `false`, the application keeps the source file names, line numbers, and other debug information in its classes. |
 | `RemoveQueryAllPackagesPermission` | Boolean | `true` (`false` for versions below 1.5.1) | Android | Yes | If set to `true`, AppShield removes the app's ability to check other installed applications. For more information, refer to [Manage the `QUERY_ALL_PACKAGES` permission for Google Play compliance](query-all-packages.md). |
 | `android` | JSON value | | Android | | The key denoting values that apply to Android devices. |
 | `ios` | JSON value | | iOS | | The key denoting values that apply to iOS devices. |
@@ -240,13 +232,7 @@ The shield phase occurs after the build phase, and a message at the end of the l
 
 ## Obfuscation
 
-Obfuscation has the following limitations:
-
-* Obfuscation applies only to the supported **OutSystems** mobile plugins.
-* Obfuscation of JavaScript files isn't supported.
-* Obfuscation of native iOS bitcode isn't supported.
-* Deobfuscation of the native Android logs that the plugin obfuscates in ODC Portal requires an external tool.
-* Access to the mapping files requires contacting Support.
+On Android apps, AppShield obfuscates the app's code. The `ProtectStrings` and `RemoveDebugInformation` preferences are the only obfuscation settings. For more information, refer to the [configuration reference](#configuration-ref).
 
 ### String binding {#string-binding}
 
@@ -254,7 +240,7 @@ On Android apps, bindings are created between AppShield and the app so that the 
 
 The strength of the binding depends on the number of constants removed from the app and the distribution of removed constants across the code base. AppShield adds the removed constants to the encrypted runtime data.
 
-By default, Android apps have the binding active. For more information about configuring string binding, refer to [Creating custom obfuscation rules](obfuscate-custom-rules.md).
+By default, Android apps have the binding active. To turn it off, set `ProtectStrings` to `false`. This also turns off string scrambling. For more information, refer to the [configuration reference](#configuration-ref).
 
 ## Whitelist signing certificates
 

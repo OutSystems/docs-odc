@@ -81,7 +81,7 @@ Protection is available specific to Android apps.
 
 * **What it does:** Applies native mobile code obfuscation to include encryption and static data scrambling.
 * **What happens:** Hinders readability of the native code of your application for external agents or attackers.
-* **Is it configurable?:** Yes, you can enable/disable code obfuscation. If enabled, you should define custom obfuscation rules that suit your application. For more information on this, see [Creating custom obfuscation rules](obfuscate-custom-rules.md)
+* **Is it configurable?:** Yes, in part. You can't turn off code obfuscation as a whole, but two preferences control parts of it. To turn off string scrambling and string binding, set `ProtectStrings` to `false`. To keep debug information in the app's classes, set `RemoveDebugInformation` to `false`. For more information about these settings, refer to the [configuration reference](intro.md#configuration-ref).
 
 ### Emulator detection
 

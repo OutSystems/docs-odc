@@ -837,7 +837,6 @@
     - href: eap/security/app-shield/intro.md
     - topics: 
         - href: eap/security/app-shield/protection-features-description.md
-        - href: eap/security/app-shield/obfuscate-custom-rules.md
         - href: eap/security/app-shield/ExitOnUrl.md
         - href: eap/security/app-shield/query-all-packages.md
         - href: eap/security/app-shield/troubleshooting.md
