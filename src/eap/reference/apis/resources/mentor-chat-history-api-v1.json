@@ -1,0 +1,1137 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Context Service",
+    "description": "Provides a central gateway with secure, tenant-isolated access to application metadata and user context.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/compliance/sessions": {
+      "get": {
+        "tags": [
+          "Compliance"
+        ],
+        "summary": "List Compliance Sessions",
+        "description": "List every session in the caller's tenant, newest first on ``orderBy``.\n\nArchived sessions are included and flagged by ``status`` (CAD-7). Requires\nthe Access chat history permission. Not audited: the listing carries no\nmessage content.\n\n",
+        "operationId": "list_compliance_sessions_v1_compliance_sessions_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 384
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ComplianceSessionOrderBy",
+              "default": "createdAt"
+            }
+          },
+          {
+            "name": "userIds[]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Userids[]"
+            }
+          },
+          {
+            "name": "createdAt.gte",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Createdat.Gte"
+            }
+          },
+          {
+            "name": "createdAt.lte",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Createdat.Lte"
+            }
+          },
+          {
+            "name": "updatedAt.gte",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Updatedat.Gte"
+            }
+          },
+          {
+            "name": "updatedAt.lte",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Updatedat.Lte"
+            }
+          },
+          {
+            "name": "X-OSTenant",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Ostenant"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSessionsResponseDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request: bad parameters, bounds not matching orderBy, or a foreign cursor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Identity not established (missing/invalid JWT, no sub, or tid does not match X-OSTenant).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller does not hold the Access chat history permission, or CAS rejected the token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "408": {
+            "description": "A downstream (OpenSearch) operation timed out.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Per-tenant rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Audit emission failed (the read was refused), or an unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "The Access chat history grant is portfolio-scoped, which is not supported yet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A downstream dependency (CAS, OpenSearch) is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/compliance/sessions/{session_id}/messages": {
+      "get": {
+        "tags": [
+          "Compliance"
+        ],
+        "summary": "Read Compliance Transcript",
+        "description": "Read the messages Mentor logged for a session, oldest first, with attachment/artifact metadata inlined.\n\nThese are the messages Mentor chose to log (the user's prompts, and any reply\nit logged as a message), not a full transcript of the conversation. Mentor's\ninternal state artifacts are never listed. Session-level artifacts are on\n``session.artifacts``. Requires the Access chat history permission; every\nserved request is audited.\n\n",
+        "operationId": "read_compliance_transcript_v1_compliance_sessions__session_id__messages_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 384
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "name": "X-OSTenant",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Ostenant"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComplianceTranscriptResponseDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request: bad parameters, bounds not matching orderBy, or a foreign cursor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Identity not established (missing/invalid JWT, no sub, or tid does not match X-OSTenant).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller does not hold the Access chat history permission, or CAS rejected the token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "408": {
+            "description": "A downstream (OpenSearch) operation timed out.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Per-tenant rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Audit emission failed (the read was refused), or an unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "The Access chat history grant is portfolio-scoped, which is not supported yet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A downstream dependency (CAS, OpenSearch) is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Session not found for the tenant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/compliance/sessions/{session_id}/attachments/{attachment_id}/content": {
+      "get": {
+        "tags": [
+          "Compliance"
+        ],
+        "summary": "Download Compliance Attachment",
+        "description": "Download one attachment's bytes through the service. Requires the Access chat history permission; audited.\n\n",
+        "operationId": "download_compliance_attachment_v1_compliance_sessions__session_id__attachments__attachment_id__content_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "attachment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "title": "Attachment Id"
+            }
+          },
+          {
+            "name": "X-OSTenant",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Ostenant"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The raw bytes, always sent as an attachment with `X-Content-Type-Options: nosniff`.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request: bad parameters, bounds not matching orderBy, or a foreign cursor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Identity not established (missing/invalid JWT, no sub, or tid does not match X-OSTenant).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller does not hold the Access chat history permission, or CAS rejected the token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "408": {
+            "description": "A downstream (OpenSearch) operation timed out.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Per-tenant rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Audit emission failed (the read was refused), or an unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "The Access chat history grant is portfolio-scoped, which is not supported yet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A downstream dependency (CAS, OpenSearch) is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Attachment not found."
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ComplianceSessionOrderBy": {
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "ComplianceSessionOrderBy"
+      },
+      "ComplianceTranscriptResponseDTO": {
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/TranscriptSessionDTO"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptMessageDTO"
+            },
+            "type": "array",
+            "title": "Messages"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageDTO"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session",
+          "messages",
+          "page"
+        ],
+        "title": "ComplianceTranscriptResponseDTO",
+        "description": "Response body for ``GET /v1/compliance/sessions/{sessionId}/messages``."
+      },
+      "ErrorModel": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Human readable error name."
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "description": "Human readable detailed description of the error."
+          },
+          "traceId": {
+            "type": "string",
+            "title": "Traceid",
+            "description": "Get traceId from OTel span.",
+            "readOnly": true
+          },
+          "errorCode": {
+            "type": "string",
+            "title": "Errorcode",
+            "description": "The errorCode is equal to servicePrefix plus a 5-digit error code.",
+            "readOnly": true
+          },
+          "status": {
+            "type": "integer",
+            "title": "Status",
+            "description": "The status code is equivalent to the first 3 digits of the 5-digit error code.",
+            "readOnly": true
+          },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Build URL using its base format and adding pre-computed errorCode.",
+            "readOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "detail",
+          "traceId",
+          "errorCode",
+          "status",
+          "type"
+        ],
+        "title": "ErrorModel",
+        "description": "Pydantic model for error message structure. Usage of aliases for camelCase serialization."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ListSessionsResponseDTO": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/SessionDTO"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageDTO"
+          }
+        },
+        "type": "object",
+        "required": [
+          "results",
+          "page"
+        ],
+        "title": "ListSessionsResponseDTO",
+        "description": "Response body for GET /internal/v1/sessions."
+      },
+      "PageDTO": {
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "limit"
+        ],
+        "title": "PageDTO",
+        "description": "Cursor-based pagination envelope shared by sessions and messages lists."
+      },
+      "SessionDTO": {
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "userId": {
+            "type": "string",
+            "title": "Userid"
+          },
+          "client": {
+            "type": "string",
+            "title": "Client"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "externalConversationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Externalconversationid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SessionStatus",
+            "default": "active"
+          },
+          "createdAt": {
+            "type": "string",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "string",
+            "title": "Updatedat"
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiresat",
+            "description": "When this session will be deleted by the retention job, ISO-8601 UTC. null when retention is not configured."
+          }
+        },
+        "type": "object",
+        "required": [
+          "sessionId",
+          "userId",
+          "client",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "SessionDTO",
+        "description": "One session envelope as returned by GET /internal/v1/sessions[/{id}]."
+      },
+      "SessionStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "archived"
+        ],
+        "title": "SessionStatus"
+      },
+      "TranscriptArtifactDTO": {
+        "properties": {
+          "artifactId": {
+            "type": "string",
+            "title": "Artifactid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "contentType": {
+            "type": "string",
+            "title": "Contenttype",
+            "description": "MIME type of the artifact's file. 'unknown' for an inline-text artifact, which has no file and therefore no recorded type."
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "title": "Sizebytes",
+            "description": "Size in bytes. For a file-backed artifact this is the stored file size. For an inline-text artifact (contentType 'unknown') no size is stored, so it is derived at read time as the UTF-8 encoded byte length of the inline content. The response has no separate field marking a size as derived; contentType 'unknown' is that signal."
+          }
+        },
+        "type": "object",
+        "required": [
+          "artifactId",
+          "name",
+          "contentType",
+          "sizeBytes"
+        ],
+        "title": "TranscriptArtifactDTO",
+        "description": "Artifact metadata inlined on a transcript message or the session envelope."
+      },
+      "TranscriptAttachmentDTO": {
+        "properties": {
+          "attachmentId": {
+            "type": "string",
+            "title": "Attachmentid"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "contentType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contenttype"
+          },
+          "sizeBytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sizebytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attachmentId"
+        ],
+        "title": "TranscriptAttachmentDTO",
+        "description": "Attachment metadata inlined on a transcript message.\n\nMetadata fields are ``null`` when the message references an attachment that\nno longer resolves in this session: the reference itself is part of the\nrecord, so the id is kept rather than silently dropped."
+      },
+      "TranscriptMessageDTO": {
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "title": "Messageid"
+          },
+          "userId": {
+            "type": "string",
+            "title": "Userid"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant",
+              "system"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content"
+          },
+          "createdAt": {
+            "type": "string",
+            "title": "Createdat"
+          },
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptAttachmentDTO"
+            },
+            "type": "array",
+            "title": "Attachments"
+          },
+          "artifacts": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptArtifactDTO"
+            },
+            "type": "array",
+            "title": "Artifacts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "messageId",
+          "userId",
+          "role",
+          "createdAt"
+        ],
+        "title": "TranscriptMessageDTO",
+        "description": "One message of the transcript, with its attachments and artifacts inlined."
+      },
+      "TranscriptSessionDTO": {
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "title": "Sessionid"
+          },
+          "userId": {
+            "type": "string",
+            "title": "Userid"
+          },
+          "client": {
+            "type": "string",
+            "title": "Client"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "externalConversationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Externalconversationid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SessionStatus",
+            "default": "active"
+          },
+          "createdAt": {
+            "type": "string",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "string",
+            "title": "Updatedat"
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiresat",
+            "description": "When this session will be deleted by the retention job, ISO-8601 UTC. null when retention is not configured."
+          },
+          "artifacts": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptArtifactDTO"
+            },
+            "type": "array",
+            "title": "Artifacts",
+            "description": "Session-level artifacts (not tied to any message), oldest first. Repeated on every page."
+          }
+        },
+        "type": "object",
+        "required": [
+          "sessionId",
+          "userId",
+          "client",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "TranscriptSessionDTO",
+        "description": "The session envelope plus the artifacts that belong to no specific message."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
