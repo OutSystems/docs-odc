@@ -9,7 +9,7 @@ locale: en-us
 guid: 515576a8-5acd-449b-af7c-d2c0670056dd
 app_type: mobile apps, reactive web apps
 platform-version: odc
-figma:
+figma: https://www.figma.com/design/njWXlTZbh2jXc522APrwUf/Forge?node-id=4515-100
 audience:
   - Developer
   - Front-end developer
@@ -42,7 +42,7 @@ In a multi-portfolio organization, Forge installation and updates are portfolio-
 | Install | The asset is ready to install |
 | Installing | The asset is installing |
 | Installed | The asset is installed and is ready to use |
-| Update | The asset has an update that hasn't yet been installed in your organization’s environment |
+| Update | The asset has a higher version than the one installed in your organization’s environment |
 | Updating | The asset is updating |
 
 Following the procedures to Install and Update a Forge asset.
@@ -64,6 +64,9 @@ Your organization's sharing rules govern the install. The install dialog lists t
 Follow these steps to install an asset:
 
 1. Open Forge to display the assets. If you don’t see your asset, you can use Search.
+
+    ![Forge page in ODC Portal with asset cards that show the Install, Update, and Installed buttons](images/forge-assets-pl.png "Asset cards in Forge")
+
 1. Do one of the following:
 
     * From the Forge assets card, click **Install**.
@@ -79,17 +82,25 @@ Follow these steps to install an asset:
 
 ## Install an updated Forge asset
 
-Occasionally, an asset owner makes updates to an asset that you already installed. If the asset has updates available, the **Update** button displays. In this case, you should update your asset so you can benefit from the latest changes. Follow the steps below to update an already installed asset.
+An asset owner can release additional versions of an asset that you already installed. When the asset has a higher version than the one you installed, the **Update** button displays on the asset card. When you click **Update**, Forge installs the highest version.
+
+To install a different version, use the button next to that version in the **Versions** tab on the Details page. You can't install a version that's lower than the one you installed.
+
+The version released last isn't always the highest version. An owner can also release a patch on an older major version. If you installed an older major version, **Update** installs the highest version, which is on a newer major version.
+
+Follow these steps to update an installed asset.
 
 1. Open Forge to display the assets. If you don’t see your asset, you can use Search.
 1. Do one of the following:
 
-    * From the Forge assets card, click **Update**.
-    * From the Forge assets card, click anywhere. The Details page opens for you to learn more about the asset. When ready, click **Update**.
+    * To install the highest version, click **Update** on the Forge assets card.
+    * To install a different version, click anywhere on the Forge assets card. The Details page opens. Open the **Versions** tab, and click **Install** or **Update** on the version to install.
+
+        ![Versions tab of the KeyStore Plugin asset, sorted by version number, with Update buttons on the versions higher than the installed version 1.4.1](images/key-store-plugin-pl.png "Versions tab of a Forge asset")
 
     <div class="info" markdown="1">
 
-    A progress spinner displays in the **Update** button. A panel also displays in the bottom-right corner of the screen and shows all the assets and direct dependencies being installed and the installation status of each. When the installation successfully completes, an **nstalled** label displays on the card and in the panel. If an installation fails, the **Failed** label displays in the panel. For more information, you can click on the label to display the error.
+    A progress spinner displays in the button. A panel also displays in the bottom-right corner of the screen and shows all the assets and direct dependencies being installed and the installation status of each. When the installation successfully completes, an **Installed** label displays on the card and in the panel. If an installation fails, the **Failed** label displays in the panel. For more information, click the label to display the error.
 
     </div>
 

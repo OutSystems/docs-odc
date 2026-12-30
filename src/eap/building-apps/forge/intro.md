@@ -23,6 +23,7 @@ coverage-type:
   - understand
 topic:
   - forge-overview
+isautopublish: true
 ---
 
 # Forge
@@ -47,9 +48,7 @@ The following is a list of apps and libraries you can share in Forge:
 
 To ensure assets work as provided, OutSystems ensures that:
 
-* Documentation is available that explains how  to use the asset and the benefits the asset provides.
-* Forge standards are followed
+* Documentation is available that explains how to use the asset and the benefits the asset provides.
+* The asset meets the [submission prerequisites](submit.md#prerequisites).
 
 Once the asset is in Forge, it's available for all users.
-
- If a Forge asset gets updated, an **Update** button displays on the asset in Forge. To use the most recent changes, you should update the asset.
