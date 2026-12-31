@@ -87,9 +87,17 @@ Application runtime communication depends on your O11 infrastructure setup:
 
 * For **OutSystems Cloud**:
 
-    * The integration uses the private gateway to establish a **secure private connection** from each ODC stage to the mapped O11 environment, which avoids exposing your database to the public internet. This process is automated and doesn't imply additional licensing costs.
+    * For an **ODC Cloud** organization, or the Development stage of an **[ODC self-hosted](../../eap/manage-platform-app-lifecycle/self-hosted/sh-overview.md)** organization:
 
-    * For each connection, ODC automatically creates a dedicated least-privileged database user and manages the authentication tokens, so you don't need to handle credentials directly.
+        * The integration uses the private gateway to establish a **secure private connection** from each ODC stage to the mapped O11 environment, which avoids exposing your database to the public internet. This process is automated and doesn't imply additional licensing costs.
+
+        * For each connection, ODC automatically creates a dedicated least-privileged database user and manages the authentication tokens, so you don't need to handle credentials directly.
+
+    * The Test and Production stages of an ODC self-hosted organization run on customer infrastructure, where Private Gateway isn't available. Customers are responsible for:
+
+        * Enabling the network connectivity between their self-hosted cluster and their O11 Cloud infrastructure, for example by [configuring a VPN](https://www.outsystems.com/tk/redirect?g=f05c9cb8-7c15-4b9d-bf6c-c2da72993ff8). For more information, refer to [system and network requirements for self-hosted ODC](../../eap/manage-platform-app-lifecycle/self-hosted/sh-install-reqs.md#network-reqs).
+
+        * Obtaining a database user for each O11 environment. For more information, refer to [Access the database of your OutSystems Cloud](https://www.outsystems.com/tk/redirect?g=4cdae94f-8633-4875-98bd-a3a4ac1bd89a).
 
 * For **OutSystems self-managed**, customers are responsible for:
 
@@ -106,6 +114,8 @@ Application runtime communication depends on your O11 infrastructure setup:
     * Creating a dedicated database user for each O11 environment, and managing the database permissions required for the integration. Refer to [data interoperability for O11 self-managed infrastructures](data-interop-self-managed.md) for further details.
 
 Platform communication from ODC to O11 LifeTime is established via a REST API over HTTPS, restricted by IP allowlisting, and bound to your ODC organization. ODC validates the organization ID when you configure the connection, preventing another ODC organization from connecting to your O11 infrastructure.
+
+If your ODC self-hosted organization connects to an O11 Cloud infrastructure, you can route the traffic to the O11 LifeTime environment over the public internet or privately over your VPN, depending on your network setup. However, you must keep using the public O11 Cloud LifeTime hostname and its public certificate. Private-only hostnames and certificates issued by an internal certificate authority aren't supported.
 
 To protect against repeated configuration attempts across organizations, ODC also applies an exponential cooldown to failed configuration attempts per organization and LifeTime target.
 
@@ -168,16 +178,13 @@ OutSystems is working to improve the data interoperability capability. Meanwhile
 
 * O11 static entities are available in ODC as regular read-only entities (doesn't apply to static entities defined in libraries, which can't be exposed). See [how to work with O11 static entities](consume-entities-best-practices.md#o11-static-entities).
 
-* Data interoperability isn't yet supported for the following infrastructure setup:
-
-    * [ODC self-hosted](../../eap/manage-platform-app-lifecycle/self-hosted/sh-overview.md) connected to an O11 Cloud infrastructure
-    * Hybrid O11 infrastructures
+* Data interoperability isn't supported for Hybrid O11 infrastructures.
 
 ## Prerequisites {#prerequisites}
 
 Before you start, make sure the following requirements are met:
 
-* You have an enterprise cloud or self-managed O11 infrastructure. Take into account the [limitations](#limitations) for the O11 infrastructure setup. If your ODC organization uses [ODC self-hosted](../../eap/manage-platform-app-lifecycle/self-hosted/sh-overview.md), your O11 infrastructure must be self-managed.
+* You have an enterprise cloud or self-managed O11 infrastructure. Take into account the [limitations](#limitations) for the O11 infrastructure setup.
 
 * Your O11 infrastructure and environments meet the required **LifeTime** and **Platform Server** versions.
   Refer to [interoperability version requirements](../version-requirements.md#data-interop) for the full list.
@@ -205,6 +212,12 @@ Before you start, make sure the following requirements are met:
             * The Test and Production stages run on customer infrastructure, where Private Gateway isn't available. You set up the network connectivity between your self-hosted cluster and the O11 self-managed databases. Refer to [system and network requirements for self-hosted ODC](../../eap/manage-platform-app-lifecycle/self-hosted/sh-install-reqs.md#network-reqs).
 
     * Database administrator access to the databases of the mapped O11 environments to perform [the required database operations](data-interop-self-managed.md) at specific moments.
+
+* If your **[ODC self-hosted](../../eap/manage-platform-app-lifecycle/self-hosted/sh-overview.md)** organization is connected to an **O11 Cloud infrastructure**, ensure the following:
+
+    * The Test and Production stages run on customer infrastructure, where Private Gateway isn't available. You're responsible for ensuring the databases of the [mapped O11 environments](#mapping) are accessible from your self-hosted cluster, for example by [configuring a VPN](https://www.outsystems.com/tk/redirect?g=f05c9cb8-7c15-4b9d-bf6c-c2da72993ff8). For more information, refer to [system and network requirements for self-hosted ODC](../../eap/manage-platform-app-lifecycle/self-hosted/sh-install-reqs.md#network-reqs).
+
+    * You have a database user for each mapped O11 environment of the Test and Production stages. For more information, refer to [Access the database of your OutSystems Cloud](https://www.outsystems.com/tk/redirect?g=4cdae94f-8633-4875-98bd-a3a4ac1bd89a).
 
 ## Next steps
 

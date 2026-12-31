@@ -12,8 +12,8 @@ topic:
 app_type: reactive web apps,mobile apps
 platform-version: odc
 audience:
-  - Tech lead
   - Platform administrator
+  - Tech lead
 tags:
   - Asynchronous Processes
   - Data
@@ -57,6 +57,12 @@ Before you start, ensure the following requirements are met:
     * A database administrator performed the [required database operations](data-interop-self-managed.md#on-expose) for the O11 environments where developers exposed or promoted entities.
 
     * You have the details of the database connection (Server, Port, Database Name or Host, Port, Service Name), and database dedicated user (username and password) for each of the [O11 environments to map](data-interop.md#mapping).
+
+* If you're connecting an O11 Cloud infrastructure to an ODC self-hosted organization, ensure you have the following for each O11 environment you map to a Test or Production stage:
+
+    * The details of the database connection (Server, Port, Database Name or Host, Port, Service Name)
+
+    * A database user (username and password). For more information, refer to [Access the database of your OutSystems Cloud](https://www.outsystems.com/tk/redirect?g=4cdae94f-8633-4875-98bd-a3a4ac1bd89a).
 
 ## Create an O11 data connection {#create-connection}
 
@@ -106,13 +112,23 @@ To create the data connection, follow these steps:
 
     The configuration is different for O11 Cloud and O11 self-managed infrastructures:
 
-    * If you have an **O11 Cloud** infrastructure, use the dropdowns in the **Setup by stage** section to map each ODC stage to the corresponding O11 environment.
+    * For an **O11 Cloud** infrastructure:
 
-        ODC automatically handles the underlying complexity, such as creating the dedicated database users and connection details for each mapping.
+        * For an **ODC Cloud** organization, or the Development stage of an **ODC self-hosted** organization, use the dropdowns in the **Setup by stage** section to map each ODC stage to the corresponding O11 environment.
 
-        ![Configure OutSystems 11 connection details](images/configure-connection-o11-details-pl.png "OutSystems 11 Connection Details")
+            ODC automatically handles the underlying complexity, such as creating the dedicated database users and connection details for each mapping.
 
-    * If you have an **O11 self-managed** infrastructure, in the **Setup by stage** section, provide the database connection details and test the connection for each ODC stage, similar to [creating connections to external data sources](../../eap/integration-with-systems/external-databases/create-connection-external-data.md):
+            ![Configure OutSystems 11 connection details](images/configure-connection-o11-details-pl.png "OutSystems 11 Connection Details")
+
+        * For the Test and Production stages of an **ODC self-hosted** organization, which run on customer infrastructure, in the **Setup by stage** section, provide the database connection details and test the connection for each stage:
+
+            * Set the **Username** and **Password** of the database user you got from [Access the database of your OutSystems Cloud](https://www.outsystems.com/tk/redirect?g=4cdae94f-8633-4875-98bd-a3a4ac1bd89a).
+
+            * For SQL Server, set the **Server**, **Port**, and **Database** for each O11 environment.
+
+            * For Oracle, set the **Host**, **Port**, and **Service name** for each O11 environment.
+
+    * For an **O11 self-managed** infrastructure, in the **Setup by stage** section, provide the database connection details and test the connection for each ODC stage, similar to [creating connections to external data sources](../../eap/integration-with-systems/external-databases/create-connection-external-data.md):
 
         * Set the **Username** and **Password** of the dedicated database user for interoperability created during [the initial setup](data-interop-self-managed.md#setup).
 
