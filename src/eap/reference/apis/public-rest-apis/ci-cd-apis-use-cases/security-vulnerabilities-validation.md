@@ -94,9 +94,9 @@ If the analysis summary for your asset revision isn't available yet, request the
 
 The security category covers findings such as injection vulnerabilities, authentication and authorization issues, data exposure risks, and insecure cryptographic operations. To list each finding individually, use:
 
-`GET /api/code-quality/v1/findings?AssetKeys={assetKey}&Categories=security&IsLatest=true&Since={startDate}`
+`GET /api/code-quality/v1/findings?AssetKeys={assetKey}&Categories=security&Status=Open,Snoozed&Since={startDate}`
 
-Set `Since` to the start date of the findings you want to return. If you omit it, the endpoint returns only findings from the last 14 days. The `IsLatest=true` parameter returns only findings from the most recent analysis. Use `Status` to filter by status, such as `Status=Open,Snoozed`, and use `Limit` and `Offset` to page through the results.
+Set `Since` to the start date of the findings you want to return. If you omit it, the endpoint returns only findings from the last 14 days. When an analysis no longer reports a finding, the finding's status changes to `Closed`. The `Status=Open,Snoozed` filter excludes these findings and the findings with the `Resolved` or `Dismissed` status. To page through the results, use `Limit` and `Offset`.
 
 Each finding includes a `severity`, a `status`, the affected `elementName` and `elementPath`, and a `patternId` that identifies the rule it violates. To retrieve a description of what the rule checks for and how to fix it, use:
 
@@ -124,7 +124,7 @@ Common security gate strategies include:
 
 * **Threshold-based gates**: Define acceptable severity thresholds per category. For example, allow up to 3 high-severity findings but no critical findings.
 
-* **Risk-based gates**: Combine severity levels with finding type. For example, block any `ClientSideGetUserId` finding, which has High severity, but allow other High findings. To query this pattern, use `GET /api/code-quality/v1/findings?AssetKeys={assetKey}&PatternIds=ClientSideGetUserId&IsLatest=true`.
+* **Risk-based gates**: Combine severity levels with finding type. For example, block any `ClientSideGetUserId` finding, which has High severity, but allow other High findings. To query this pattern, use `GET /api/code-quality/v1/findings?AssetKeys={assetKey}&PatternIds=ClientSideGetUserId&Status=Open,Snoozed`.
 
 ### Example security gate logic
 
@@ -174,7 +174,7 @@ Adjust the thresholds (`criticalSeverity`, `highSeverity`) to match your organiz
 
 For more detail about each security vulnerability, including its code location, combine two endpoints:
 
-* `GET /api/code-quality/v1/findings?AssetKeys={assetKey}&Categories=security&IsLatest=true&Since={startDate}` lists the individual findings with their `elementName`, `elementPath`, `severity`, and `status`.
+* `GET /api/code-quality/v1/findings?AssetKeys={assetKey}&Categories=security&Status=Open,Snoozed&Since={startDate}` lists the individual findings with their `elementName`, `elementPath`, `severity`, and `status`.
 
 * `GET /api/code-quality/v1/patterns/{patternId}` retrieves the `description`, `impact`, and `howToSolve` guidance for the rule each finding violates.
 
