@@ -19,6 +19,8 @@ tags:
   - IdP
   - OIDC
   - SAML
+  - SSO
+  - Troubleshooting
 outsystems-tools:
   - odc studio
   - odc portal

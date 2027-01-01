@@ -4,6 +4,7 @@ tags:
   - Agentic
   - AI
   - Authentication
+  - Multi-Tenant
   - Plugins
   - Settings
   - Troubleshooting

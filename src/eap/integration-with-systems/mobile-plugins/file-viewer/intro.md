@@ -5,6 +5,7 @@ tags:
   - Capacitor
   - Cordova
   - iOS
+  - Logic
   - Mobile app
   - Plugins
 locale: en-us

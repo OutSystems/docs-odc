@@ -1,6 +1,7 @@
 ---
 summary: "OutSystems Developer Cloud (ODC) screens overview: create screens using templates, scaffolding, or UI flows to ensure consistent app design."
 tags:
+  - Entities
   - Layouts
   - Pagination
   - Screens
