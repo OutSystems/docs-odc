@@ -1,5 +1,5 @@
 ---
-summary: OutSystems Developer Cloud (ODC) allows admins to configure Okta as an external identity provider through its portal interface.
+summary: Okta external identity provider setup in OutSystems Developer Cloud (ODC) covers OIDC, redirect URIs, client credentials, and access policies.
 tags:
   - Authentication
   - End-user Authentication
