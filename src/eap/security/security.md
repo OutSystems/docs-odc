@@ -3,10 +3,10 @@ summary: OutSystems Developer Cloud (ODC) security covers encryption, WAF, names
 tags:
   - Authentication
   - Authorization
+  - Infrastructure
   - Monitoring
   - OIDC
   - OWASP
-  - Private Gateway
   - Security
 locale: en-us
 guid: bffd8c9e-16b6-4458-a146-ddb6f8077e12

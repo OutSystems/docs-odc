@@ -2,6 +2,7 @@
 summary: OutSystems Developer Cloud (ODC) network architecture covering CDN, WAF, load balancers, TLS encryption, and isolation for Platform and Runtime.
 tags:
   - Architecture
+  - Authentication
   - Infrastructure
   - Microservices
   - Multi-Tenant

@@ -37,11 +37,11 @@ Before you upload a package to the Google Play Console, ensure you have:
 
 * A Google Cloud service account with access to the Google Play Developer API, and its JSON private key file. For more information about creating this service account, refer to Google's [Service accounts](https://developers.google.com/android/management/service-account). For more information about creating and downloading the JSON key for this service account, refer to Google's [Create and delete service account keys](https://cloud.google.com/iam/docs/keys-create-delete).
 
-* Invite the service account as a user to your Play Console account, then grant it the **Release apps to testing tracks**, **View app information and download bulk reports (read-only)**, and **View app quality information (read-only)** permissions, either at the account level or for the specific app. These permissions let the service account publish builds on your behalf. For more information, refer to Google's [Add developer account users and manage permissions](https://support.google.com/googleplay/android-developer/answer/9844686).
+* A service account invited as a user to your Play Console account, with the **Release apps to testing tracks**, **View app information and download bulk reports (read-only)**, and **View app quality information (read-only)** permissions granted at the account level or for the specific app. These permissions let the service account publish builds on your behalf. For more information, refer to Google's [Add developer account users and manage permissions](https://support.google.com/googleplay/android-developer/answer/9844686).
 
 * The remaining Google Play Developer account and Play Console setup listed in the [Google Play prerequisites](submit-mobile-package-to-store.md#google-play-prerequisites) checklist.
 
-* A platform administrator who configures the Google Play credentials for the app. Until a platform administrator completes the configuration you cannot upload the package to Google Play.
+* A platform administrator who configures the Google Play credentials for the app. Until a platform administrator completes the configuration, you cannot upload the package to Google Play.
 
 ## Configure Google Play credentials {#configure-credentials}
 

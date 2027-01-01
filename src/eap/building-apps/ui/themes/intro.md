@@ -2,6 +2,7 @@
 summary: OutSystems Developer Cloud (ODC) themes explain properties, layouts, CSS, the Theme Editor, and shared theme libraries.
 tags:
   - CSS
+  - Front-End
   - Layouts
   - Libraries
   - OutSystems UI
