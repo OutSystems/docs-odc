@@ -2,8 +2,6 @@
 summary: OS-CTXS-50302 occurs when the OutSystems Developer Cloud (ODC) Context Service can't reach an upstream service it needs to authorize requests. Wait and retry.
 tags:
   - Authorization
-  - Developer
-  - unblock
   - Troubleshooting
 guid: 8eb1ef8a-104a-4fe3-a7d8-fd030ec4eb2d
 locale: en-us
