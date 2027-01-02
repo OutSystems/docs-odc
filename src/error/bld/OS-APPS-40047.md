@@ -3,7 +3,6 @@ summary: OS-APPS-40047 in OutSystems Developer Cloud (ODC) occurs when a non-Lat
 tags:
   - 1-Click Publish
   - Deploy
-  - Mobile app
   - Troubleshooting
 guid: db1102e0-5ff7-4c9c-a3ee-09337fae15c6
 locale: en-us
