@@ -9,6 +9,8 @@ platform-version: odc
 figma:
 audience:
   - Developer
+  - Platform administrator
+  - Tech lead
 outsystems-tools:
   - none
 coverage-type:
